@@ -12,3 +12,17 @@ Created only `README.md` on main to establish the common base.
 - Added the [six handoff records](../docs/workflows/agent-handoff-workflow.md) under `project-state/` and `recipes/README.md` for agent continuity.
 
 No executable behavior or dependency changes.
+
+## Shared development workflow
+
+After PR #1 merged at `9ffe62f`, updated `AGENTS.md`, `docs/workflows/agent-handoff-workflow.md` and all six project-state records. Replaced the completed PR-000 publication gate with shared decision rules and a repeatable handoff. Claude and Gemini already delegate to AGENTS.md.
+
+## PR-001: Technical baseline
+
+In #3 (`3f884bf`), updated `docs/plans/sprint-001.md` and added `docs/plans/technical-baseline.md`. Compared delivery and persistence options and separated initial shell checks from the later recovery scenario. Handoff records stay in #2 to avoid concurrent edits.
+
+## Web direction and product consolidation
+
+- #2, `docs/autonomous-agent-workflow`, `895a350` and subsequent state updates: AGENTS, handoff and project-state records coordinate separate writers, reviews and unresolved choices.
+- #3, `docs/technical-baseline`, `5ef2b48`: [web comparison](https://github.com/h-zeynali/FoReSt/blob/5ef2b48f79b90676cc5b725b134222c70a22864d/docs/plans/technical-baseline.md) and Sprint 001 supersede the desktop preview. The first proposed slice requires durable capture.
+- #4, `docs/product-knowledge`, `ad2b5d0`: README, product cases, historical pilot, requirements, acceptance scenarios, architecture and ADRs, domain and context models, user workflows and [roadmap](https://github.com/h-zeynali/FoReSt/blob/ad2b5d09b49c292376c602fc006105c97b4d6ba4/docs/plans/roadmap.md). Use `git show --stat ad2b5d0` for the 22-file inventory.

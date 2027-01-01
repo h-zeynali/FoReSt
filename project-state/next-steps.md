@@ -1,5 +1,5 @@
 # Next steps
 
-1. Verify the PR from `docs/project-foundation` to `main` on GitHub and check for review feedback. Leave it unmerged.
-2. Owner: review the published changes and [decision register](decisions-log.md). Request revisions or explicitly authorize a merge.
-3. Obtain separate scope approval for [Sprint 001](../docs/plans/sprint-001.md).
+1. Verify review status for the shared workflow, technical baseline and product consolidation. Fetch all three branches when evaluating changes before integration. Each merge needs explicit owner approval.
+2. Before implementation, resolve OQ-01 (web stack) and the minimum local record store under OQ-02 with the owner. Evaluate the acceptance checks for local restart and exact Unicode preservation.
+3. PROPOSED PR-002: deliver a web Quick Capture form and durable inbox through a local server. Validate restart, failed saves and zero implicit AI, task creation or priority changes. Later evaluate folder ingestion separately.

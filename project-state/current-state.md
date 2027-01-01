@@ -1,8 +1,7 @@
 # Current state
 
-- Phase: PR-000 documentation approved for publication. No application exists.
-- Verified baseline: local main and origin/main both contained only the minimal README at `ee6de5a` before publication.
-- Working branch: `docs/project-foundation`. See GitHub for live review and merge status. No merge is authorized.
-- Design status: owner constraints recorded, four ADRs proposed and eight groups of [open questions](decisions-log.md) unresolved.
+[PR-000](https://github.com/h-zeynali/FoReSt/pull/1) merged at `9ffe62f`. Local main matched origin/main at verification. The repository contains documentation only.
 
-Continue with the [active task](active-task.md). Verify Git before relying on this snapshot.
+[Shared workflow #2](https://github.com/h-zeynali/FoReSt/pull/2) and [technical baseline #3](https://github.com/h-zeynali/FoReSt/pull/3) were published independently against main. CONFIRMED: browser UX with a server, retaining offline local use. DEFERRED: desktop. OPEN: web frameworks and storage. No implementation authorized in the current documentation task.
+
+[Product knowledge #4](https://github.com/h-zeynali/FoReSt/pull/4) provides the [product guide](https://github.com/h-zeynali/FoReSt/blob/ad2b5d09b49c292376c602fc006105c97b4d6ba4/README.md), acceptance scenarios and phased roadmap. Until all reviews land, consult the branch-specific records in the [journal](change-journal.md). A single unmerged checkout may still contain older files from main.

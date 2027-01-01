@@ -1,5 +1,5 @@
-# Active task: PR-000
+# Active task: Product knowledge consolidation
 
-**Approved for publication.** The [foundation plan](../docs/plans/pr-000-proposal.md) covers documentation, shared instructions and handoff only.
+Published the owner-directed policy on `docs/autonomous-agent-workflow`. A fresh agent can resume from Git, make routine decisions and identify owner-only approvals. The Claude and Gemini entry points remain unchanged.
 
-The owner authorized committing the documentation, pushing the feature branch and opening a PR targeting main. See the [session log](session-log.md) for review evidence. Stop at an open, unmerged PR. Implementation requires a separate task.
+Documentation prepared for review from `9ffe62f`. The workflow writer owns agent rules and shared state in #2. [#3](https://github.com/h-zeynali/FoReSt/pull/3) owns the web memo and Sprint 001. [#4](https://github.com/h-zeynali/FoReSt/pull/4) owns product knowledge and the roadmap. Check live heads before acting on review feedback. No code, dependencies or merges.
