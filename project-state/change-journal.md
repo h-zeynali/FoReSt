@@ -46,3 +46,7 @@ Merged [#2](https://github.com/h-zeynali/FoReSt/pull/2) at `c0459d2`, [#3](https
 - b3b8fe9: sources.py, forest.py, CI and tests/test_sources.py. Registry, scan decisions, file checkpoints, controlled preview and excerpt import.
 - c13eb59: web/sources.tsx, web/sources.css, main and context views, tests/test_browser.py. Read-only workflow and provenance. The two commits keep API and UI review separate while testing the complete path.
 - Documentation: README, local setup, source guide and shared state records.
+
+## PR-004 verification
+
+Added .gitattributes to keep formatted web inputs at LF on checkout, including Windows with core.autocrlf enabled. Updated verification records. No application behavior changes.
