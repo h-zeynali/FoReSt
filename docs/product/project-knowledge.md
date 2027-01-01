@@ -2,7 +2,7 @@
 
 **CONFIRMED — product direction.** A project can outlive a contributor, chat, model, employer account or tool. Anyone authorized to take over must be able to explain the goal, the evidence for decisions, what is complete, what is blocked and what to do next. Sole responsibility is valid. Sole possession of essential context is a continuity risk.
 
-**Current boundary.** [Projects](../projects.md) supports registration, selection, name history and task links. Free-text labels remain unlinked until selected explicitly. [Packs](../knowledge-context.md) and [sessions](../activity-sessions.md) still use activity names. Use distinct activity names today. The portfolio, full project dashboards, health checks and handoff automation are planned.
+**Current boundary.** [Projects](../projects.md) supports registration, selection, name history and task links. Free-text labels remain unlinked until selected explicitly. [Activity scope](../projects.md#activity-scope) separates same-name work across projects. The portfolio, full project dashboards, health checks and handoff automation are planned.
 
 ## Project Knowledge Hub
 

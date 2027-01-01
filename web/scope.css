@@ -1,0 +1,29 @@
+.core.scope {
+  margin-bottom: 18px;
+  border-inline-start: 3px solid #47745b;
+  padding-inline-start: 12px;
+}
+.scope-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scope-row strong {
+  margin-inline-end: auto;
+  min-width: 0;
+}
+.scope small {
+  display: block;
+  color: #536b62;
+  margin-top: 6px;
+}
+.scope .proposal {
+  margin-top: 12px;
+}
+.scope .proposal button {
+  margin: 10px 6px 0 0;
+}
+.scope [role="alert"] {
+  color: #923719;
+}

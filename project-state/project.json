@@ -8,27 +8,27 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "5b88d634156f631fb7529f56c62f684de1d08cea",
+    "commit": "25d146f7b58e2db75dc484a70de3ce6c83d1c60c",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 21,
-    "approvedHead": "b03f5c1889ab32cebb0d492bc98690d208894e92",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53189506032",
-    "lastIntegrated": "PK-DOCS"
+    "mergedReview": 22,
+    "approvedHead": "9a65181843855b3f80fdb98021899067c221caa0",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53191315673",
+    "lastIntegrated": "P1"
   },
   "assignment": {
-    "id": "P1",
-    "branch": "feat/project-registry",
+    "id": "P2",
+    "branch": "feat/project-scope",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Local project registry, name history and shared selection in navigation and task review. No automatic migration or activity remapping.",
+    "scope": "Project isolation for activities, knowledge, sessions, priority and manual requests. Explicit legacy mapping.",
     "dependencies": [
-      "PK-DOCS",
-      "AC-04"
+      "P1",
+      "AC-05"
     ],
     "acceptance": [
-      "AC-27 for navigation and tasks. Verify stable IDs, rename history and concurrent uniqueness.",
-      "Keep raw captures and legacy labels unassigned until explicit selection. Test retry, cancellation, stale reviews and RTL."
+      "AC-27 for scope selection with the shared picker.",
+      "AC-28 for independent activity histories, explicit mapping, collision and stale review handling."
     ],
     "blockers": [],
     "pending": [
@@ -37,8 +37,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review P1 and verify branch status before deciding on merge. Scope project isolation separately.",
-    "candidate": "P2",
+    "action": "Review P2 and check independent PR #24 separately. Verify Git for later decisions.",
+    "candidate": "P3",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

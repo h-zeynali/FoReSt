@@ -40,7 +40,7 @@ All components respect [operation approvals](../workflows/context-refresh-workfl
 - List and select by ID. Explicit create and rename validate uniqueness on the server in the same transaction. Return the selected identity and revision or a conflict without losing the draft.
 - Read a project at a named revision. Return typed references, verification time and gaps. Derive counts from the same authorized scope as drill-downs. Preparing a [handoff](../workflows/project-handoff.md) routes through existing pack and operation controls.
 - Submit a reviewed change with project ID, actor, task, expected revision, exact scope and approval ID. Verify references, access and criteria on the server. An identical retry returns the saved result. Changed reuse or stale state requires fresh review. Keep read-only assessments free of writes.
-- P1 implements the [registry API](../projects.md#identity-and-api) and validates task assignments under the writer lock. State projections, worker assignments and handoff contracts remain proposals.
+- P1 implements the [registry API](../projects.md#identity-and-api) and validates task assignments under the writer lock. [P2](../projects.md#scope-contract) resolves project-specific activity keys for knowledge, requests, sessions and interruption decisions. State projections, worker assignments and handoff contracts remain proposals.
 
 ## OPEN — questions
 

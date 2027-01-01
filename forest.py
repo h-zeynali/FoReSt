@@ -18,6 +18,7 @@ from interpretations import router as interpretation_router
 from interruptions import router as interruption_router
 from knowledge import router
 from projects import router as project_router
+from scope import router as scope_router
 from sessions import router as session_router
 from sources import router as source_router
 from tasks import router as task_router
@@ -117,6 +118,7 @@ def create_app(path: Path):
     api.include_router(router(lambda: connect(path)))
     api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
+    api.include_router(scope_router(lambda: connect(path)))
     api.include_router(project_router(lambda: connect(path)))
     api.include_router(task_router(lambda: connect(path)))
     api.mount(

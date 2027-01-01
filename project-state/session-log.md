@@ -91,3 +91,7 @@ Prepared the [documentation changes](change-journal.md) on docs/project-knowledg
 ## 2027-01-01 | Codex | P1
 
 Merged approved #21 as 5b88d63 and verified local and remote main, the approved tree and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53189506032). See [journal](change-journal.md) for P1 commits. Scoped the Cancel selector to the picker and corrected list markers overflowing the 390px RTL dialog. Local Windows and Chrome passed 42 tests, Prettier, build and Ruff. Existing Starlette test client deprecation warning remains. Review P1 and await explicit merge approval.
+
+## 2027-01-01 | Codex | P2
+
+Merged #22 as 25d146f and verified equality with the approved tree, origin/main and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53191315673). See [journal](change-journal.md) for branch commits. All 45 tests passed on Windows with Chrome, along with build, Prettier and Ruff. Existing Starlette test client deprecation warning remains. Observed the independent #24 review without importing its changes. Review P2 and await explicit merge approval.

@@ -1,6 +1,6 @@
 # Current state
 
-[PR #21](https://github.com/h-zeynali/FoReSt/pull/21) merged at 5b88d63. Local and remote main matched the approved b03f5c1 tree and [CI passed](https://github.com/h-zeynali/FoReSt/actions/runs/53189506032). See the [development checkpoint](project.json) and verify Git before acting.
+[PR #22](https://github.com/h-zeynali/FoReSt/pull/22) merged at 25d146f. Verified local and remote main against the approved 9a65181 tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53191315673). Reconcile newer reviews against the [development checkpoint](project.json).
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -11,4 +11,4 @@
 
 Trusted single-user operation. Sensitive material including proposals remains local in plain text. No automatic AI calls.
 
-[P1](../docs/projects.md) on feat/project-registry adds local project IDs, name history and task links. Legacy labels remain unassigned. Activity names still scope packs, requests and sessions. The full [Project Knowledge Hub](../docs/product/project-knowledge.md) remains planned. Check review status before integration.
+P1 project identities and task links are integrated. [P2](../docs/projects.md#activity-scope) on feat/project-scope isolates same-name activities by project. The inbox, sources and task lists remain shared. Check the branch review before integration.

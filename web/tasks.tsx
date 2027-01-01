@@ -1,3 +1,4 @@
+import { ProjectScope, projectId } from "./scope";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./tasks.css";
 import { useProjects, reference, type ProjectRef } from "./projects";
@@ -12,6 +13,7 @@ const events = { create: "Created", edit: "Revised", link: "Capture linked" };
 const t = {
   title: "Tasks",
   interrupt: "Review switch",
+  elsewhere: "Open this task’s project scope to review switching.",
   close: "Close",
   create: "Create tasks",
   link: "Link task",
@@ -175,7 +177,10 @@ export function useTasks(
   }
   return {
     controls,
-    current: liveGroups.map((g) => g[0]).filter((r) => r.status !== "done"),
+    scope: <ProjectScope projects={projects} />,
+    current: liveGroups
+      .map((g) => g[0])
+      .filter((r) => r.status !== "done" && (r.project_id ?? "") === projectId),
     launcher: (
       <>
         <button onClick={() => open({ mode: "list" })}>{t.title}</button>
@@ -491,17 +496,22 @@ function TaskDialog({
                   >
                     {t.edit}
                   </button>
-                  {r.status !== "done" && (
-                    <button
-                      className="link"
-                      onClick={() => {
-                        close();
-                        interrupt(r.task);
-                      }}
-                    >
-                      {t.interrupt}
-                    </button>
-                  )}
+                  {r.status !== "done" &&
+                    (r.project_id ?? "") !== projectId && (
+                      <small>{t.elsewhere}</small>
+                    )}
+                  {r.status !== "done" &&
+                    (r.project_id ?? "") === projectId && (
+                      <button
+                        className="link"
+                        onClick={() => {
+                          close();
+                          interrupt(r.task);
+                        }}
+                      >
+                        {t.interrupt}
+                      </button>
+                    )}
                 </article>
               );
             })}

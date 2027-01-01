@@ -126,3 +126,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 8131582 adds web/projects.tsx and projects.css and connects the picker to tasks.tsx.
 - 42e279d adds tests/test_projects.py covering API, concurrency, retries, history and RTL.
 - Guides, roadmap, optional parallel assignment, component boundaries and shared state document AC-27 coverage. Review by commit. The change exceeds the usual size target to test both task and navigation workflows against the same registry.
+
+## P2 | Identity mapping
+
+- 8f70db2 adds scope.py, server routing, CI and project checks in knowledge, assembly, AI desk, sessions and interruptions.
+- 620293c adds the shared scope control and mapping review to web navigation, tasks and affected API clients.
+- f1eaf64 covers API isolation, history preservation, refusal and RTL in tests/test_scope.py.
+- Guides, roadmap, acceptance coverage and shared state document AC-27 and AC-28. Review by commit. The change spans the same identity boundary across APIs and browser history, exceeding the normal size target.
