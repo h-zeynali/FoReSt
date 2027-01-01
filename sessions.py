@@ -8,6 +8,8 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
+from scope import Project, Scope
+
 
 class Packet(BaseModel):
     objective: str = Field(max_length=4000)
@@ -46,27 +48,31 @@ def validate_packet(db, name, p, pause):
         raise HTTPException(409, "unknown_pack")
 
 
-def history(db):
-    return [
-        dict(row, packet=json.loads(row["packet"]))
-        for row in db.execute("SELECT * FROM activity_log ORDER BY seq DESC")
-    ]
+def history(db, scope):
+    return scope.activities(
+        [
+            dict(row, packet=json.loads(row["packet"]))
+            for row in db.execute("SELECT * FROM activity_log ORDER BY seq DESC")
+        ]
+    )
 
 
 def router(connect):
     api = APIRouter(prefix="/api/sessions")
 
     @api.get("")
-    def read():
+    def read(project: Project = None):
         with closing(connect()) as db:
+            db.execute("BEGIN")
+            scope = Scope(db, project)
             if not db.execute(
                 "SELECT 1 FROM sqlite_master WHERE name='activity_log'"
             ).fetchone():
                 return []
-            return history(db)
+            return history(db, scope)
 
     @api.post("")
-    def apply(item: Transition):
+    def apply(item: Transition, project: Project = None):
         name = item.activity
         if not item.approved or not name.strip() or name.strip() != name:
             raise HTTPException(422, "approval_and_activity_required")
@@ -78,12 +84,17 @@ def router(connect):
             last = db.execute(
                 "SELECT * FROM activity_log ORDER BY seq DESC LIMIT 1"
             ).fetchone()
+            scope = Scope(db, project)
+            name = scope.key(name, True)
+            prior = history(db, scope)
             active = last and last["action"] != "pause"
-            if item.previous != (last["seq"] if last else 0):
+            if item.previous != (prior[0]["seq"] if prior else 0):
                 raise HTTPException(409, "stale_session")
             if item.action in ("start", "resume"):
                 if active:
-                    raise HTTPException(409, "pause_first")
+                    raise HTTPException(
+                        409 if scope.includes(last["activity"]) else 423, "pause_first"
+                    )
             elif not active or last["activity"] != name:
                 raise HTTPException(409, "inactive")
             if item.action == "resume":
@@ -102,6 +113,6 @@ def router(connect):
                 "INSERT INTO activity_log(activity,action,recorded,packet) VALUES(?,?,?,?)",
                 (name, item.action, datetime.now(UTC).isoformat(), packet),
             )
-            return history(db)
+            return history(db, scope)
 
     return api

@@ -243,7 +243,7 @@ def prior_exchanges(db, activity, selections):
     return rendered
 
 
-def assemble(db, draft: RequestText, options: Options):
+def assemble(db, draft: RequestText, options: Options, scope=None):
     pack, members = read_pack(db, draft.pack)
     quotes = excerpts(db, members, options)
     choices = options.model_copy(
@@ -251,7 +251,10 @@ def assemble(db, draft: RequestText, options: Options):
     )
     ranked = rank(members, draft.prompt, choices)
     limit = options.limit or LIMITS[options.coverage]
-    heading = f"Purpose: {PURPOSES[options.purpose]} · {pack['activity']} · Version {pack['version']}"
+    activity = scope.display(pack["activity"]) if scope else pack["activity"]
+    heading = (
+        f"Purpose: {PURPOSES[options.purpose]} · {activity} · Version {pack['version']}"
+    )
     start = [heading, session_section(db, pack, options)]
     end = [*quotes, changes(db, pack, members, options)]
     end.extend(prior_exchanges(db, pack["activity"], options.exchanges))
@@ -288,7 +291,7 @@ def assemble(db, draft: RequestText, options: Options):
         "rules": 1,
         "renderer": 2 if options.exchanges else 1,
         "pack": pack["id"],
-        "activity": pack["activity"],
+        "activity": activity,
         "version": pack["version"],
         "options": options.snapshot_options(),
         "selected": selected,

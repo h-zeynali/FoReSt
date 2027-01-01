@@ -10,6 +10,18 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
 from assembly import Options, Preview, RequestText, assemble, has_table
+from scope import Project, Scope
+
+
+def scoped_requests(db, scope):
+    packs = scope.packs()
+    if not has_table(db, "ai_requests"):
+        return set()
+    return {
+        r["id"]
+        for r in db.execute("SELECT id,pack FROM ai_requests")
+        if r["pack"] in packs
+    }
 
 
 class ManualRequest(RequestText):
@@ -41,41 +53,56 @@ def router(connect):
     api = APIRouter(prefix="/api/ai-desk")
 
     @api.post("/preview")
-    def preview(item: Preview):
+    def preview(item: Preview, project: Project = None):
         with closing(connect()) as db:
             db.execute("BEGIN")
-            return assemble(db, item, item.selection)
+            scope = Scope(db, project)
+            if item.pack not in scope.packs():
+                raise HTTPException(404, "pack_missing")
+            return assemble(db, item, item.selection, scope)
 
     @api.get("")
-    def history():
+    def history(project: Project = None):
         with closing(connect()) as db:
             db.execute("BEGIN")
+            scope = Scope(db, project)
             if not has_table(db, "ai_requests"):
                 return []
+            allowed = scoped_requests(db, scope)
             requests = {
                 row["id"]: dict(row, responses=[])
                 for row in db.execute("SELECT * FROM ai_requests ORDER BY rowid DESC")
+                if row["id"] in allowed
             }
             if has_table(db, "ai_assemblies"):
                 for row in db.execute("SELECT * FROM ai_assemblies"):
+                    if row["request_id"] not in requests:
+                        continue
                     requests[row["request_id"]]["assembly"] = json.loads(
                         row["snapshot"]
                     )
             responses = {}
             for row in db.execute("SELECT * FROM ai_responses ORDER BY rowid"):
+                if row["request_id"] not in requests:
+                    continue
                 responses[row["id"]] = dict(row)
                 requests[row["request_id"]]["responses"].append(responses[row["id"]])
             if has_table(db, "ai_proposals"):
                 for row in db.execute("SELECT * FROM ai_proposals ORDER BY rowid"):
+                    if row["response_id"] not in responses:
+                        continue
                     responses[row["response_id"]].setdefault("reviews", []).append(
                         dict(row)
                     )
             return list(requests.values())
 
     @api.post("/{request_id}/responses/{response_id}/reviews")
-    def propose(request_id: UUID, response_id: UUID, item: Suggestion):
+    def propose(
+        request_id: UUID, response_id: UUID, item: Suggestion, project: Project = None
+    ):
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            scope = Scope(db, project)
             answer = (
                 has_table(db, "ai_responses")
                 and db.execute(
@@ -83,7 +110,7 @@ def router(connect):
                     (str(response_id), str(request_id)),
                 ).fetchone()
             )
-            if not answer:
+            if not answer or str(request_id) not in scoped_requests(db, scope):
                 raise HTTPException(404, "response_missing")
             if (
                 item.end > len(answer["text"])
@@ -111,11 +138,12 @@ def router(connect):
             return dict(saved)
 
     @api.post("/reviews/{review_id}")
-    def decide(review_id: UUID, item: Decision):
+    def decide(review_id: UUID, item: Decision, project: Project = None):
         if not item.confirmed:
             raise HTTPException(422, "confirmation_required")
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            scope = Scope(db, project)
             key = str(review_id)
             row = (
                 has_table(db, "ai_proposals")
@@ -128,7 +156,7 @@ def router(connect):
                     (key,),
                 ).fetchone()
             )
-            if not row:
+            if not row or not scope.includes(row["activity"]):
                 raise HTTPException(404, "review_missing")
             if row["decision"] and row["decision"] != item.decision:
                 raise HTTPException(409, "already_decided")
@@ -167,17 +195,13 @@ def router(connect):
             )
 
     @api.post("")
-    def approve(item: ManualRequest):
+    def approve(item: ManualRequest, project: Project = None):
         if not item.approved or not item.prompt.strip():
             raise HTTPException(422, "review_required")
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            if (
-                not has_table(db, "context_packs")
-                or not db.execute(
-                    "SELECT 1 FROM context_packs WHERE id=?", (item.pack,)
-                ).fetchone()
-            ):
+            scope = Scope(db, project)
+            if item.pack not in scope.packs():
                 raise HTTPException(404, "pack_missing")
             db.execute("""CREATE TABLE IF NOT EXISTS ai_requests(
                 id TEXT PRIMARY KEY, pack INTEGER NOT NULL REFERENCES context_packs(id),
@@ -226,7 +250,7 @@ def router(connect):
             if item.selection:
                 if any(part.request_id == item.id for part in item.selection.exchanges):
                     raise HTTPException(422, "self_reference")
-                snapshot = assemble(db, item, item.selection)
+                snapshot = assemble(db, item, item.selection, scope)
                 if snapshot["blocked"] or item.stamp != snapshot["stamp"]:
                     raise HTTPException(409, "review_again")
                 db.execute("""CREATE TABLE IF NOT EXISTS ai_assemblies(
@@ -242,17 +266,13 @@ def router(connect):
             return saved
 
     @api.post("/{request_id}/responses")
-    def respond(request_id: UUID, item: Reply):
+    def respond(request_id: UUID, item: Reply, project: Project = None):
         if not item.text.strip():
             raise HTTPException(422, "blank")
         with closing(connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            if (
-                not has_table(db, "ai_requests")
-                or not db.execute(
-                    "SELECT 1 FROM ai_requests WHERE id=?", (str(request_id),)
-                ).fetchone()
-            ):
+            scope = Scope(db, project)
+            if str(request_id) not in scoped_requests(db, scope):
                 raise HTTPException(404, "request_missing")
             db.execute(
                 """INSERT INTO ai_responses(id,request_id,text,received_at)

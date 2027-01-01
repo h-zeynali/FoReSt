@@ -8,6 +8,8 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
+from scope import Project, Scope
+
 
 class Approval(BaseModel):
     approved: StrictBool
@@ -68,9 +70,10 @@ def router(connect):
     api = APIRouter(prefix="/api/context")
 
     @api.get("")
-    def read():
+    def read(project: Project = None):
         with closing(connect()) as db:
             db.execute("BEGIN")
+            scope = Scope(db, project)
             if not db.execute(
                 "SELECT 1 FROM sqlite_master WHERE name='context_packs'"
             ).fetchone():
@@ -83,18 +86,22 @@ def router(connect):
                 dict(r, revisions=[])
                 for r in db.execute("SELECT * FROM context_packs ORDER BY id")
             ]
+            items = scope.activities(items)
+            packs = scope.activities(packs)
             by_id = {p["id"]: p for p in packs}
             for member in db.execute("""SELECT pack,rev FROM pack_members JOIN knowledge_revisions USING(rev)
                                         ORDER BY pack,kind,id"""):
-                by_id[member["pack"]]["revisions"].append(member["rev"])
+                if member["pack"] in by_id:
+                    by_id[member["pack"]]["revisions"].append(member["rev"])
             return {"items": items, "packs": packs}
 
     @api.post("/items")
-    def record(item: Revision):
+    def record(item: Revision, project: Project = None):
         if not item.text.strip():
             raise HTTPException(422, "empty")
         with closing(connect()) as db, db:
             prepare(db, item)
+            item.activity = Scope(db, project).key(item.activity, True)
             if not db.execute(
                 "SELECT 1 FROM captures WHERE id=?", (str(item.source),)
             ).fetchone():
@@ -133,9 +140,10 @@ def router(connect):
             return {"rev": result.lastrowid}
 
     @api.post("/packs")
-    def build(item: Build):
+    def build(item: Build, project: Project = None):
         with closing(connect()) as db, db:
             prepare(db, item)
+            item.activity = Scope(db, project).key(item.activity, True)
             version = db.execute(
                 "SELECT COALESCE(MAX(version),0) FROM context_packs WHERE activity=?",
                 (item.activity,),

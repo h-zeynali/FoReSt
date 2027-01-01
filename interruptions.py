@@ -9,16 +9,17 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
+from scope import Project, Scope
 from sessions import Packet, history, validate_packet
 
 
-class Scope(BaseModel):
+class SessionScope(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session: int = Field(strict=True, ge=1)
     previous: int = Field(strict=True, ge=0)
 
 
-class Priority(Scope):
+class Priority(SessionScope):
     id: UUID
     approved: StrictBool
     choice: Literal["priority"]
@@ -26,7 +27,7 @@ class Priority(Scope):
     reason: str = Field(max_length=500)
 
 
-class Review(Scope):
+class Review(SessionScope):
     task: UUID
     revision: int = Field(strict=True, ge=1)
     target: str = Field(min_length=1, max_length=120)
@@ -47,19 +48,21 @@ def exists(db, name):
     ).fetchone()
 
 
-def log(db):
+def log(db, scope):
     if not exists(db, "focus_log"):
         return []
-    return [
-        dict(json.loads(r["detail"]), seq=r["seq"], recorded=r["recorded"])
-        for r in db.execute(
-            "SELECT seq,recorded,detail FROM focus_log ORDER BY seq DESC"
-        )
-    ]
+    return scope.activities(
+        [
+            dict(json.loads(r["detail"]), seq=r["seq"], recorded=r["recorded"])
+            for r in db.execute(
+                "SELECT seq,recorded,detail FROM focus_log ORDER BY seq DESC"
+            )
+        ]
+    )
 
 
-def inspect(db, item):
-    events = log(db)
+def inspect(db, item, scope):
+    events = log(db, scope)
     last = (
         exists(db, "activity_log")
         and db.execute(
@@ -68,6 +71,7 @@ def inspect(db, item):
     )
     if (
         not last
+        or not scope.includes(last["activity"])
         or last["action"] == "pause"
         or item.session != last["seq"]
         or item.previous != (events[0]["seq"] if events else 0)
@@ -84,7 +88,7 @@ def inspect(db, item):
             "unset",
         )
 
-    activity = last["activity"]
+    activity = scope.display(last["activity"])
     result = {
         "activity": activity,
         "priority": level(activity),
@@ -107,6 +111,8 @@ def inspect(db, item):
     )
     if not row or row["seq"] != item.revision or row["status"] == "done":
         raise HTTPException(409, "stale_task")
+    if dict(row).get("project_id") != scope.project:
+        raise HTTPException(409, "foreign_task")
     if (
         item.target == activity
         or not item.target.strip()
@@ -170,18 +176,19 @@ def router(connect):
     api = APIRouter(prefix="/api/interruptions")
 
     @api.get("")
-    def read():
-        with closing(connect()) as db:
-            return log(db)
-
-    @api.post("/preview")
-    def preview(item: Review):
+    def read(project: Project = None):
         with closing(connect()) as db:
             db.execute("BEGIN")
-            return inspect(db, item)
+            return log(db, Scope(db, project))
+
+    @api.post("/preview")
+    def preview(item: Review, project: Project = None):
+        with closing(connect()) as db:
+            db.execute("BEGIN")
+            return inspect(db, item, Scope(db, project))
 
     @api.post("")
-    def decide(item: Priority | Decision):
+    def decide(item: Priority | Decision, project: Project = None):
         if not item.approved:
             raise HTTPException(422, "approval_required")
         with closing(connect()) as db, db:
@@ -189,7 +196,10 @@ def router(connect):
             db.execute("""CREATE TABLE IF NOT EXISTS focus_log(
                 seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, recorded TEXT NOT NULL,
                 payload TEXT NOT NULL, detail TEXT NOT NULL)""")
+            scope = Scope(db, project)
             payload = item.model_dump_json()
+            if project:
+                payload = str(project) + payload
             saved = db.execute(
                 "SELECT payload FROM focus_log WHERE id=?", (str(item.id),)
             ).fetchone()
@@ -197,7 +207,8 @@ def router(connect):
                 if saved[0] != payload:
                     raise HTTPException(409, "approval_conflict")
             else:
-                result = inspect(db, item)
+                result = inspect(db, item, scope)
+                result["activity"] = scope.key(result["activity"])
                 now = datetime.now(UTC).isoformat()
                 if isinstance(item, Decision):
                     if item.day.isoformat() != result["day"]:
@@ -207,7 +218,12 @@ def router(connect):
                     ):
                         raise HTTPException(422, "future_date_required")
                     if item.choice in ("switch", "resume"):
-                        switch(db, item, result, now)
+                        switch(
+                            db,
+                            item,
+                            result | {"target": scope.key(item.target, True)},
+                            now,
+                        )
                     elif item.packet is not None:
                         raise HTTPException(422, "unexpected_packet")
                     result["revisit"] = (
@@ -222,6 +238,6 @@ def router(connect):
                         json.dumps(result | {"choice": item.choice}),
                     ),
                 )
-            return {"events": log(db), "sessions": history(db)}
+            return {"events": log(db, scope), "sessions": history(db, scope)}
 
     return api
