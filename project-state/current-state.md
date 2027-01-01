@@ -1,6 +1,6 @@
 # Current state
 
-Verified main and origin/main at 7a103dd after [PR #31](https://github.com/h-zeynali/FoReSt/pull/31) merged. The tree matches 19754be and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53213602559) passed. Main includes [P2](https://github.com/h-zeynali/FoReSt/pull/25), [offline handoff and review helpers](https://github.com/h-zeynali/FoReSt/pull/24) and [return previews](../docs/plans/handoff-returns.md). The helpers have no runtime integration. Reconcile newer reviews against the [development checkpoint](project.json).
+Verified main and origin/main at 2e83d7b after [PR #32](https://github.com/h-zeynali/FoReSt/pull/32) merged. The tree matches ae9bf7b. See [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53217120897). Main includes [P2](https://github.com/h-zeynali/FoReSt/pull/25), [offline handoff and review helpers](https://github.com/h-zeynali/FoReSt/pull/24) and [return previews](../docs/plans/handoff-returns.md). The helpers have no runtime integration. Reconcile newer reviews against the [development checkpoint](project.json).
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-[P3](../docs/linked-knowledge.md) provides the integrated local graph and dated references. [P4](../docs/execution-state.md) adds integrated assignments, prerequisites, per-criterion evidence and separate owner acceptance. [P7](../docs/readiness-assessment.md) prepares and compares a manual review. [P5](../docs/dashboard.md) on feat/project-dashboard adds portfolio counts, focus, deadlines and evidence drill-down. Runtime handoff delivery remains pending.
+[P3](../docs/linked-knowledge.md) provides the integrated local graph and dated references. [P4](../docs/execution-state.md) adds integrated assignments, prerequisites, per-criterion evidence and separate owner acceptance. [P7](../docs/readiness-assessment.md) prepares and compares a manual review. [P5](../docs/dashboard.md) adds portfolio counts, focus, deadlines and evidence drill-down. Runtime handoff delivery remains pending. The [agent transition](active-task.md) and [next steps](next-steps.md) identify where to resume.

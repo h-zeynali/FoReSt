@@ -1,5 +1,5 @@
-# P5 | Portfolio and project dashboard
+# Agent transition
 
-The owner assigned P5 to Agent 2 on feat/project-dashboard from 7a103dd in FoReSt-VM. Checked [#28](https://github.com/h-zeynali/FoReSt/issues/28) and found no competing open PR. Own dashboard.py, dashboard UI, focused tests, app wiring, CI scope, guides and the shared checkpoint.
+P5 is complete. The owner approved [#32](https://github.com/h-zeynali/FoReSt/pull/32), merged at 2e83d7b. Local main and origin/main matched exactly. The merged tree matched the approved head ae9bf7b. The [dashboard walkthrough](../docs/dashboard.md) records AC-30 and AC-31.
 
-Exercise PRJ-04, AC-30 and AC-31 using registered projects, Sessions focus, scoped P3 evidence and P4 execution revisions. Counts and drill-downs are read-only and preserve the distinction between reports, verification and acceptance. P6 handoff delivery and applying returned changes require separate authorization.
+This checkpoint hands the repository to the next agent. The owner will assign the next implementation separately. Review [the next steps](next-steps.md) and [ownership notice](https://github.com/h-zeynali/FoReSt/issues/28) against current GitHub state before editing.

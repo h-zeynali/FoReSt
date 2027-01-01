@@ -161,3 +161,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 4697108 adds the local portfolio API, scope-aware dated drill-down, focused session, deadlines and regression tests.
 - 06173a1 adds the dashboard UI, shared scope navigation and browser tests for mixed-script review, evidence updates and session isolation.
 - The [walkthrough](../docs/dashboard.md), roadmap, requirements and shared checkpoint describe the two-project and source-gap scenarios. The browser workflow and regressions exceed the usual line target. Review the API, UI and documentation commits individually.
+
+## P5 integration and agent transition
+
+- Merged approved [#32](https://github.com/h-zeynali/FoReSt/pull/32) at 2e83d7b and verified local main, origin/main and the approved ae9bf7b tree.
+- The documentation-only handoff updates the shared checkpoint and [next steps](next-steps.md) for the incoming agent. P6 remains a proposed assignment, with a scoped preview first.
+- Historical local worktrees had clean working directories and were ancestors of merged main at the handoff check. They remain available.

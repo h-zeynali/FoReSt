@@ -111,3 +111,7 @@ Verified [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53207394470)
 ## 2027-01-01 | Codex | P5
 
 Merged approved #31 and verified [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53213602559). Checked #28 and the open reviews before branching. Used feat/project-dashboard in the primary checkout. Verified 90 tests on Windows and Edge with the production bundle, Ruff, Prettier, TypeScript and 392 local links. Existing Starlette TestClient deprecation warning remains. The [walkthrough](../docs/dashboard.md) covers the portfolio, source-aware counts, navigation and refresh behavior. Review head and CI before separate merge approval.
+
+## 2027-01-01 | Codex | P5 integration and transition
+
+Verified the approved dashboard head and successful PR CI. Merged #32 and fast-forwarded main in FoReSt-VM. Rebuilt the web bundle and ran the dashboard and readiness API and browser tests with Edge. All seven passed. The existing Starlette TestClient deprecation warning remains. See the [merged main checks](https://github.com/h-zeynali/FoReSt/actions/runs/53217120897) and [next steps](next-steps.md). No runtime integration work was started during handoff.

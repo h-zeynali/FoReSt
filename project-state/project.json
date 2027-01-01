@@ -8,19 +8,19 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "7a103dd5468686c4307eac21c04f2444827487d3",
+    "commit": "2e83d7b380ebdc29fac5c13a0d96330d8ad92451",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 31,
-    "approvedHead": "19754beef7d29aceaf9a995b0e14d46a82e0b5f1",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53213602559",
-    "lastIntegrated": "P7 readiness assessment"
+    "mergedReview": 32,
+    "approvedHead": "ae9bf7ba83b51976530f26ef7b0fe79f026c9e50",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53217120897",
+    "lastIntegrated": "P5 portfolio and project dashboard"
   },
   "assignment": {
     "id": "P5",
     "branch": "feat/project-dashboard",
     "owner": "Project owner",
     "worker": "Codex (Agent 2)",
-    "status": "prepared_for_review",
+    "status": "merged",
     "scope": "Local multi-project dashboard, focused session, dated acceptance and evidence drill-down.",
     "dependencies": [
       "P1",
@@ -33,14 +33,12 @@
       "AC-31 for separate report and acceptance counts with dated, source-aware evidence."
     ],
     "blockers": [],
-    "pending": [
-      "Check the branch review and exact head. Obtain explicit owner approval before any merge."
-    ]
+    "pending": []
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the portfolio and evidence drill-down. Verify head and checks and obtain owner approval before any merge.",
-    "candidate": "P6 runtime handoff contract and P7 integration planning",
+    "action": "The incoming agent checks Git and open claims and obtains the owner's scope for the first P6 runtime slice.",
+    "candidate": "P6 scoped handoff preview and explicit approval contract",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
