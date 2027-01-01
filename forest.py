@@ -16,6 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from ai_desk import router as ai_router
 from dashboard import router as dashboard_router
 from execution_state import router as execution_router
+from handoff_preview import router as handoff_router
 from interpretations import router as interpretation_router
 from interruptions import router as interruption_router
 from knowledge import router
@@ -123,6 +124,7 @@ def create_app(path: Path):
     api.include_router(linked_router(lambda: connect(path)))
     api.include_router(execution_router(lambda: connect(path)))
     api.include_router(dashboard_router(lambda: connect(path)))
+    api.include_router(handoff_router(lambda: connect(path)))
     api.include_router(readiness_router(lambda: connect(path)))
     api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
