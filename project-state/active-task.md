@@ -1,5 +1,5 @@
-# Context Selection & Assembly review
+# Context Selection & Assembly D
 
-Codex owns [#13](https://github.com/h-zeynali/FoReSt/issues/13) in FoReSt-assembly, branch feat/context-selection-assembly from b1b8619. The owner approved [#12](https://github.com/h-zeynali/FoReSt/pull/12) and implementation of slices A–C. Scope includes selection.py, assembly.py, ai_desk.py, desk UI, tests, CI and documentation.
+Codex owns [#15](https://github.com/h-zeynali/FoReSt/issues/15) on feat/prior-exchanges in FoReSt-exchanges from a33a17f. The owner approved merging #14 and implementing D. Scope covers assembly.py, ai_desk.py, desk UI, tests, guides and shared state. No new service, storage migration or knowledge changes.
 
-Review [AC-21 through AC-25](../docs/requirements/acceptance-criteria.md#proposed-context-selection-and-assembly), especially omitted evidence, stale approval, local source restrictions, whole-pack compatibility and exact restart replay. The feature PR needs its own owner merge approval. D requires a separate scope decision.
+Review [AC-26](../docs/requirements/acceptance-criteria.md#proposed-context-selection-and-assembly) using the [history walkthrough](../docs/context-selection.md#quote-an-earlier-exchange). Check exact Unicode ranges, original request linkage, independent approval after edits and retention disclosure. Merge requires separate owner approval.

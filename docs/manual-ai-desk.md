@@ -30,4 +30,4 @@ Open http://127.0.0.1:8000. Reuse this directory on restart. The local SQLite da
 
 ## How much context is included?
 
-The default preview copies the whole version with local capture IDs. Choose [Select context](context-selection.md) to review a subset, add exact quotations and checkpoint fields, or compare versions. A saved selection reopens its frozen copy text. Earlier replies stay in their original history.
+The default preview copies the whole version with local capture IDs. Choose [Select context](context-selection.md) to review a subset, add exact quotations and checkpoint fields, or compare versions. A saved selection reopens its frozen copy text. Use [Earlier exchanges](context-selection.md#quote-an-earlier-exchange) to quote a passage from a prompt or unverified reply in the same activity. Replies stay with their original request. Each new selection starts with history excluded.
