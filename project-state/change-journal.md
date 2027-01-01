@@ -106,3 +106,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - c148166: web/tasks.tsx, web/tasks.css and web/main.tsx add draft review, task filters, bidirectional navigation and history.
 - d96ed97: tests/test_tasks.py exercises the API and RTL browser workflow, including rollback and a lost response.
 - README, docs/tasks.md, setup, workflow, roadmap and project-state record the walkthrough and limits. The diff exceeds the usual size target to test both sides of the link together with approval and revision controls. Review API, UI and tests by commit.
+
+## AC-05 | Activity switching and interruptions
+
+- b3cac55: interruptions.py, sessions.py, forest.py and CI add review, independent priority history, approval retries and atomic switching.
+- a3b61da: web/interruptions.tsx, sessions.tsx, sessions.css, main.tsx and tasks.tsx add comparison, scheduling and return plans.
+- 85c4c74: tests/test_interruptions.py checks refusal, priority protection, stale state, rollback, version pins and RTL return.
+- README, session and task guides, setup checks, workflow, roadmap and project-state record the boundaries and walkthrough. The combined change exceeds the usual review target to exercise both sides of the transactional switch through the UI. Review by commit.

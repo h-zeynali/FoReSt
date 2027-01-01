@@ -12,6 +12,14 @@ A Context Session is a period of work on an activity. On a pause or deliberate s
 
 On return, show the stored stopping point first. Present subsequent evidence separately so it cannot change the remembered session. For travel or a long absence, compare the last active state with new captures, changed decisions, deadlines, risks, unresolved questions and remaining commitments. Explain a suggested re-entry action. Mark stale sources and offer a [controlled refresh](context-refresh-workflow.md).
 
+## Interruption review
+
+Implemented for [AC-05](../activity-sessions.md#review-an-interruption). Project text prefills an editable destination. Activities use exact names. Only a separate confirmation with a reason changes the active activity's priority. The history records the local user, time and previous and new levels.
+
+- POST /api/interruptions/preview reads the active session sequence, last event sequence (previous), unfinished task ID, revision and target. Blocked work suggests continuing. Otherwise the higher activity priority wins. Unset ranks alongside Normal. On a tie, a task or commitment due by the server's local day suggests switching. Otherwise keep focus. The user can override this initial rule. Wider planning factors remain open.
+- POST /api/interruptions requires approved=true and a UUID in id. Priority uses session, previous, level and reason. Other choices carry the reviewed inputs and day. Continue and later record only the choice and its basis. Later adds a future revisit date. A new task decision supersedes that review. Completed tasks are hidden.
+- Switch and resume also require A's complete pause packet. One transaction rechecks the review, saves A, starts B from the task title or restores B's latest pause, and records the decision. A failure rolls back every step. Retry a lost response with the identical ID and payload. Changed reuse or stale state returns 409. GET /api/interruptions reads newest first. The local plain-text log includes task details and submitted packets.
+
 ## PROPOSED — failure and recovery
 
 A [proposed manual request](../plans/context-selection-assembly.md#evidence-contract) may quote specific fields of a saved checkpoint. Show the checkpoint time, activity and pinned version before inclusion. Switching the active session cannot change an approved request or grant permission to copy a packet.
