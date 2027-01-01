@@ -37,3 +37,19 @@ These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [propos
 | AC-24 | Mix Persian joiners, Arabic letter variants, combining marks, C++ and 10G. Toggle RTL and locale. Edit terms and inspect the preview by keyboard. | Matching uses derived keys. Original text, punctuation and copy order survive. Show why each result qualified. |
 | AC-25 | Cancel, edit the prompt, simulate denied evidence before approval, lose a successful save response and retry. Restart with newer knowledge, then reopen a pre-selection request. | Cancellation leaves no record. Changed or denied material needs review. Retry saves once. Each history entry reproduces its original material. Only explicit copy writes the clipboard. No app transmission or knowledge edits. |
 | AC-26 | Select part of one earlier response and simulate changing accounts using a different provider label. | Only the chosen excerpt appears with provenance and an unverified label. The original request retains its responses. |
+
+## Proposed project continuity checks
+
+Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects. Apply AC-17 above to FoReSt development separately. These checks describe future behavior.
+
+| ID | Exercise | Observable result |
+| --- | --- | --- |
+| AC-27 | Create a mixed-direction project inline during task review. Rename, restart and select it from navigation and context. Race two identical names. | One stable ID resolves everywhere. One duplicate attempt fails visibly. Draft, original text, links and historical names survive. |
+| AC-28 | Save raw input without a project. Try to associate old labels and two activities both named Review with different projects. Cancel a proposed mapping. | No forced project, auto-creation or silent merge. Originals and prior packs stay intact. Explicit links isolate retrieval, session recovery, priorities and request history by project. |
+| AC-29 | Trace a requirement to a feature, component, PR, task and test in both directions. Replace a decision and revoke access to one source. | All four views resolve the same IDs. Prior rationale and dated references survive. Show a gap without disclosing denied content. |
+| AC-30 | Open software, family, learning and housing projects offline. Reassign a scoped task and check the machine-readable state. | Each project has one current revision, owners, workers, dependencies, criteria and a next step or explicit blocker. Non-software work needs no Git. The focused session is unchanged. |
+| AC-31 | Merge a PR with a failing check or receive an inspection report missing a criterion. Disconnect the source. | Dashboard distinguishes reported progress from acceptance. Counts trace to dated evidence. Stale or incomplete work stays visible without a refresh. |
+| AC-32 | Give a new worker only an approved project handoff. Try to include unrelated family evidence and change the AI destination. | Worker can name scope, rationale, checks and next action without chat. No unrelated evidence, calls or permission transfer. Changed requests require fresh approval. |
+| AC-33 | Two workers return different results against the same base. Reject one change, accept another and replay the submission. | Reports remain attributable. Stale edits require reconciliation. Only approved changes affect knowledge and execution history, once. |
+| AC-34 | Prepare a read-only review at a known revision with a missing decision, outdated handoff and failed check. | Report gives severity, precise references, expected and actual state, corrective action and explicit unknowns. No mutation, automatic scan, AI call, branch, commit or PR. |
+| AC-35 | Compare the returned report with conflicting agreements and an unsupported claim of completion. | Identify verified work, omissions, contradictions, needed corrections and next-step readiness per criterion. No automatic acceptance or correction. |

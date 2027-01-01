@@ -2,9 +2,9 @@
 
 ## CONFIRMED — functional requirements
 
-FoReSt helps one person recover relevant context from multiple sources. Its primary outcome is knowing what happened, what remains uncertain and what to do next, with evidence the user can inspect.
+FoReSt helps one person recover relevant context from multiple sources. Its primary outcome is knowing what happened, what remains uncertain and what to do next, with evidence the user can inspect. One owner may coordinate simultaneous projects executed personally, by teams or by AI. Preserve [project continuity](../product/project-knowledge.md) across workers, accounts and tools.
 
-Use [UC-01 through UC-08](../product/product-vision.md) for intent and [acceptance scenarios](acceptance-criteria.md) for observable outcomes.
+Use [UC-01 through UC-11](../product/product-vision.md) for intent and [acceptance scenarios](acceptance-criteria.md) for observable outcomes.
 
 ### Functional boundaries and acceptance checks
 
@@ -24,6 +24,12 @@ Use [UC-01 through UC-08](../product/product-vision.md) for intent and [acceptan
 | AI-01 | Require explicit approval for every local or remote AI request, including retries. Show context and editable prompt before provider/model selection and approval. | Opening a pack sends nothing. |
 | AI-02 | Support integrated execution and manual copy/paste. Keep request and response histories separate and record provider/model when known. | A pasted answer belongs to its original request. |
 | AI-03 | Require separate explicit approval to apply AI-derived knowledge. | Saving a response alone leaves knowledge unchanged. |
+| PRJ-01 | Every project has a stable ID and a unique name across FoReSt. Use the same searchable list and inline creation at every project selection point. Preserve raw unassigned input. | AC-27, AC-28 |
+| PRJ-02 | Maintain four linked project views, versioned decisions, typed relationships, original evidence and machine-readable current state for every active project. | AC-29, AC-30 |
+| PRJ-03 | Track responsible owner and assigned worker, scope, dependencies, deliverable and acceptance criteria per task. Distinguish evidence, status and acceptance. | AC-30, AC-31 |
+| PRJ-04 | Show portfolio and project dashboards derived from authorized records, with freshness, pending work, latest verified result and next step. | AC-30, AC-31 |
+| PRJ-05 | Support a scoped handoff to a human or AI, a return report and separately reviewed updates to durable project knowledge and execution state. | AC-32, AC-33 |
+| PRJ-06 | Prepare a project-specific read-only health check. Compare returned findings with prior agreements and evidence before recommending readiness. | AC-34, AC-35 |
 
 ### Internationalization across the data lifecycle
 
@@ -41,6 +47,7 @@ Use [UC-01 through UC-08](../product/product-vision.md) for intent and [acceptan
 - SEC-01: Protect credentials in secure storage. Keep secrets out of Git and prevent unauthorized disclosure of personal data. Enforce source grants and require explicit approval for external or destructive actions. Keep an audit trail of scope, actor, decision and outcome.
 - REL-01: A successful capture survives a restart. Preserve originals and previously valid history on failed processing. Expose incomplete work to the user.
 - UX-01: Accept raw input without mandatory classification. Keep evidence, uncertainty and priority reasons inspectable. Export multilingual content without destroying original text. Validate AC-15 and AC-16.
+- Apply SEC-01 and I18N-01 through I18N-06 to project selection, assignments, dashboards, reports and handoffs. Share only explicitly authorized fields. Cross-project links, copied packs and worker changes confer no permissions. FoReSt must remain usable by one person without Git, a team account or an AI provider.
 
 ## PROPOSED — design
 
