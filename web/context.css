@@ -1,0 +1,101 @@
+.views,
+.actions,
+.selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.views {
+  margin-bottom: 20px;
+}
+.views button[aria-pressed="true"] {
+  background: #dce9da;
+  border-color: #aec6b1;
+}
+.link {
+  margin-top: 16px;
+  background: #edf5ed;
+  border: 0;
+}
+.core {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.core.box,
+.proposal {
+  padding: 22px;
+}
+.core label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0;
+}
+.core .selectors label {
+  flex: 1 1 190px;
+}
+.core select,
+.core input,
+.core textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #becfc4;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+.core textarea,
+.core input {
+  font-size: 16px;
+  font-weight: 400;
+}
+.core textarea:focus {
+  outline: 2px solid #46826b;
+}
+.core article,
+.core details,
+.actions,
+.core time {
+  margin-top: 14px;
+}
+.core details {
+  padding: 12px;
+  background: #ecf1ea;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.core summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.core code,
+.core time {
+  display: block;
+}
+.core details p {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.proposal {
+  background: #dce9da;
+  border-radius: 14px;
+}
+.core mark {
+  padding: 4px 10px;
+  background: #ffedc5;
+  border-radius: 8px;
+}
+.core blockquote {
+  margin: 10px 0;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid #aac3b5;
+  color: #596e62;
+}

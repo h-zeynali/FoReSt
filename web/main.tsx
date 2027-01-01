@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import t from "./en";
+import { ContextDesk, labels } from "./context";
 import "./style.css";
 
 type Item = { id: string; text: string; created_at: string; origin: string };
@@ -26,6 +27,8 @@ function Hills() {
   );
 }
 function App() {
+  const [desk, setDesk] = useState(false);
+  const [source, setSource] = useState("");
   const [items, setItems] = useState<Item[]>([]);
   const [text, setText] = useState("");
   const [rtl, setRtl] = useState(false);
@@ -123,93 +126,131 @@ function App() {
         </nav>
       </header>
       <main>
-        <section className="intro">
-          <Hills />
-          <h1>{t.title}</h1>
-          <p>
-            <bdi>{t.intro}</bdi>
-          </p>
-        </section>
-        <div className="box">
-          <textarea
-            ref={field}
-            dir="auto"
-            aria-label={t.text}
-            value={text}
-            readOnly={busy}
-            placeholder={t.placeholder}
-            onChange={(e) => {
-              setText(e.target.value);
-              draft.current = null;
-              setStatus("");
+        <div className="views">
+          <button
+            aria-pressed={!desk}
+            onClick={() => {
+              setDesk(false);
+              setSource("");
             }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-                e.preventDefault();
-                void save();
-              }
+          >
+            {t.title}
+          </button>
+          <button aria-pressed={desk} onClick={() => setDesk(true)}>
+            {labels.context}
+          </button>
+        </div>
+        {desk ? (
+          <ContextDesk
+            captures={items}
+            source={source}
+            format={format}
+            back={() => {
+              setDesk(false);
+              setSource("");
             }}
           />
-          <footer>
-            <span>
-              {t.activity} · {t.idle}
-            </span>
-            <kbd dir="ltr">{t.shortcut}</kbd>
-            <button
-              className="save"
-              disabled={busy || !text.trim() || tooLong}
-              onClick={save}
-            >
-              {busy ? t.saving : status === t.failed ? t.retry : t.save}
-            </button>
-          </footer>
-        </div>
-        <div
-          dir="auto"
-          role="status"
-          className={status === t.saved ? "ok" : "error"}
-        >
-          {tooLong ? t.long : status}
-        </div>
-        <h2>
-          {t.inbox} <small>{items.length}</small>
-        </h2>
-        {load && (
-          <p dir="auto">
-            {load}{" "}
-            {load === t.loadError && (
-              <button onClick={refresh}>{t.reload}</button>
-            )}
-          </p>
-        )}
-        {!load && !items.length && (
-          <div className="empty">
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 40 40"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M4 23 10 9H30L36 23V32H4ZM4 23H14L17 26H23L26 23H36" />
-            </svg>
-            <b>{t.empty}</b>
-            <bdi>{t.hint}</bdi>
-          </div>
-        )}
-        {items.map((item) => (
-          <article key={item.id}>
-            <div>
-              <span>{t.origin}</span>
-              <time dateTime={item.created_at} dir="auto">
-                {format.format(new Date(item.created_at))}
-              </time>
+        ) : (
+          <>
+            <section className="intro">
+              <Hills />
+              <h1>{t.title}</h1>
+              <p>
+                <bdi>{t.intro}</bdi>
+              </p>
+            </section>
+            <div className="box">
+              <textarea
+                ref={field}
+                dir="auto"
+                aria-label={t.text}
+                value={text}
+                readOnly={busy}
+                placeholder={t.placeholder}
+                onChange={(e) => {
+                  setText(e.target.value);
+                  draft.current = null;
+                  setStatus("");
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    void save();
+                  }
+                }}
+              />
+              <footer>
+                <span>
+                  {t.activity} · {t.idle}
+                </span>
+                <kbd dir="ltr">{t.shortcut}</kbd>
+                <button
+                  className="save"
+                  disabled={busy || !text.trim() || tooLong}
+                  onClick={save}
+                >
+                  {busy ? t.saving : status === t.failed ? t.retry : t.save}
+                </button>
+              </footer>
             </div>
-            <p dir="auto">{item.text}</p>
-          </article>
-        ))}
+            <div
+              dir="auto"
+              role="status"
+              className={status === t.saved ? "ok" : "error"}
+            >
+              {tooLong ? t.long : status}
+            </div>
+            <h2>
+              {t.inbox} <small>{items.length}</small>
+            </h2>
+            {load && (
+              <p dir="auto">
+                {load}{" "}
+                {load === t.loadError && (
+                  <button onClick={refresh}>{t.reload}</button>
+                )}
+              </p>
+            )}
+            {!load && !items.length && (
+              <div className="empty">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M4 23 10 9H30L36 23V32H4ZM4 23H14L17 26H23L26 23H36" />
+                </svg>
+                <b>{t.empty}</b>
+                <bdi>{t.hint}</bdi>
+              </div>
+            )}
+            {items.map((item) => (
+              <article key={item.id}>
+                <div>
+                  <span>{t.origin}</span>
+                  <time dateTime={item.created_at} dir="auto">
+                    {format.format(new Date(item.created_at))}
+                  </time>
+                </div>
+                <p dir="auto">{item.text}</p>
+                <button
+                  className="link"
+                  onClick={() => {
+                    setSource(item.id);
+                    setDesk(true);
+                    window.scrollTo(0, 0);
+                  }}
+                >
+                  {labels.add}
+                </button>
+              </article>
+            ))}
+          </>
+        )}
       </main>
     </div>
   );
