@@ -1,0 +1,152 @@
+.linked {
+  width: min(940px, 95vw);
+  max-height: 92dvh;
+  padding: 0 clamp(14px, 3vw, 28px) 25px;
+  border: 0;
+  color: inherit;
+  background: #f7f8f3;
+  border-radius: 18px;
+  box-shadow: 0 12px 60px #123a3033;
+}
+.linked::backdrop {
+  background: #123a3080;
+}
+.lk-head,
+.lk-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lk-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f8f3;
+  border-bottom: 1px solid #d5ded6;
+  margin-bottom: 16px;
+}
+.lk-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #e6ede5;
+  border-radius: 12px;
+  margin: 18px 0 8px;
+}
+.lk-tabs button {
+  background: none;
+  border-color: transparent;
+}
+.linked .lk-tabs button[aria-pressed="true"] {
+  background: #195743;
+  color: white;
+}
+.lk-note,
+.lk-current span,
+.lk-list span,
+.lk-edge span,
+.lk-current code {
+  color: #516c60;
+  font-size: 13px;
+}
+.lk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+.lk-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-height: 49dvh;
+  overflow: auto;
+  margin-top: 8px;
+}
+.lk-list button {
+  text-align: start;
+  min-width: 0;
+  padding: 12px;
+  display: grid;
+  gap: 5px;
+}
+.lk-list bdi {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lk-list button[aria-pressed="true"] {
+  background: #dfefde;
+  border-color: #52816c;
+}
+.lk-detail {
+  min-width: 0;
+  scroll-margin-block-start: 80px;
+  background: white;
+  border: 1px solid #d5ded6;
+  border-radius: 14px;
+  padding: 18px;
+}
+.lk-detail:focus {
+  outline: none;
+}
+.lk-detail h3 {
+  margin: 14px 0 8px;
+  font-size: 17px;
+}
+.lk-current h3 {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.lk-detail p,
+.lk-current h3,
+.lk-go {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.lk-current code {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.lk-detail section {
+  border-top: 1px solid #dee5dd;
+  padding-block: 12px;
+}
+.lk-detail details div {
+  margin-top: 8px;
+}
+.linked .lk-detail textarea {
+  min-height: 84px;
+}
+.lk-go {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  text-align: start;
+  background: #f6faf5;
+}
+.lk-detail button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.linked :is(input, textarea, button, select, summary) {
+  scroll-margin-block-start: 84px;
+}
+@media (max-width: 680px) {
+  .lk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lk-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lk-list {
+    max-height: 22dvh;
+  }
+  .lk-detail {
+    padding: 12px;
+  }
+}

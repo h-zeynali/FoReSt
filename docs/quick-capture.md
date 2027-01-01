@@ -38,11 +38,11 @@ This first pass covers native Quick Capture entries. File imports and AI excerpt
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
-uv run --locked ruff format --check forest.py knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff check forest.py knowledge.py linked_knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect 45 passing tests including [projects](projects.md), [interruption review](activity-sessions.md#review-an-interruption), [tasks](tasks.md), interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Checks include [linked knowledge](linked-knowledge.md), [projects](projects.md), [interruption review](activity-sessions.md#review-an-interruption), [tasks](tasks.md), interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).

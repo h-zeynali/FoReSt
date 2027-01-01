@@ -17,6 +17,7 @@ from ai_desk import router as ai_router
 from interpretations import router as interpretation_router
 from interruptions import router as interruption_router
 from knowledge import router
+from linked_knowledge import router as linked_router
 from projects import router as project_router
 from scope import router as scope_router
 from sessions import router as session_router
@@ -116,6 +117,7 @@ def create_app(path: Path):
     api.include_router(interpretation_router(lambda: connect(path)))
     api.include_router(interruption_router(lambda: connect(path)))
     api.include_router(router(lambda: connect(path)))
+    api.include_router(linked_router(lambda: connect(path)))
     api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
     api.include_router(scope_router(lambda: connect(path)))

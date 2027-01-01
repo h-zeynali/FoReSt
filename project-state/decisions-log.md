@@ -106,3 +106,9 @@ Add optional project ID and revision fields only on the first linked task write.
 ## P2 | Project scope
 
 2027-01-01 | Owner approved merging #22 and implementing P2. Use a project ID and exact name to resolve a stable internal activity key. Preserve existing activity keys, versions and approved copies. Unassigned records remain independent. OQ-12 uses a single explicit whole-activity binding with reviewed counts and no automatic merge. The link cannot be undone through this UI. Splitting, undo and batch mapping remain open. Scope is a local organizational filter. Keep a single active session and explicitly pause before cross-project work.
+
+## P3 | Reviewable links
+
+2027-01-01 | Owner assigned P3 to Agent 2. Use a single local append-only event table and a shared view of existing task and knowledge revisions. Duplicating source text across four stores risks inconsistent permissions. Pin both revisions when linking so later edits are discoverable without silently changing the supporting evidence. The review stamp covers the full selected graph, trading occasional extra reviews for a simple stale-write check on small collections. Reuse the registry's stored access check. Hide a task if a source attached before assignment is unavailable. Keep opaque gaps and removal dates for traceability.
+
+Manual references add no authority. The [local contract](../docs/linked-knowledge.md#local-contract-and-limits) leaves external synchronization, runtime acceptance and the wider proposed ADR open. A confirmed relationship expresses user intent only.

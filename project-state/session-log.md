@@ -95,3 +95,7 @@ Merged approved #21 as 5b88d63 and verified local and remote main, the approved 
 ## 2027-01-01 | Codex | P2
 
 Merged #22 as 25d146f and verified equality with the approved tree, origin/main and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53191315673). See [journal](change-journal.md) for branch commits. All 45 tests passed on Windows with Chrome, along with build, Prettier and Ruff. Existing Starlette test client deprecation warning remains. Observed the independent #24 review without importing its changes. Review P2 and await explicit merge approval.
+
+## 2027-01-01 | Codex | P3
+
+Verified origin/main at 35f8447 and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53198449530), checked open claims and found no competing PR. Worked in the owner's primary checkout on feat/linked-knowledge. See [journal](change-journal.md) for commits and [walkthrough](../docs/linked-knowledge.md) for manual checks. Tightened the pre-assignment source check, mounted the dialog on demand and verified the old rationale in both history and the pinned link. Windows and Edge passed 77 tests, Ruff checks and formatting, Prettier and the production build. The existing Starlette TestClient deprecation warning remains. Review P3 and await separate merge approval.

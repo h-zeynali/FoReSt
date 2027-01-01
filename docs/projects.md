@@ -1,6 +1,6 @@
 # Project registry and shared picker
 
-P1 covers [AC-27](requirements/acceptance-criteria.md#proposed-project-continuity-checks) in navigation and task review. P2 extends the picker to [activity scope](#activity-scope). Assigning a task never switches activity.
+P1 covers [AC-27](requirements/acceptance-criteria.md#proposed-project-continuity-checks) in navigation and task review. P2 extends the picker to [activity scope](#activity-scope). Assigning a task never switches activity. [Linked knowledge](linked-knowledge.md) uses the selected project to trace decisions, evidence and work.
 
 ## Manual check
 
