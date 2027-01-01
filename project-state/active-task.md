@@ -1,5 +1,5 @@
-# PR-006 review
+# Context Selection & Assembly planning
 
-Codex owns feat/activity-sessions from ad9858d. Review AC-06 with the [restart walkthrough](../docs/activity-sessions.md) and check stale writes, missing evidence and mixed directions. No merge authorization.
+Codex owns the documentation pass on `docs/context-selection-assembly` from `dc5e42d` in FoReSt-context-plan. Scope covers README, relevant docs and project-state. The [proposal](../docs/plans/context-selection-assembly.md) depends on saved context packs, merged Sessions (#10) and the merged manual desk (#11).
 
-Parallel work: PR-006 owns forest.py, web/main.tsx, sessions.py, web/sessions.*, tests/test_sessions.py, CI, README, guides and shared state. A separate manual AI desk is a proposed PR-007 scope only. It can consume the existing context API independently. Keep any overlapping wiring in a separate commit and reconcile it with the latest main before integration. No parallel feature branch observed at prepublication fetch.
+Acceptance for this pass requires a reproducible two-question example, explicit evidence limits, testable approval and replay rules, consistent roadmap and handoff, valid links and a documentation-only diff. The owner requested review before any implementation. Check the [next steps](next-steps.md) and open PRs before claiming code.
