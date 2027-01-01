@@ -1,0 +1,13 @@
+# Session log
+
+## 2027-01-01 | Codex | PR-000 preparation
+
+Inspected the empty repository. Created local bootstrap `ee6de5a` with a command-scoped Codex identity because Git had no configured author. Prepared the [draft inventory](change-journal.md) on the feature branch. No documentation commit or PR.
+
+Checks passed for 26 files, 74 relative links including anchors, whitespace and English-only content. The tracked diff passed `git diff --check`. The index was empty. Reviewed both AI modes, independent approvals, source ownership, multilingual lifecycle, handoff order and proposed ADR status against the [foundation plan](../docs/plans/pr-000-proposal.md). No application tests apply.
+
+GitHub authentication remained pending at the last remote check. Next: owner review and remote verification as listed in [next steps](next-steps.md).
+
+## 2027-01-01 | Codex | PR-000 publication
+
+The owner approved the documentation, commit, push and PR creation. Authenticated with GitHub and published main. Verified origin/main matches `ee6de5a`. Updated the six handoff records to reflect approval. See the change journal for the file inventory and Git history for the publication commit. No application tests apply. Next: verify the open PR and await owner feedback. Merge remains unauthorized.

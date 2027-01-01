@@ -1,0 +1,17 @@
+# Local secrets and runtime data. Keep personal sources outside this repository.
+.env
+.env.*
+!.env.example
+*.local
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+/.forest/
+/local-data/
+
+# Local editor and OS files
+/.idea/
+/.vs/
+.DS_Store
+Thumbs.db
