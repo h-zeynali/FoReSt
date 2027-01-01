@@ -1,6 +1,6 @@
 # Current state
 
-[PR #22](https://github.com/h-zeynali/FoReSt/pull/22) merged at 25d146f. Verified local and remote main against the approved 9a65181 tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53191315673). Reconcile newer reviews against the [development checkpoint](project.json).
+Verified origin/main at 35f8447 with [PR #27](https://github.com/h-zeynali/FoReSt/pull/27) merged and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53198449530) passing. Main includes [P2](https://github.com/h-zeynali/FoReSt/pull/25), [offline handoff and review helpers](https://github.com/h-zeynali/FoReSt/pull/24) and [return previews](../docs/plans/handoff-returns.md). The helpers have no runtime integration. Reconcile newer reviews against the [development checkpoint](project.json).
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -11,4 +11,6 @@
 
 Trusted single-user operation. Sensitive material including proposals remains local in plain text. No automatic AI calls.
 
-P1 project identities and task links are integrated. [P2](../docs/projects.md#activity-scope) on feat/project-scope isolates same-name activities by project. The inbox, sources and task lists remain shared. Check the branch review before integration.
+P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
+
+[P3](../docs/linked-knowledge.md) on feat/linked-knowledge adds a local graph over scoped knowledge, assigned tasks and manually entered records. Review the four views, pinned revisions and missing evidence handling before integration. Refresh the graph after changes elsewhere. Manual references are unverified. P4 remains pending.

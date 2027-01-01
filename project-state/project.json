@@ -8,27 +8,27 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "25d146f7b58e2db75dc484a70de3ce6c83d1c60c",
+    "commit": "35f8447dbfb2e9986eb0679740f19263c1df1877",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 22,
-    "approvedHead": "9a65181843855b3f80fdb98021899067c221caa0",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53191315673",
-    "lastIntegrated": "P1"
+    "mergedReview": 27,
+    "approvedHead": "25b1b1ec01b530bcda21b9f27444a4b5b22a133a",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53198449530",
+    "lastIntegrated": "P6-B through P6-E offline previews following P2 and the independent P6/P7 core"
   },
   "assignment": {
-    "id": "P2",
-    "branch": "feat/project-scope",
+    "id": "P3",
+    "branch": "feat/linked-knowledge",
     "owner": "Project owner",
-    "worker": "Codex",
+    "worker": "Codex (Agent 2)",
     "status": "prepared_for_review",
-    "scope": "Project isolation for activities, knowledge, sessions, priority and manual requests. Explicit legacy mapping.",
+    "scope": "Linked knowledge, dated relations and four project views. Local storage, API, UI, tests, CI and documentation.",
     "dependencies": [
-      "P1",
-      "AC-05"
+      "P2",
+      "PR-004",
+      "PR-005"
     ],
     "acceptance": [
-      "AC-27 for scope selection with the shared picker.",
-      "AC-28 for independent activity histories, explicit mapping, collision and stale review handling."
+      "AC-29 for bidirectional traces, stable project and record identities, preserved rationale and source gaps."
     ],
     "blockers": [],
     "pending": [
@@ -37,8 +37,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review P2 and check independent PR #24 separately. Verify Git for later decisions.",
-    "candidate": "P3",
+    "action": "Review P3 against AC-29, inspect the exact head and CI and await explicit merge approval.",
+    "candidate": "P4",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -60,6 +60,7 @@
     "sessions": "project-state/session-log.md",
     "changes": "project-state/change-journal.md",
     "projects": "docs/projects.md",
-    "parallelBrief": "docs/plans/parallel-handoff-brief.md"
+    "parallelBrief": "docs/plans/parallel-handoff-brief.md",
+    "linkedKnowledge": "docs/linked-knowledge.md"
   }
 }

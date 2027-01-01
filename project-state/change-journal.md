@@ -133,3 +133,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 620293c adds the shared scope control and mapping review to web navigation, tasks and affected API clients.
 - f1eaf64 covers API isolation, history preservation, refusal and RTL in tests/test_scope.py.
 - Guides, roadmap, acceptance coverage and shared state document AC-27 and AC-28. Review by commit. The change spans the same identity boundary across APIs and browser history, exceeding the normal size target.
+
+## P3 | Linked knowledge
+
+- Verified #25 (df74dda), #24 (4a64685) and #27 (35f8447) in main. Only P3 under [#28](https://github.com/h-zeynali/FoReSt/issues/28) is in this assignment.
+- 86c1010 adds linked_knowledge.py, forest.py routing, API regressions and CI coverage.
+- da87c25 adds the web views and navigation, styling and a mobile RTL browser scenario with a server restart.
+- [User guide](../docs/linked-knowledge.md), project and setup guides, roadmap, product boundary, acceptance notes and shared checkpoint describe the same AC-29 flow. Review by commit. The end-to-end feature spans storage, a browser editor and regression tests beyond the usual line target.

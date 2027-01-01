@@ -1,5 +1,5 @@
-# P2 | Project Scope and Identity Mapping
+# P3 | Linked Knowledge
 
-Codex owns feat/project-scope from 25d146f, including the scope resolver, affected APIs, shared browser scope, tests, CI and documentation. Verify [AC-27 and AC-28](../docs/projects.md#activity-scope) by switching between two projects with Review activities and mapping an unassigned activity. No authority to merge or implement P3.
+The owner assigned Agent 2 [P3](https://github.com/h-zeynali/FoReSt/issues/28) from 35f8447 on feat/linked-knowledge in FoReSt-VM. The current writer owns linked_knowledge.py, its web view, focused tests, app wiring, CI scope, guides and the shared checkpoint for this slice. No other active writer was visible on fetch.
 
-[Parallel PR #24](https://github.com/h-zeynali/FoReSt/pull/24) follows claim #23. No shared paths observed at 45a6cb3. Recheck the latest head separately. No dependency or integration assumed.
+Review [AC-29](../docs/requirements/acceptance-criteria.md) against the P2 project boundary. Trace a requirement through a feature, component, PR, task and test in both directions. Replace a decision, retain rationale, remove and restore a link and disable an imported source. Verify consistent identities in all four views, restart, stale writes and RTL. P4, external syncing and merge require separate authorization.
