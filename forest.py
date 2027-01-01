@@ -13,6 +13,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from knowledge import router
+
 
 class Submission(BaseModel):
     id: UUID
@@ -28,6 +30,7 @@ def connect(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=1)
     db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys=ON")
     try:
         version = db.execute("PRAGMA user_version").fetchone()[0]
         if version == 0:
@@ -101,6 +104,7 @@ def create_app(path: Path):
                 raise HTTPException(409, "id_conflict")
             return Capture(**row)
 
+    api.include_router(router(lambda: connect(path)))
     api.mount(
         "/",
         StaticFiles(

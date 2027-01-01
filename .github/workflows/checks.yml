@@ -1,4 +1,4 @@
-name: Check Quick Capture
+name: Check FoReSt
 on: [push, pull_request]
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec prettier --check web index.html tsconfig.json package.json
       - run: pnpm build
-      - run: uv run --locked ruff check forest.py tests
-      - run: uv run --locked ruff format --check forest.py tests
+      - run: uv run --locked ruff check forest.py knowledge.py tests
+      - run: uv run --locked ruff format --check forest.py knowledge.py tests
       - run: uv run --locked playwright install --with-deps chromium
       - run: uv run --locked pytest -q
