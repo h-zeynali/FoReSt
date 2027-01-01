@@ -253,7 +253,15 @@ function App() {
               <article key={item.id}>
                 <div>
                   <span className="locator" dir="auto">
-                    {item.origin === "quick_capture" ? t.origin : item.origin}
+                    {item.origin === "quick_capture" ? (
+                      t.origin
+                    ) : (
+                      <>
+                        {words.historical}
+                        <br />
+                        {item.origin}
+                      </>
+                    )}
                   </span>
                   <time dateTime={item.created_at} dir="auto">
                     {format.format(new Date(item.created_at))}
