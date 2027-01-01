@@ -1,7 +1,12 @@
 # Current state
 
-[PR #14](https://github.com/h-zeynali/FoReSt/pull/14) merged at a33a17f. Both local main branches matched GitHub and the merged tree matched 49cb27a. Main includes context selection A–C, manual requests, whole-pack replay and sessions.
+Verified [#16](https://github.com/h-zeynali/FoReSt/pull/16) at 0611014 on main and origin/main, tree identical to 0382a75. No open claims at intake. [Response review](../docs/manual-ai-desk.md#review-an-addition) is on feat/response-review. Check GitHub before assuming integration.
 
-On feat/prior-exchanges, [slice D](../docs/context-selection.md#quote-an-earlier-exchange) adds explicitly chosen prompt and response excerpts within an activity. Check [claim #15](https://github.com/h-zeynali/FoReSt/issues/15) and the associated PR before assuming integration.
+| Roadmap | Working today | Still open |
+| --- | --- | --- |
+| 0–2 | Local web UI, Unicode inbox, knowledge revisions and versioned packs | Richer relationships, entity resolution and broader settings |
+| 3–4 | Controlled Markdown and Obsidian reads, lifecycle, checkpoints and sessions | More formats, absence analysis and attention planning |
+| 5–5a | Manual requests, scoped lexical selection, earlier exchanges and frozen copies | Review the new AC-11 additions. Integrated sending needs separate scope. |
+| 6–10 | Earlier phases supply evidence and approval controls | Capture classification, task links, search evaluation, Azure DevOps, prioritization and optional sync |
 
-Trusted local operation only. Approved copies retain chosen passages in plain text. There is no automatic expiration or encrypted storage. The user controls disclosure outside FoReSt.
+Trusted single-user operation. Sensitive material including proposals remains local in plain text. No automatic AI calls.

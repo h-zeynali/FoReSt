@@ -72,3 +72,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 - Resolve exact request and response IDs within one activity. Use original Unicode code point offsets because a single line can contain private text. Store IDs and ranges locally and disclose only the quotation, alias, kind, version and timestamp. Never recursively expand the prior assembly.
 - **ASSUMPTION** — Use the existing plain text approval snapshot for exact replay. The desk warns about the retained copy before selection. References alone would make replay depend on all source records. Long-term retention and deletion remain open under OQ-07.
 - Cap the selection at 100 distinct ranges for this local workflow. Reserve their full size in the existing budget. Empty lists keep the pre-D snapshot shape for retry compatibility.
+
+## Response review
+
+2027-01-01 | Owner requested the next roadmap implementation. Chose AI-03 and AC-11 to finish the manual workflow before classification. Limit approved additions to proposals and questions. A user selects an exact passage and can edit the statement separately. Do not infer facts, replace items or rebuild packs. Storing pending reviews permits deferral. Rejected reviews remain in plain text for audit. Use the existing capture and revision model in a single transaction to preserve evidence without duplicating unrelated reply content in the inbox.

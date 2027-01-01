@@ -21,9 +21,9 @@
 
 ## Next owner review
 
-[Sessions](../activity-sessions.md) shipped in [#10](https://github.com/h-zeynali/FoReSt/pull/10) and the [manual desk](../manual-ai-desk.md) in [#11](https://github.com/h-zeynali/FoReSt/pull/11). The desk covers AC-09 and response isolation in AC-11. Review and application of proposed knowledge changes remain separate work.
+[Sessions](../activity-sessions.md) shipped in [#10](https://github.com/h-zeynali/FoReSt/pull/10) and the [manual desk](../manual-ai-desk.md) in [#11](https://github.com/h-zeynali/FoReSt/pull/11). The desk covers AC-09. [Review additions](../manual-ai-desk.md#review-an-addition) exercises AC-11 with separate decisions on proposals and open questions. Next proposed slice: editable capture classification and rejection without creating tasks or switching activities (AC-02 and AC-03).
 
-The owner prioritized phase 5a ahead of capture interpretation. Review the [A–D implementation](../context-selection.md) against the approved plan. The narrow lexical baseline uses existing records. Phase 7 still covers broader retrieval and evaluation.
+Phase 5a [A–D](../context-selection.md) shipped in [#14](https://github.com/h-zeynali/FoReSt/pull/14) and [#16](https://github.com/h-zeynali/FoReSt/pull/16). This lexical baseline uses existing records. Phase 7 still covers broader retrieval and evaluation.
 
 Build basic search, approval, history, privacy and multilingual checks alongside each dependent capability. Phase 6 expands approval UX. It cannot postpone controls needed in phases 2–5. Integrated providers may follow reliable manual history and separate approval testing.
 
