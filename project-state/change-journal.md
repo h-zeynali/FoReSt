@@ -85,3 +85,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - ec1ca44 adds scoped quotation resolution and approval checks in assembly.py and ai_desk.py with tests/test_exchanges.py.
 - cb80f03 adds web/prior-exchanges.tsx, integrates the review, history and desk types, and tests the RTL browser path in tests/test_exchanges_browser.py.
 - The guide, plan, acceptance checks and handoff describe selection and disclosure. The PR exceeds the usual size target to keep the API, consent UI and regression tests together for end-to-end review.
+
+## Response review
+
+- Reviewed #16 at 0382a75 including ec1ca44 and cb80f03. The main merge was 0611014.
+- 614f373: ai_desk.py and assembly.py add immutable proposals, final decisions and unverified evidence labels.
+- bc9517c: web/response-review.tsx, ai-desk UI and CSS, desk types, prior exchange offsets, main, context, context-review and source labels. tests/test_response_review.py covers isolation, restart, rollback, quotation and RTL. The cross-view evidence checks and browser tests extend the usual diff target.
+- README, manual desk and setup guides, roadmap and project-state record the walkthrough and remaining scope.

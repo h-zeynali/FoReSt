@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isAiExcerpt } from "./sources";
 import {
   local,
   type Pack,
@@ -569,7 +570,9 @@ function EvidenceList({
                   <p dir="auto">
                     {capture.origin === "quick_capture"
                       ? capture.id
-                      : t.historical + " · " + capture.origin}
+                      : isAiExcerpt(capture.origin)
+                        ? capture.origin
+                        : t.historical + " · " + capture.origin}
                   </p>
                   <ol>
                     {capture.text
@@ -603,18 +606,19 @@ function EvidenceList({
                             </label>
                           ))}
                         </div>
-                        {capture.origin !== "quick_capture" && (
-                          <label className="tick">
-                            <input
-                              type="checkbox"
-                              checked={q.path}
-                              onChange={(e) =>
-                                updateQuote(q, { path: e.target.checked })
-                              }
-                            />
-                            {t.path}
-                          </label>
-                        )}
+                        {capture.origin !== "quick_capture" &&
+                          !isAiExcerpt(capture.origin) && (
+                            <label className="tick">
+                              <input
+                                type="checkbox"
+                                checked={q.path}
+                                onChange={(e) =>
+                                  updateQuote(q, { path: e.target.checked })
+                                }
+                              />
+                              {t.path}
+                            </label>
+                          )}
                         <button onClick={() => updateQuote(q)}>
                           {t.remove}
                         </button>

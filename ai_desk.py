@@ -3,7 +3,8 @@
 import json
 from contextlib import closing
 from datetime import UTC, datetime
-from uuid import UUID
+from typing import Literal
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
@@ -21,6 +22,19 @@ class ManualRequest(RequestText):
 class Reply(BaseModel):
     id: UUID
     text: str = Field(max_length=50000)
+
+
+class Suggestion(BaseModel):
+    id: UUID
+    start: int = Field(strict=True, ge=0, le=50000)
+    end: int = Field(strict=True, gt=0, le=50000)
+    kind: Literal["proposal", "question"]
+    statement: str = Field(max_length=50000)
+
+
+class Decision(BaseModel):
+    decision: Literal["approved", "rejected"]
+    confirmed: StrictBool
 
 
 def router(connect):
@@ -47,9 +61,110 @@ def router(connect):
                     requests[row["request_id"]]["assembly"] = json.loads(
                         row["snapshot"]
                     )
+            responses = {}
             for row in db.execute("SELECT * FROM ai_responses ORDER BY rowid"):
-                requests[row["request_id"]]["responses"].append(dict(row))
+                responses[row["id"]] = dict(row)
+                requests[row["request_id"]]["responses"].append(responses[row["id"]])
+            if has_table(db, "ai_proposals"):
+                for row in db.execute("SELECT * FROM ai_proposals ORDER BY rowid"):
+                    responses[row["response_id"]].setdefault("reviews", []).append(
+                        dict(row)
+                    )
             return list(requests.values())
+
+    @api.post("/{request_id}/responses/{response_id}/reviews")
+    def propose(request_id: UUID, response_id: UUID, item: Suggestion):
+        with closing(connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            answer = (
+                has_table(db, "ai_responses")
+                and db.execute(
+                    "SELECT text FROM ai_responses WHERE id=? AND request_id=?",
+                    (str(response_id), str(request_id)),
+                ).fetchone()
+            )
+            if not answer:
+                raise HTTPException(404, "response_missing")
+            if (
+                item.end > len(answer["text"])
+                or not answer["text"][item.start : item.end].strip()
+                or not item.statement.strip()
+            ):
+                raise HTTPException(422, "invalid_passage")
+            db.execute("""CREATE TABLE IF NOT EXISTS ai_proposals(
+                id TEXT PRIMARY KEY, response_id TEXT NOT NULL REFERENCES ai_responses(id),
+                start INTEGER NOT NULL, end INTEGER NOT NULL, kind TEXT NOT NULL,
+                statement TEXT NOT NULL, created TEXT NOT NULL, decision TEXT,
+                decided TEXT, revision INTEGER REFERENCES knowledge_revisions(rev))""")
+            values = item.model_dump(mode="json") | {"response_id": str(response_id)}
+            db.execute(
+                """INSERT INTO ai_proposals(id,response_id,start,end,kind,statement,created)
+                VALUES(:id,:response_id,:start,:end,:kind,:statement,:created)
+                ON CONFLICT(id) DO NOTHING""",
+                values | {"created": datetime.now(UTC).isoformat()},
+            )
+            saved = db.execute(
+                "SELECT * FROM ai_proposals WHERE id=?", (str(item.id),)
+            ).fetchone()
+            if any(saved[k] != v for k, v in values.items()):
+                raise HTTPException(409, "review_changed")
+            return dict(saved)
+
+    @api.post("/reviews/{review_id}")
+    def decide(review_id: UUID, item: Decision):
+        if not item.confirmed:
+            raise HTTPException(422, "confirmation_required")
+        with closing(connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            key = str(review_id)
+            row = (
+                has_table(db, "ai_proposals")
+                and db.execute(
+                    """
+                SELECT p.*,r.text,r.request_id,c.activity,c.version
+                FROM ai_proposals p JOIN ai_responses r ON p.response_id=r.id
+                JOIN ai_requests a ON r.request_id=a.id JOIN context_packs c ON c.id=a.pack
+                WHERE p.id=?""",
+                    (key,),
+                ).fetchone()
+            )
+            if not row:
+                raise HTTPException(404, "review_missing")
+            if row["decision"] and row["decision"] != item.decision:
+                raise HTTPException(409, "already_decided")
+            if not row["decision"]:
+                now = datetime.now(UTC).isoformat()
+                rev = None
+                if item.decision == "approved":
+                    source = str(uuid4())
+                    excerpt = row["text"][row["start"] : row["end"]]
+                    origin = (
+                        f"Unverified AI response {row['response_id']} · Request {row['request_id']} "
+                        f"· v{row['version']} · [{row['start']},{row['end']}) · Review {key}"
+                    )
+                    db.execute(
+                        "INSERT INTO captures(id,text,created_at,origin) VALUES(?,?,?,?)",
+                        (source, excerpt, now, origin),
+                    )
+                    rev = db.execute(
+                        """INSERT INTO knowledge_revisions(id,activity,source,kind,text,archived,approved_at)
+                        VALUES(?,?,?,?,?,0,?)""",
+                        (
+                            str(uuid4()),
+                            row["activity"],
+                            source,
+                            row["kind"],
+                            row["statement"],
+                            now,
+                        ),
+                    ).lastrowid
+                db.execute(
+                    "UPDATE ai_proposals SET decision=?,decided=?,revision=? WHERE id=?",
+                    (item.decision, now, rev, key),
+                )
+            return dict(
+                db.execute("SELECT * FROM ai_proposals WHERE id=?", (key,)).fetchone()
+            )
 
     @api.post("")
     def approve(item: ManualRequest):

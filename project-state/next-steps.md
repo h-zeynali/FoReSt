@@ -1,5 +1,5 @@
 # Next steps
 
-1. On feat/prior-exchanges, review the [two-response example](../docs/context-selection.md#quote-an-earlier-exchange) with synthetic data. Check the real clipboard in a local editor, including mixed-direction text.
-2. The reviewer should compare the exact PR head with main, check concurrent claims and verify CI. Wait for explicit owner approval of the D PR before merging.
-3. Review retention and redaction needs before expanding beyond trusted local use. Broader retrieval and automatic ingestion require separate scope.
+1. Review the [two-sentence example](../docs/manual-ai-desk.md#review-an-addition) and CI for feat/response-review. Merge only with explicit owner approval.
+2. Proposed phase 6 start: [capture interpretation](../docs/workflows/quick-capture-workflow.md) for AC-02 and AC-03. Keep the original unchanged and let users edit, reject or defer classification. Leave task creation and interruption decisions for separate steps.
+3. Review retention and redaction before expanding beyond trusted local use.
