@@ -80,3 +80,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## Capture Interpretation
 
 2027-01-01 | Owner approved merging #17 and implementing Capture Interpretation. Follow AC-02 and AC-03 first. Use explicit local text cues for native Quick Capture rather than model inference. Project and topic names are suggestions, not entity links. Keep timing as reported text because relative urgency cannot establish a deadline. Record edits with each decision separately from the original. Deferral resumes the edited fields, rejection allows a fresh review and revisions require another confirmation. History is local plain text. No automatic task creation or activity changes.
+
+## Task and Commitment Management
+
+2027-01-01 | Owner approved merging #18 and implementing AC-04. Treat a commitment as an explicit flag on a local task. A confirmed project label may prefill a draft. It is editable and creates no project entity. Due dates are optional calendar days, never inferred from timing notes. Batches require one explicit approval after review and commit atomically. Append capture links and revisions under stable task IDs to preserve provenance. Classification, priority, session changes and external work items remain independent.

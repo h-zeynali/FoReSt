@@ -99,3 +99,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - c71eba1: web/interpretation.tsx and CSS, main.tsx and en.ts add explicit review and remove an incorrect idle message during active sessions.
 - 4a62632: tests/test_interpretations.py covers decision conflicts, retries, original preservation and mixed-direction browser workflows.
 - README, quick capture guide, workflow, roadmap and project-state handoff. This exceeds the usual size target to cover the full approval path across storage and UI with restart tests. Review each layer independently.
+
+## AC-04 | Tasks and commitments
+
+- 8246bd6: tasks.py, forest.py and CI cover task events, approval retries and link integrity.
+- c148166: web/tasks.tsx, web/tasks.css and web/main.tsx add draft review, task filters, bidirectional navigation and history.
+- d96ed97: tests/test_tasks.py exercises the API and RTL browser workflow, including rollback and a lost response.
+- README, docs/tasks.md, setup, workflow, roadmap and project-state record the walkthrough and limits. The diff exceeds the usual size target to test both sides of the link together with approval and revision controls. Review API, UI and tests by commit.

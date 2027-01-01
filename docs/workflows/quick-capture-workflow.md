@@ -14,7 +14,7 @@ While working on Project A the user receives this message:
 
 ## Implemented classification boundary
 
-See the [inbox walkthrough](../quick-capture.md#interpret-a-capture) for AC-02 and AC-03. Browser rules only inspect the chosen original. They do not infer a manager from the scenario alone. The user can enter the reported source. Defer stores editable fields, reject keeps history and confirm records a classification. A confirmed entry can be revised by another confirmation. Task conversion and switching decisions remain separate future operations.
+See the [inbox walkthrough](../quick-capture.md#interpret-a-capture) for AC-02 and AC-03. Browser rules only inspect the chosen original. They do not infer a manager from the scenario alone. The user can enter the reported source. Defer stores editable fields, reject keeps history and confirm records a classification. A confirmed entry can be revised by another confirmation. [Task creation and linking](../tasks.md) require a separate review and explicit approval (AC-04). Classification is optional. Only the confirmed project label can prefill a task draft. Switching remains an independent decision.
 
 GET /api/interpretations returns saved decisions newest first. POST /api/interpretations/{capture_id} requires a decision UUID, previous decision UUID (null initially), outcome and fields. The server checks the latest decision for this capture and appends within one transaction. Retry with the identical ID and payload to read current history. A changed retry or stale predecessor returns 409. No original capture is updated.
 
