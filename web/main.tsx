@@ -4,6 +4,7 @@ import { AiDesk } from "./ai-desk";
 import t from "./en";
 import { ContextDesk, labels } from "./context";
 import { Sources, words } from "./sources";
+import { Sessions, sessionTitle } from "./sessions";
 import "./style.css";
 
 type Item = { id: string; text: string; created_at: string; origin: string };
@@ -29,6 +30,13 @@ function Hills() {
   );
 }
 function App() {
+  const [sessions, showSessions] = useState(false);
+  function openSessions() {
+    setDesk(false);
+    setSource("");
+    showSources(false);
+    showSessions(true);
+  }
   const [sources, showSources] = useState(false);
   const [desk, setDesk] = useState(false);
   const [source, setSource] = useState("");
@@ -131,8 +139,9 @@ function App() {
       <main>
         <div className="views">
           <button
-            aria-pressed={!desk && !sources}
+            aria-pressed={!desk && !sources && !sessions}
             onClick={() => {
+              showSessions(false);
               showSources(false);
               setDesk(false);
               setSource("");
@@ -143,6 +152,7 @@ function App() {
           <button
             aria-pressed={desk}
             onClick={() => {
+              showSessions(false);
               showSources(false);
               setDesk(true);
             }}
@@ -153,6 +163,7 @@ function App() {
           <button
             aria-pressed={sources}
             onClick={() => {
+              showSessions(false);
               setDesk(false);
               setSource("");
               showSources(true);
@@ -160,8 +171,12 @@ function App() {
           >
             {words.title}
           </button>
+          <button aria-pressed={sessions} onClick={openSessions}>
+            {sessionTitle}
+          </button>
         </div>
-        {sources ? (
+        <Sessions open={sessions} format={format} onOpen={openSessions} />
+        {sessions ? null : sources ? (
           <Sources format={format} refresh={refresh} captures={items} />
         ) : desk ? (
           <ContextDesk

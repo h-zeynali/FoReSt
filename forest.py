@@ -15,6 +15,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ai_desk import router as ai_router
 from knowledge import router
+from sessions import router as session_router
 from sources import router as source_router
 
 
@@ -108,6 +109,7 @@ def create_app(path: Path):
 
     api.include_router(ai_router(lambda: connect(path)))
     api.include_router(router(lambda: connect(path)))
+    api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
     api.mount(
         "/",

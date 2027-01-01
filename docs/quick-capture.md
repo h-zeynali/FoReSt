@@ -25,11 +25,11 @@ Default storage is ~/.forest/inbox.sqlite3. To isolate test records set `$env:FO
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py knowledge.py sources.py tests
-uv run --locked ruff format --check forest.py knowledge.py sources.py tests
+uv run --locked ruff check forest.py knowledge.py sources.py sessions.py tests
+uv run --locked ruff format --check forest.py knowledge.py sources.py sessions.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect 13 passing tests including [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect 16 passing tests including [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).

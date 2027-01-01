@@ -6,7 +6,7 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 ## Product and development guide
 
-Use [Knowledge and Context Core](docs/knowledge-context.md) to link local captures to reviewed items and compare immutable activity packs. PR-002 provides Quick Capture and the durable inbox. Follow the [setup, examples and test guide](docs/quick-capture.md). Use [Sources](docs/source-registry.md) to review read-only Markdown and Obsidian folders, edit or suspend access and confirm file moves. Activity switching, AI, indexing and external services are future work.
+Use [Knowledge and Context Core](docs/knowledge-context.md) to link local captures to reviewed items and compare immutable activity packs. PR-002 provides Quick Capture and the durable inbox. Follow the [setup, examples and test guide](docs/quick-capture.md). Use [Sources](docs/source-registry.md) to review read-only Markdown and Obsidian folders, edit or suspend access and confirm file moves. Use [Sessions](docs/activity-sessions.md) to pause, switch and recover the exact next action and pinned evidence. AI, indexing and external services are future work.
 
 Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
 

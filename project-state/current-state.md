@@ -1,5 +1,5 @@
 # Current state
 
-PR #8 merged at `358151f`. Local and remote main matched. [Source lifecycle](../docs/source-registry.md) is on `feat/source-lifecycle`. Check GitHub for review status before integration.
+[PR #9](https://github.com/h-zeynali/FoReSt/pull/9) merged at ad9858d. Local and remote main matched. [Sessions](../docs/activity-sessions.md) on feat/activity-sessions adds the first phase 4 recovery loop. Verify publication and review status on GitHub.
 
-Trusted local folders and one user only. Historical captures stay visible even when reads are suspended. No automatic scans or writes to sources.
+Trusted local use only. No background source refresh. Quick capture does not switch the active session.
