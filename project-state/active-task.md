@@ -1,5 +1,5 @@
 # Active task: Shared workflow and roadmap continuation
 
-Publish the owner-directed policy on `docs/autonomous-agent-workflow`. A fresh agent must be able to resume from Git, make routine decisions and identify owner-only approvals. Preserve the existing Claude and Gemini entry points.
+Published the owner-directed policy on `docs/autonomous-agent-workflow`. A fresh agent can resume from Git, make routine decisions and identify owner-only approvals. The Claude and Gemini entry points remain unchanged.
 
-Next deliverable: [PR-001 technical baseline](../docs/plans/sprint-001.md). Compare alternatives and specify observable checks. No stack selection, installation or merge is authorized.
+The [PR-001 memo](https://github.com/h-zeynali/FoReSt/blob/3f884bfc1e5cab6b14d17d5c9422fc424ea1c5f5/docs/plans/technical-baseline.md) compares alternatives and specifies observable checks. Await the platform decision before PR-002. No stack selection, installation or merge is authorized.

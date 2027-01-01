@@ -8,6 +8,8 @@ Assumption: roadmap continuation covers the reversible Sprint 001 comparison and
 
 ## Proposed Design
 
+PR-001 assumes Windows is the first validation environment because of the existing Windows workflow. A C#/.NET and WPF shell with synthetic in-memory data is proposed in [#3](https://github.com/h-zeynali/FoReSt/pull/3). OQ-01 and OQ-02 remain open.
+
 All four records await review. Their design suggestions are provisional.
 
 - [ADR-001: Local-first operation](../docs/architecture/decisions/ADR-001-local-first.md)

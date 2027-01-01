@@ -16,3 +16,7 @@ No executable behavior or dependency changes.
 ## Shared development workflow
 
 After PR #1 merged at `9ffe62f`, updated `AGENTS.md`, `docs/workflows/agent-handoff-workflow.md` and all six project-state records. Replaced the completed PR-000 publication gate with shared decision rules and a repeatable handoff. Claude and Gemini already delegate to AGENTS.md.
+
+## PR-001: Technical baseline
+
+In #3 (`3f884bf`), updated `docs/plans/sprint-001.md` and added `docs/plans/technical-baseline.md`. Compared delivery and persistence options and separated initial shell checks from the later recovery scenario. Handoff records stay in #2 to avoid concurrent edits.

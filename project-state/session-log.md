@@ -15,3 +15,5 @@ The owner approved the documentation, commit, push and PR creation. Authenticate
 ## 2027-01-01 | Codex | Foundation merge and shared policy
 
 Merged approved [PR #1](https://github.com/h-zeynali/FoReSt/pull/1) at `9ffe62f`. Verified GitHub status, local and remote main equality, ancestry of `f86abf6` and preservation of the README edit in `615a6ff`. Reviewed the [workflow changes](change-journal.md) against the owner policy. No runtime tests apply. Next: prepare the technical baseline separately. No further merge authorized.
+
+Published workflow `a2a9aa8` in #2 and technical options `3f884bf` in #3. Staged whitespace and relative link checks passed on both branches. The PRs share no changed paths. Next: resolve the proposed shell platform with the owner. Application checks are planned only.

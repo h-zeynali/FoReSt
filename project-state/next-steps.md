@@ -1,5 +1,5 @@
 # Next steps
 
-1. Check the workflow PR for feedback. Leave it unmerged pending explicit approval.
-2. Locate the PR-001 options memo on `docs/technical-baseline`. If absent, prepare it from [Sprint 001](../docs/plans/sprint-001.md). Otherwise resume from its review status.
-3. Obtain the owner's decision on the initial delivery platform and runtime before scaffolding PR-002. Keep independent planning work moving.
+1. Check PRs #2 and #3 for feedback. Each merge needs explicit owner approval.
+2. Ask the owner to confirm or revise the Windows-first C#/.NET and WPF proposal in #3. Record the decision under OQ-01 before scaffolding PR-002.
+3. Use the approved shell scope and acceptance checks from the memo. Defer persistence selection until restart recovery is in scope.
