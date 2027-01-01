@@ -185,7 +185,13 @@ def excerpts(db, members, options):
         if not first <= last <= len(lines):
             raise HTTPException(422, "invalid_range")
         label = "Capture"
-        if row["origin"] != "quick_capture":
+        if (
+            row["origin"].startswith("Unverified AI response ")
+            and " · Review " in row["origin"]
+            and " · L" not in row["origin"]
+        ):
+            label = "Unverified AI response"
+        elif row["origin"] != "quick_capture":
             path = imported_path(db, row["origin"])
             label = "Historical excerpt" + (f" · {path}" if block["path"] else "")
         parents = ", ".join(f"K{rev}" for rev in block["parents"])
