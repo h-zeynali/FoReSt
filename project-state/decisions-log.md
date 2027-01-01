@@ -2,7 +2,7 @@
 
 ## CONFIRMED — owner direction
 
-The owner authorized merging PR #1 only. The shared [development policy](../AGENTS.md) delegates routine execution through PR creation to all agents. Each merge requires its own explicit approval. Development autonomy preserves the [product requirements](../docs/requirements/requirements.md).
+The owner approved PR #1 and subsequently PRs #2–#4. All four are merged. The shared [development policy](../AGENTS.md) delegates routine execution through PR creation to all agents. Each further merge requires explicit approval. Development autonomy preserves the [product requirements](../docs/requirements/requirements.md).
 
 2027-01-01 | Owner decision: deliver a browser-based web UI backed by a server. Preserve local-first operation. See [ADR-005](https://github.com/h-zeynali/FoReSt/blob/ad2b5d09b49c292376c602fc006105c97b4d6ba4/docs/architecture/decisions/ADR-005-web-delivery.md). DEFERRED: native desktop applications. SUPERSEDED: the [Windows desktop recommendation](https://github.com/h-zeynali/FoReSt/blob/3f884bfc1e5cab6b14d17d5c9422fc424ea1c5f5/docs/plans/technical-baseline.md).
 
@@ -10,7 +10,7 @@ The owner requires [shared agent instructions](../docs/architecture/decisions/AD
 
 ## PROPOSED — alternatives
 
-FastAPI and React are the owner's example pairing. The specific frameworks, deployment beyond the local machine and persistence engine remain undecided.
+2027-01-01 | [PR-002 stack recommendation](../docs/plans/technical-baseline.md#proposed-stack-for-pr-002): FastAPI, React with TypeScript and SQLite. Assumes a single local user and modest write concurrency. OQ-01 and OQ-02 remain open pending owner review.
 
 These records distinguish confirmed constraints from provisional implementation details.
 

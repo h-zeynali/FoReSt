@@ -16,4 +16,4 @@ The repository currently contains documentation only. Read **CONFIRMED** as owne
 
 Coding agents must start with [AGENTS.md](AGENTS.md).
 
-During review, check [shared policy and handoff #2](https://github.com/h-zeynali/FoReSt/pull/2) and [technical baseline #3](https://github.com/h-zeynali/FoReSt/pull/3) for companion changes absent from an isolated branch. The web decision supersedes any earlier request to choose between desktop and web.
+The [technical baseline](docs/plans/technical-baseline.md) compares options for the first web workflow. The proposed stack awaits owner approval.
