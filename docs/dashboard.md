@@ -37,3 +37,5 @@ Open [the local app](http://127.0.0.1:8000). If PowerShell cannot find pnpm, use
 - The open dashboard reads on focus and every 12 seconds while visible. All values come from the local database. No source scan, session switch or execution approval is triggered. This view targets small local collections. P6 handoff delivery is a separate workflow.
 
 After building with [the local setup](quick-capture.md), run `.\.venv\Scripts\python.exe -m pytest -q tests/test_dashboard.py tests/test_dashboard_browser.py`. Set `$env:FOREST_BROWSER = "msedge"` before the run to use installed Edge.
+
+Open [Handoff preview](handoff-preview.md) in an assigned task's details to inspect the proposed handoff and select linked evidence.

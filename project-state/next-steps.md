@@ -1,5 +1,4 @@
 # Next steps
 
-1. Owner review of [P5](../docs/dashboard.md) on feat/project-dashboard. Compare the Home and Lab examples, check source gaps and focused activity, verify head and CI, and approve any merge separately.
-2. After integration, reconcile [ownership](https://github.com/h-zeynali/FoReSt/issues/28). Plan the P6 runtime handoff contract and dashboard entry point. Keep P7 readiness advisory.
-3. Agree on access rechecks, approval and durable history before integrating return previews or applying changes to P4. Implementation requires a separate assignment.
+1. Review the [dashboard handoff preview](../docs/handoff-preview.md) and its checks from feat/handoff-preview. Verify the review head before a separately approved merge.
+2. Scope the approved local snapshot, permission recheck and manual delivery separately. See [draft #33](https://github.com/h-zeynali/FoReSt/pull/33) for the later return and P7 integration dependencies.

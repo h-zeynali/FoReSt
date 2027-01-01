@@ -161,3 +161,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 4697108 adds the local portfolio API, scope-aware dated drill-down, focused session, deadlines and regression tests.
 - 06173a1 adds the dashboard UI, shared scope navigation and browser tests for mixed-script review, evidence updates and session isolation.
 - The [walkthrough](../docs/dashboard.md), roadmap, requirements and shared checkpoint describe the two-project and source-gap scenarios. The browser workflow and regressions exceed the usual line target. Review the API, UI and documentation commits individually.
+
+## P6 | Dashboard handoff preview
+
+- 0772f7c adds the read-only preview and reusable handoff draft assembly with scoped P3 and P4 input checks.
+- bfc0c9d adds the dashboard entry, text and scope review, and API and browser scenarios.
+- Guides and state describe the chosen contract and follow-on work. Review server and browser commits separately because the change tests both the scope boundary and the end-user path.
