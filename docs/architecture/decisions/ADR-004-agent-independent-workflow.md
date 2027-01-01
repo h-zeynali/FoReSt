@@ -4,7 +4,7 @@
 
 ## CONFIRMED — requirements
 
-GitHub preserves project knowledge across agents and accounts. Every session reads shared instructions and updates state.
+GitHub preserves FoReSt development knowledge across agents, people and accounts. Every session reads shared instructions. Authorized writers maintain state. A read-only audit returns findings without writes. [ADR-006](ADR-006-project-knowledge.md) addresses continuity inside the product.
 
 ## CONFIRMED — shared entry points
 

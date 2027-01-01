@@ -18,6 +18,8 @@ See the [inbox walkthrough](../quick-capture.md#interpret-a-capture) for AC-02 a
 
 GET /api/interpretations returns saved decisions newest first. POST /api/interpretations/{capture_id} requires a decision UUID, previous decision UUID (null initially), outcome and fields. The server checks the latest decision for this capture and appends within one transaction. Retry with the identical ID and payload to read current history. A changed retry or stale predecessor returns 409. No original capture is updated.
 
+**Planned project selection** — Keep UC-08 frictionless. At review, resolve a suggestion through the [shared project list](../product/project-knowledge.md) or explicitly create a project inline. Cancel leaves the draft intact. Selecting a project grants no permission to assign, share, accept or switch work.
+
 ## PROPOSED — delivery and failure handling
 
 Start with dashboard entry. Later expose approved Obsidian note and daily journal imports and Azure DevOps synchronization as [source channels](../architecture/source-integration.md). Do not duplicate external records on repeat sync. Creating an external note needs its own permission. No automatic work-item writes.

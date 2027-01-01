@@ -10,6 +10,9 @@ All components respect [operation approvals](../workflows/context-refresh-workfl
 | --- | --- | --- |
 | Web shell and dashboard | Current activity, inbox, evidence and next-action options to browser views | A suggestion cannot change a priority |
 | Capture | Explicit submission to immutable original and inbox entry | No inferred commitments |
+| Project registry and selector | Unique name and permanent ID to one searchable list for every project field | No guessed mappings or mandatory capture metadata |
+| Project knowledge and state | Versioned records, assignments, evidence and typed links to four project views and portfolio | Show conflicts and freshness. A reported result is not acceptance |
+| Handoff and health review | Scoped state and criteria to pack, separate prompt, findings and proposed changes | No automatic dispatch, refresh or application of results |
 | Activity and task management | Goals, confirmed tasks and session progress to resume options | Require a distinct decision to switch |
 | History and audit | Events, approvals and revisions to timelines and deltas | Preserve superseded evidence |
 | Settings | User locations, locale and preferences to scoped configuration | No implied processing consent |
@@ -32,6 +35,13 @@ All components respect [operation approvals](../workflows/context-refresh-workfl
 - Follow the [source ownership matrix](source-integration.md) for files, vaults, local lookup and work items.
 - If approved later, separate embedding generation from retrieval providers. Prefer local processing. Never index every file by default. AI-based embedding calls also require AI approval.
 
+### Proposed project contracts
+
+- List and select by ID. Explicit create and rename validate uniqueness on the server in the same transaction. Return the selected identity and revision or a conflict without losing the draft.
+- Read a project at a named revision. Return typed references, verification time and gaps. Derive counts from the same authorized scope as drill-downs. Preparing a [handoff](../workflows/project-handoff.md) routes through existing pack and operation controls.
+- Submit a reviewed change with project ID, actor, task, expected revision, exact scope and approval ID. Verify references, access and criteria on the server. An identical retry returns the saved result. Changed reuse or stale state requires fresh review. Keep read-only assessments free of writes.
+- These are logical contracts. [Current APIs](../../forest.py) have no project registry. Test server and client agreement offline before adding a wire format.
+
 ## OPEN — questions
 
-See [OQ-02, OQ-05 and OQ-06](../../project-state/decisions-log.md) for storage, retrieval and adapter alternatives.
+See [OQ-04 through OQ-06 and OQ-11 through OQ-13](../../project-state/decisions-log.md) for storage, retrieval and project alternatives.

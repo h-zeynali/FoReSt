@@ -8,12 +8,16 @@
 | Obsidian | User intends a dedicated FoReSt vault and gradual migration of existing notes. Direct reading of configured notes and daily journals is allowed. | No automatic reorganization. Propose migration, scanning, extraction and refresh separately. Require explicit permission before creating or appending notes. Core work remains independent of Obsidian. |
 | Search Everything | Optional, replaceable local lookup adapter | Restrict returned paths to authorized scope. Support its absence. Search results grant no write or indexing authority. |
 | Azure DevOps Server 2022 | Professional work-item authority. Start with approved read-only incremental sync of work items, projects and team data. Preserve identifiers, links and checkpoints. | Personal context and relationships stay local. Never automatically create, update or close work items. Future writes require explicit review and approval. |
+| Git and software reviews | Authority for committed software, versioned decisions and repository state. Use exact commit, path, PR head, target, merge and test evidence when available | Runtime access is planned. No implicit clone, fetch, execution, write, publication or merge. Development checkout access does not transfer to FoReSt. |
+| Personal project record | Local authority for accepted goals, assignments and outcomes when no external tracker exists | Retain references to authorized originals. Sharing a task cannot expose unrelated family or work records. |
 
 ## PROPOSED — registry and reconciliation
 
 Record stable source identity, type, user-configured location or connection reference, read/write grants, supported operations, status, last successful scan and sync, cursor and provenance. Store secrets separately. No fixed folder tree. Begin with selected Markdown files.
 
 Use the [refresh workflow](../workflows/context-refresh-workflow.md) to compare checkpoints. Surface possible moves for confirmation when identity is ambiguous. Re-reading the same revision should not create a second work item. Retain prior references when a source disconnects. Show stale status and offer a scoped retry.
+
+Map external repository, tracker and file identities to the [local project](../data-model/domain-model.md#project-records) explicitly. Record authority per claim, last verified revision and access gaps. Preserve contradictory records side by side. A changed label, common title or newer timestamp alone cannot resolve identity or truth.
 
 ## OPEN — integration details
 
