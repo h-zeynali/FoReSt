@@ -1,19 +1,9 @@
-# Sprint 001: Technical baseline and first scenario
+# Sprint 001: Web delivery and first scenario
 
-**Status:** Foundation merged. [Options and acceptance checks](technical-baseline.md) ready for owner review. Technology choices remain open.
+**CONFIRMED** — The owner chose a browser interface backed by a server. Local use without Internet access, user control, evidence and multilingual handling remain mandatory. This sprint produces [options and acceptance checks](technical-baseline.md) only.
 
-## Confirmed Requirements
+**SUPERSEDED** — The desktop recommendation and in-memory project preview no longer define the first milestone. The folder exercise remains useful for later source integration.
 
-Preserve offline use, evidence, explicit operation approval and multilingual behavior in the first scenario.
+**PROPOSED** — Start with an unclassified request captured during an ongoing activity. Save it locally and recover the exact text after restarting both server and browser. Evaluate UI friction, persistence failure and unintended side effects before adding classification.
 
-## Proposed Design
-
-Compare desktop and local web delivery, runtime options, local persistence and localization support. Document trade-offs and the smallest testable boundary for the owner's decision.
-
-Walk through one synthetic project folder. Register it without scanning, decline one read, approve a scoped read, inspect mixed English and Persian evidence, then approve a deterministic pack build. Verify the plan can demonstrate source attribution, offline recovery and unchanged originals without AI.
-
-Exit with a reviewed options memo, proposed decisions, acceptance checks and an agreed scope for the first implementation PR. No framework installation is part of this planning task.
-
-## Open Questions
-
-Resolve [OQ-01 and OQ-02](../../project-state/decisions-log.md) to the extent needed for the scenario. Confirm the target platform and whether this scenario is the owner's first priority.
+**OPEN** — Select a web stack and local persistence approach after reviewing the memo. Confirm the first implementation boundary before installing dependencies. **DEFERRED** — Desktop packaging and remote deployment.

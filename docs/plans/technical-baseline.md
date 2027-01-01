@@ -1,47 +1,33 @@
-# PR-001: Technical baseline for project recovery
+# PR-001: Web delivery and durable capture
 
-## Confirmed constraints
+## CONFIRMED — delivery boundary
 
-The [first scenario](sprint-001.md) must work offline with no AI. Preserve evidence and originals, enforce approval boundaries and test the [multilingual lifecycle](../requirements/requirements.md#internationalization-across-the-data-lifecycle). This memo authorizes no dependencies.
+Use a browser UI and a server. Core workflows must work without Internet access. The owner's examples are FastAPI and React. No framework or database has been selected. **SUPERSEDED** — the [desktop proposal](https://github.com/h-zeynali/FoReSt/blob/3f884bfc1e5cab6b14d17d5c9422fc424ea1c5f5/docs/plans/technical-baseline.md). **DEFERRED** — native desktop packaging.
 
-## Proposed design
+## PROPOSED — compare before committing
 
-Assume Windows is the initial validation environment because the current workflow uses Windows authentication. This is a test target, not a permanent product restriction. Use a single synthetic folder to bound the experiment.
+Assume one local user and one machine for validation. Serve UI assets locally, with no CDN. Keep user-owned data paths and source permissions on the server. A browser request cannot expand a source grant. Evaluate any remote exposure separately.
 
-| Candidate | Why consider it | Cost or question to test |
+| Web option | Reason to consider | Cost to evaluate |
 | --- | --- | --- |
-| Windows desktop, C#/.NET and WPF | A single local application can host the folder picker and approval views. No local HTTP listener is needed. | Windows-specific UI. Verify resource lookup, keyboard navigation and mixed-direction grid cells on a clean Windows profile. |
-| Browser UI with a local ASP.NET Core process | Retain a C# core and explore portable HTML views with per-value direction. | Adds process startup, browser access boundaries and a local file selection bridge. Validate offline launch and shutdown. |
-| Desktop webview with TypeScript and a native host | Reuse web presentation while mediating local access through the host. | Adds a second toolchain and a host boundary. Test runtime availability offline and narrowly scoped file access. |
+| FastAPI and React with TypeScript | Explicit boundary for an interactive dashboard, inbox and side-by-side evidence views | Two toolchains, request validation across that boundary and client state reconciliation after errors |
+| Python server with rendered HTML and selective browser interaction | Small form and inbox can use one application build | Test keyboard flow, partial updates, bidirectional tables and future comparison screens before relying on page reloads |
+| TypeScript server and React | One language for client and server, potential shared contract definitions | Check runtime validation, local file adapters and packaging before treating shared types as sufficient |
 
-**Recommendation for OQ-01:** try the Windows desktop option first if Windows-first delivery is acceptable. Keep labels in resources, domain values independent of locale and UI dependencies out of selection rules. If another OS is required at launch, reconsider the browser option before creating a shell.
+OQ-01: evaluate the owner's example first against the simpler rendered alternative. Compare offline setup steps, ease of testing, failed-save recovery and RTL keyboard behavior using the same scenario. Preserve a presentation-independent capture operation.
 
-**OQ-02:** keep the shell demonstration in memory. For restart recovery compare a user-located versioned JSON file (simple inspection, explicit replacement and recovery rules) with SQLite (transactional updates across related records, schema migration and backup work). Evaluate both against interrupted writes and recovery of approval history before adopting either. Never store an entire source folder as operational data.
+OQ-02: compare a user-located versioned file store with SQLite. The file option needs explicit replacement, concurrent access and recovery rules. SQLite needs packaging, schema evolution and backup decisions. Test interrupted writes, duplicate submissions, restart and Unicode round trips before adoption. Keep external documents at their sources.
 
-## Proposed first implementation boundary: PR-002
+## PROPOSED — PR-002 acceptance boundary
 
-Build only an offline launchable shell with an English default, a language resource lookup, independent layout direction and a synthetic project preview. Use an editable Unicode field and a table with an identifier, date and description. No folder reads, persistence, connectors, model calls or background processing. Keep the fixture in memory. No real user data.
+1. Start locally with Internet access disabled. Open an English dashboard with current activity, focused Quick Capture and a recent inbox. No external requests or source reads.
+2. Enter a mixed Persian and English request with a joiner, punctuation, file path, URL, digits and an identifier. Save once with no required category. Keep the current activity visible. Announce success only after durable storage.
+3. Restart server and browser. Reopen the item from the inbox. Compare exact original code points, capture time and origin. Display it in LTR and RTL layouts. Verify keyboard focus and copy/paste. Changing date locale must preserve the stored instant.
+4. Force a failed write. Keep the draft available, show a localized error and offer manual retry. Check that a repeated submission after an ambiguous response does not duplicate the capture.
+5. Check that there are zero tasks created, priority changes, model calls, index jobs or external writes. Use synthetic data. Automate server round trips and failure paths. Inspect visual ordering and keyboard flow in a browser.
 
-Acceptance checks for the shell:
+**OPEN** — Decide tooling and durable storage for this slice before scaffolding. These are planned tests, not runtime results.
 
-1. Launch with network access disabled. Open the preview and verify no source access or service request.
-2. With English UI, enter Persian text including a joiner alongside an English file path, URL, digits and an identifier. Change focus and copy the value back. Compare Unicode code points.
-3. Switch layout between LTR and RTL independently of the text. Verify column order, focus order, punctuation and intact technical tokens. Change formatting locale and verify the displayed date changes while its underlying value stays constant.
-4. Test resource fallback and presentation-independent value preservation automatically. Record visual and keyboard checks separately. A failure in either direction blocks acceptance.
+## DEFERRED — source recovery exercise
 
-## Later end-to-end acceptance scenario
-
-These are planned checks across PR-003 through PR-008. None has run against an application.
-
-| Step | Observable result |
-| --- | --- |
-| Prepare a temporary folder with a bilingual Markdown decision, an open question and an excluded sibling file. Record original bytes in the test harness. | The fixture contains no private data. |
-| Register the folder path, then reject a read. | The source adapter reports zero enumeration and content reads. |
-| Approve only the decision and question files. | Only authorized files are read. Show original excerpts, source locations and revision evidence. The excluded file remains unread. |
-| Inspect candidates, approve the intended knowledge changes separately and search in both languages. | Results retain original text and distinguish the decision from the unresolved question. |
-| Approve a pack build, then repeat with identical inputs and rules under a new approval. | Ordered evidence and references match independently of generated timestamps. Both versions remain inspectable. |
-| Restart offline and reopen the saved activity after persistence is introduced. | The last approved pack is available, source bytes match the originals and there were no AI calls. |
-
-## Owner decision
-
-Approve or revise the Windows-first C#/.NET and WPF target for the bounded PR-002 shell. Persistence, synchronization and semantic retrieval can remain open. Record the platform decision before scaffolding.
+Use a temporary folder with a bilingual Markdown decision, open question and excluded sibling. Compare file bytes before and after. Register without scanning, reject one scan, then approve only the selected evidence. Verify zero access to excluded content. Review knowledge changes separately. Search both languages. Approve two builds with identical evidence and compare ordered references independently of timestamps. After restart, inspect both versions offline with no AI calls.
