@@ -18,6 +18,7 @@ from interpretations import router as interpretation_router
 from knowledge import router
 from sessions import router as session_router
 from sources import router as source_router
+from tasks import router as task_router
 
 
 class Submission(BaseModel):
@@ -113,6 +114,7 @@ def create_app(path: Path):
     api.include_router(router(lambda: connect(path)))
     api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
+    api.include_router(task_router(lambda: connect(path)))
     api.mount(
         "/",
         StaticFiles(
