@@ -26,3 +26,7 @@ In #3 (`3f884bf`), updated `docs/plans/sprint-001.md` and added `docs/plans/tech
 - #2, `docs/autonomous-agent-workflow`, `895a350` and subsequent state updates: AGENTS, handoff and project-state records coordinate separate writers, reviews and unresolved choices.
 - #3, `docs/technical-baseline`, `5ef2b48`: [web comparison](https://github.com/h-zeynali/FoReSt/blob/5ef2b48f79b90676cc5b725b134222c70a22864d/docs/plans/technical-baseline.md) and Sprint 001 supersede the desktop preview. The first proposed slice requires durable capture.
 - #4, `docs/product-knowledge`, `ad2b5d0`: README, product cases, historical pilot, requirements, acceptance scenarios, architecture and ADRs, domain and context models, user workflows and [roadmap](https://github.com/h-zeynali/FoReSt/blob/ad2b5d09b49c292376c602fc006105c97b4d6ba4/docs/plans/roadmap.md). Use `git show --stat ad2b5d0` for the 22-file inventory.
+
+## Integration and stack review
+
+Merged [#2](https://github.com/h-zeynali/FoReSt/pull/2) at `c0459d2`, [#3](https://github.com/h-zeynali/FoReSt/pull/3) at `a52294e` and [#4](https://github.com/h-zeynali/FoReSt/pull/4) at `a0129c5`. Updated README, the technical baseline and six state records on `docs/pr-002-stack-review` to replace pre-merge instructions and record the proposed stack. No application changes.

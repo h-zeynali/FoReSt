@@ -21,3 +21,7 @@ Published workflow `a2a9aa8` in #2 and technical options `3f884bf` in #3. Staged
 ## 2027-01-01 | Codex | Product knowledge consolidation
 
 Reconciled the owner brief and web direction with PR-000. The [journal](change-journal.md) records commits and review boundaries. Verified 111 relative links on #4, 73 on #3, table columns, eight use cases, 20 acceptance IDs and phases 0–10. No application exists to run. Assumed one local server for initial validation. FastAPI, React and SQLite remain candidates. Next: handle feedback on #2–#4, then resolve implementation scope and tooling before coding. No merge authorized.
+
+## 2027-01-01 | Codex | Merge verification and stack recommendation
+
+Verified GitHub merge states, both parents of each [merge](change-journal.md), 32 unchanged approved file contents and local/remote main equality at `a0129c5`. The integrated baseline passed whitespace, 114 relative links, seven historical file targets, table structure and ID checks. Reconciled obsolete review instructions in a separate documentation change. No application tests apply. Next: owner review of stack and PR-002 scope.
