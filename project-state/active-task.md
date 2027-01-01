@@ -1,5 +1,5 @@
-# P1 | Project Registry and Shared Project Picker
+# P2 | Project Scope and Identity Mapping
 
-Codex owns feat/project-registry from 5b88d63, including registry and task APIs, task and project UI, tests, CI, guides and shared state. Review [AC-27](../docs/projects.md) for navigation and tasks, including concurrent duplicates, restart, explicit links, stale changes and RTL. No authority to merge or implement P2.
+Codex owns feat/project-scope from 25d146f, including the scope resolver, affected APIs, shared browser scope, tests, CI and documentation. Verify [AC-27 and AC-28](../docs/projects.md#activity-scope) by switching between two projects with Review activities and mapping an unassigned activity. No authority to merge or implement P3.
 
-The optional [handoff assignment](../docs/plans/parallel-handoff-brief.md) is isolated to handoff_core/, tests/test_handoff_core.py and docs/plans/handoff-review-core.md. Check GitHub for actual ownership and outcomes. P1 does not consume any work from that assignment.
+[Parallel PR #24](https://github.com/h-zeynali/FoReSt/pull/24) follows claim #23. No shared paths observed at 45a6cb3. Recheck the latest head separately. No dependency or integration assumed.

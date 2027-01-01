@@ -102,3 +102,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 2027-01-01 | Owner approved merging #21 and implementing P1. OQ-11 is resolved provisionally for this slice. Compare current names under a single SQLite writer lock using NFC, case folding and collapsed whitespace. This rejects ordinary spelling collisions while preserving original text, accents, script differences and joiners. Exact comparison would permit case-only duplicates. Fuzzy matching could merge different projects. Rename retains UUID and prior names. Historical names are reusable.
 
 Add optional project ID and revision fields only on the first linked task write. Keep legacy labels as evidence without inferring identity. Project creation is independent of task approval. No automatic session migration. OQ-12 and OQ-13 remain open.
+
+## P2 | Project scope
+
+2027-01-01 | Owner approved merging #22 and implementing P2. Use a project ID and exact name to resolve a stable internal activity key. Preserve existing activity keys, versions and approved copies. Unassigned records remain independent. OQ-12 uses a single explicit whole-activity binding with reviewed counts and no automatic merge. The link cannot be undone through this UI. Splitting, undo and batch mapping remain open. Scope is a local organizational filter. Keep a single active session and explicitly pause before cross-project work.
