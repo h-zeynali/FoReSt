@@ -1,3 +1,4 @@
+import { scopeHeaders } from "./scope";
 export type Pack = {
   id: number;
   activity: string;
@@ -85,7 +86,7 @@ export type Entry = Draft & {
 };
 export async function local(path: string, body?: object) {
   const result = await fetch(path, {
-    headers: { "X-Forest": "1", "Content-Type": "application/json" },
+    headers: scopeHeaders,
     method: body ? "POST" : "GET",
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10000),

@@ -147,6 +147,7 @@ function App() {
         </nav>
       </header>
       <main>
+        {tasks.scope}
         <div className="views">
           <button
             aria-pressed={!desk && !sources && !sessions}

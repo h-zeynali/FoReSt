@@ -1,3 +1,4 @@
+import { scopeHeaders } from "./scope";
 import { useEffect, useState } from "react";
 import "./sessions.css";
 import { Interruptions, type SwitchProps } from "./interruptions";
@@ -19,6 +20,7 @@ const t = {
   required:
     "Enter an objective and next action. Add a stopping point before pausing to switch activities.",
   invalid: "Check the activity and required fields.",
+  pauseFirst: "Pause the active session in its own project scope first.",
   stale: "Session or pack changed. Copy unsaved edits before reloading.",
   error:
     "Could not verify the save. Retry or reload to check the last saved state.",
@@ -91,7 +93,7 @@ const events = {
 async function request(path: string, body?: object) {
   const r = await fetch("/api/" + path, {
     method: body ? "POST" : "GET",
-    headers: { "X-Forest": "1", "Content-Type": "application/json" },
+    headers: scopeHeaders,
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!r.ok) throw r.status;
@@ -158,7 +160,15 @@ export function Sessions({
       );
       setStatus(t.saved);
     } catch (e) {
-      setStatus(e === 409 ? t.stale : e === 422 ? t.invalid : t.error);
+      setStatus(
+        e === 423
+          ? t.pauseFirst
+          : e === 409
+            ? t.stale
+            : e === 422
+              ? t.invalid
+              : t.error,
+      );
     } finally {
       setBusy(false);
     }

@@ -1,3 +1,4 @@
+import { scopeHeaders } from "./scope";
 import { useEffect, useState } from "react";
 import "./context.css";
 import { words } from "./sources";
@@ -77,7 +78,7 @@ type Pack = {
   revisions: number[];
 };
 type Data = { items: Item[]; packs: Pack[] };
-const headers = { "X-Forest": "1", "Content-Type": "application/json" };
+const headers = scopeHeaders;
 const base = "/api/context";
 const t = labels;
 export function ContextDesk({
