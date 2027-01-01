@@ -87,3 +87,7 @@ Merged approved #19 as f91d4d7. Verified local and remote main, the approved tre
 Merged approved #20 as b7395dd, verified main against origin/main and 0dc36e6, and checked [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53186654505). Completed a separate read-only assessment before editing. The assessment was returned to the owner outside Git. No other active claims were visible.
 
 Prepared the [documentation changes](change-journal.md) on docs/project-knowledge-independence. Verified Markdown references, tables, requirement and acceptance IDs, roadmap coverage, JSON references and Git whitespace. Runtime tests were verified through CI on the baseline. No runtime edits. Next owner action is to review the proposal and the P1 boundary. No further merge or implementation authorized.
+
+## 2027-01-01 | Codex | P1
+
+Merged approved #21 as 5b88d63 and verified local and remote main, the approved tree and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53189506032). See [journal](change-journal.md) for P1 commits. Scoped the Cancel selector to the picker and corrected list markers overflowing the 390px RTL dialog. Local Windows and Chrome passed 42 tests, Prettier, build and Ruff. Existing Starlette test client deprecation warning remains. Review P1 and await explicit merge approval.

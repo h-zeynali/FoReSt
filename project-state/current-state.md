@@ -1,6 +1,6 @@
 # Current state
 
-[PR #20](https://github.com/h-zeynali/FoReSt/pull/20) merged at b7395dd after [#19](https://github.com/h-zeynali/FoReSt/pull/19). Local and remote main matched the approved 0dc36e6 tree and [CI passed](https://github.com/h-zeynali/FoReSt/actions/runs/53186654505). This is the verified baseline for the [development checkpoint](project.json). Reconcile newer commits and the [current assignment](active-task.md) before acting.
+[PR #21](https://github.com/h-zeynali/FoReSt/pull/21) merged at 5b88d63. Local and remote main matched the approved b03f5c1 tree and [CI passed](https://github.com/h-zeynali/FoReSt/actions/runs/53189506032). See the [development checkpoint](project.json) and verify Git before acting.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -11,4 +11,4 @@
 
 Trusted single-user operation. Sensitive material including proposals remains local in plain text. No automatic AI calls.
 
-The [Project Knowledge Hub](../docs/product/project-knowledge.md) is a target. Task project labels are free text. Exact activity names scope packs and sessions. No project registry, cross-project dashboard, automated handoff or runtime health checker exists yet.
+[P1](../docs/projects.md) on feat/project-registry adds local project IDs, name history and task links. Legacy labels remain unassigned. Activity names still scope packs, requests and sessions. The full [Project Knowledge Hub](../docs/product/project-knowledge.md) remains planned. Check review status before integration.
