@@ -1,6 +1,6 @@
 # Current state
 
-Verified main and origin/main at cb8e9a4 after [PR #29](https://github.com/h-zeynali/FoReSt/pull/29) merged. The tree matches 7b88d86 and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53203819219) passed. Main includes [P2](https://github.com/h-zeynali/FoReSt/pull/25), [offline handoff and review helpers](https://github.com/h-zeynali/FoReSt/pull/24) and [return previews](../docs/plans/handoff-returns.md). The helpers have no runtime integration. Reconcile newer reviews against the [development checkpoint](project.json).
+Verified main and origin/main at 14574ba after [PR #30](https://github.com/h-zeynali/FoReSt/pull/30) merged. The tree matches b5402ec and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53207394470) passed. Main includes [P2](https://github.com/h-zeynali/FoReSt/pull/25), [offline handoff and review helpers](https://github.com/h-zeynali/FoReSt/pull/24) and [return previews](../docs/plans/handoff-returns.md). The helpers have no runtime integration. Reconcile newer reviews against the [development checkpoint](project.json).
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-[P3](../docs/linked-knowledge.md) provides the integrated local graph and dated references. [P4](../docs/execution-state.md) on feat/execution-state adds versioned task assignments, prerequisites, per-criterion evidence and separate verification and acceptance. Review AC-30 and the evidence portion of AC-31. Reload after external changes. The owner judges manual references. Dashboard counts and runtime handoff and readiness remain pending.
+[P3](../docs/linked-knowledge.md) provides the integrated local graph and dated references. [P4](../docs/execution-state.md) adds integrated assignments, prerequisites, per-criterion evidence and separate owner acceptance. [P7](../docs/readiness-assessment.md) on feat/readiness-assessment prepares and compares a manual review without changing the execution record. Dashboard counts and runtime handoff delivery remain pending.

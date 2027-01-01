@@ -147,3 +147,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 7031e63 adds execution_state.py, routing in forest.py, CI checks and API regressions. Reuses the authorized project graph and existing task history.
 - 752af32 adds the execution state UI, navigation, RTL browser coverage, concurrent writer and changed-task checks.
 - [User guide](../docs/execution-state.md), linked product and test guides, roadmap, acceptance coverage and the shared checkpoint document AC-30 and the evidence portion of AC-31. The end-to-end API, browser workflow and regression tests exceed the normal line target. Review by commit.
+
+## P7 | Readiness assessment
+
+- Merged approved [#30](https://github.com/h-zeynali/FoReSt/pull/30) at 14574ba. Verified main, origin/main and the approved b5402ec tree.
+- aaa7114 adds the scoped adapter, read-only routes, reused P3/P4 snapshot, CI checks and regressions.
+- ea59f4e adds the manual browser workflow and RTL test. The complete API and browser flow exceed the normal line target. Review by commit.
+- [User guide](../docs/readiness-assessment.md), [update instructions](../docs/quick-capture.md#update-the-web-interface-after-pulling), roadmap, acceptance coverage and shared checkpoint document AC-34 and AC-35.

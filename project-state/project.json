@@ -8,28 +8,28 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "cb8e9a402c9dd5394528385af76d8acc48d96ccd",
+    "commit": "14574baa4c70e2a6405c8f61d5c3f3608383d38d",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 29,
-    "approvedHead": "7b88d86758c98f31800dfb65992633e9f682fc07",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53203819219",
-    "lastIntegrated": "P3 linked knowledge"
+    "mergedReview": 30,
+    "approvedHead": "b5402ecf92f51618d4be2c2de682f32ffe3f7f13",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53207394470",
+    "lastIntegrated": "P4 execution state"
   },
   "assignment": {
-    "id": "P4",
-    "branch": "feat/execution-state",
+    "id": "P7",
+    "branch": "feat/readiness-assessment",
     "owner": "Project owner",
     "worker": "Codex (Agent 2)",
     "status": "prepared_for_review",
-    "scope": "Versioned assignments and evidence review in the local API and web UI, tests, CI and documentation.",
+    "scope": "Read-only P4 review preparation, optional P3 decisions, revision-aware report comparison and advisory readiness.",
     "dependencies": [
       "P3",
-      "Task history",
-      "#18"
+      "P4",
+      "#24"
     ],
     "acceptance": [
-      "AC-30 for offline assignments, revisioned state, reassignment, dependencies and uninterrupted focus.",
-      "Evidence portion of AC-31 for incomplete or stale results and separate acceptance."
+      "AC-34 for the local scoped review and evidence gaps.",
+      "AC-35 for within-revision reconciliation and advisory readiness."
     ],
     "blockers": [],
     "pending": [
@@ -38,8 +38,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review P4 against AC-30 and the evidence portion of AC-31. Verify the exact head and CI before separate merge approval.",
-    "candidate": "P7 readiness planning and P6 integration prerequisites",
+    "action": "Review the manual readiness workflow and obtain separate approval for any merge. Check the P6 runtime prerequisites before integration.",
+    "candidate": "P5 dashboard and P6/P7 integration planning",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -63,6 +63,7 @@
     "projects": "docs/projects.md",
     "parallelBrief": "docs/plans/parallel-handoff-brief.md",
     "linkedKnowledge": "docs/linked-knowledge.md",
-    "executionState": "docs/execution-state.md"
+    "executionState": "docs/execution-state.md",
+    "readiness": "docs/readiness-assessment.md"
   }
 }

@@ -8,6 +8,7 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to the local inbox. [Interpret a capture](docs/quick-capture.md#interpret-a-capture) to review local suggestions without switching activities.
 
+- [Readiness assessment](docs/readiness-assessment.md) prepares a read-only review and compares returned findings with dated evidence and criteria.
 - [Execution state](docs/execution-state.md) tracks assignments, dependencies, reviewed evidence and owner acceptance for each project task.
 - [Linked knowledge](docs/linked-knowledge.md) traces a requirement to a test and back, preserves decision rationale and flags unavailable evidence across four project views.
 - [Activity scope](docs/projects.md#activity-scope) separates same-name activities by project across packs, sessions, priorities and the manual desk.
