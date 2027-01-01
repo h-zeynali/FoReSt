@@ -1,8 +1,7 @@
 export default {
   title: "Quick capture",
   inbox: "Inbox",
-  activity: "Current activity",
-  idle: "No active session",
+  activity: "Keeps your current activity",
   intro: "Save a thought or request without switching tasks.",
   placeholder: "What do you want to remember?",
   save: "Save capture",
