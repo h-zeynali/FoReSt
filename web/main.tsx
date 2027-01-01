@@ -6,6 +6,7 @@ import { ContextDesk, labels } from "./context";
 import { Sources, words } from "./sources";
 import { Sessions, sessionTitle } from "./sessions";
 import { Interpretation, useInterpretations } from "./interpretation";
+import { useTasks } from "./tasks";
 import "./style.css";
 
 type Item = { id: string; text: string; created_at: string; origin: string };
@@ -110,6 +111,7 @@ function App() {
     dateStyle: "medium",
     timeStyle: "short",
   });
+  const tasks = useTasks(items, format, locale);
   return (
     <div dir={rtl ? "rtl" : "ltr"}>
       <header>
@@ -183,7 +185,9 @@ function App() {
           <button aria-pressed={sessions} onClick={openSessions}>
             {sessionTitle}
           </button>
+          {tasks.launcher}
         </div>
+        {tasks.dialog}
         <Sessions open={sessions} format={format} onOpen={openSessions} />
         {sessions ? null : sources ? (
           <Sources format={format} refresh={refresh} captures={items} />
@@ -304,6 +308,7 @@ function App() {
                     saved={interpretations.saved}
                   />
                 )}
+                {tasks.controls(item, interpretations.history?.[item.id]?.[0])}
                 <button
                   className="link"
                   onClick={() => {
