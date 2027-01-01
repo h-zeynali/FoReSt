@@ -6,10 +6,10 @@ from selection import Selection, rank, tokens
 
 def test_pilot_and_ranking():
     members = {
-        2: dict(text="pcap observed 1.5 Gbit/s", kind="observation", source="A"),
-        3: dict(text="10G?", kind="question", source="A"),
-        4: dict(text="PS simulator", kind="proposal", source="B"),
-        5: dict(text="UDP", kind="proposal", source="C"),
+        2: {"text": "pcap observed 1.5 Gbit/s", "kind": "observation", "source": "A"},
+        3: {"text": "10G?", "kind": "question", "source": "A"},
+        4: {"text": "PS simulator", "kind": "proposal", "source": "B"},
+        5: {"text": "UDP", "kind": "proposal", "source": "C"},
     }
     for term, rev in [("pcap", 2), ("simulator", 4), ("UDP", 5)]:
         result = rank(members, term, Selection(coverage="minimal"))
@@ -27,7 +27,7 @@ def test_pilot_and_ranking():
     result = rank(members, "pcap", Selection(pin=[4], exclude=[2]))
     assert result[0]["rev"] == 4
     assert all(x["reason"] != "related" for x in result)
-    for choices in [dict(pin=[99]), dict(exclude=[3], include=[3])]:
+    for choices in [{"pin": [99]}, {"exclude": [3], "include": [3]}]:
         with pytest.raises(HTTPException):
             rank(members, "", Selection(**choices))
 
@@ -37,7 +37,7 @@ def test_derived_keys_and_ties():
         "\u06a9\u06cc \u0647\u0627 c++ 10g 1.5 \u00e9"
     )
     members = {
-        i: dict(text=text, kind=kind, source=str(i))
+        i: {"text": text, "kind": kind, "source": str(i)}
         for i, (text, kind) in enumerate(
             [
                 ("UDP", "fact"),

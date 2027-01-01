@@ -67,13 +67,13 @@ def rank(members, prompt, options: Selection):
         ordered.append(
             (
                 priority,
-                dict(
-                    rev=rev,
-                    reason=reason,
-                    matches=matches,
-                    required=rev in required,
-                    preferred=preferred,
-                ),
+                {
+                    "rev": rev,
+                    "reason": reason,
+                    "matches": matches,
+                    "required": rev in required,
+                    "preferred": preferred,
+                },
             )
         )
 

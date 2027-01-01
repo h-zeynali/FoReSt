@@ -7,6 +7,8 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
+from assembly import Preview, assemble, has_table
+
 
 class ManualRequest(BaseModel):
     id: UUID
@@ -22,14 +24,14 @@ class Reply(BaseModel):
     text: str = Field(max_length=50000)
 
 
-def has_table(db, name):
-    return db.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)
-    ).fetchone()
-
-
 def router(connect):
     api = APIRouter(prefix="/api/ai-desk")
+
+    @api.post("/preview")
+    def preview(item: Preview):
+        with closing(connect()) as db:
+            db.execute("BEGIN")
+            return assemble(db, item)
 
     @api.get("")
     def history():
