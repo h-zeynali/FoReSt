@@ -1,0 +1,13 @@
+.readiness .exec-panel code {
+  overflow-wrap: anywhere;
+}
+.readiness textarea {
+  resize: vertical;
+}
+.readiness .exec-panel p {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.readiness .exec-check + .exec-check {
+  margin-block-start: 10px;
+}
