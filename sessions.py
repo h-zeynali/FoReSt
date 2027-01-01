@@ -28,6 +28,24 @@ class Transition(BaseModel):
     packet: Packet | None = None
 
 
+def validate_packet(db, name, p, pause):
+    if (
+        not p
+        or not p.objective.strip()
+        or not p.next_action.strip()
+        or (pause and not p.stopping.strip())
+    ):
+        raise HTTPException(422, "incomplete_packet")
+    if p.version is not None and not (
+        db.execute("SELECT 1 FROM sqlite_master WHERE name='context_packs'").fetchone()
+        and db.execute(
+            "SELECT 1 FROM context_packs WHERE activity=? AND version=?",
+            (name, p.version),
+        ).fetchone()
+    ):
+        raise HTTPException(409, "unknown_pack")
+
+
 def history(db):
     return [
         dict(row, packet=json.loads(row["packet"]))
@@ -78,23 +96,7 @@ def router(connect):
                 packet = saved["packet"]
             else:
                 p = item.packet
-                if (
-                    not p
-                    or not p.objective.strip()
-                    or not p.next_action.strip()
-                    or (item.action == "pause" and not p.stopping.strip())
-                ):
-                    raise HTTPException(422, "incomplete_packet")
-                if p.version is not None and not (
-                    db.execute(
-                        "SELECT 1 FROM sqlite_master WHERE name='context_packs'"
-                    ).fetchone()
-                    and db.execute(
-                        "SELECT 1 FROM context_packs WHERE activity=? AND version=?",
-                        (name, p.version),
-                    ).fetchone()
-                ):
-                    raise HTTPException(409, "unknown_pack")
+                validate_packet(db, name, p, item.action == "pause")
                 packet = p.model_dump_json()
             db.execute(
                 "INSERT INTO activity_log(activity,action,recorded,packet) VALUES(?,?,?,?)",
