@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ai_desk import router as ai_router
+from execution_state import router as execution_router
 from interpretations import router as interpretation_router
 from interruptions import router as interruption_router
 from knowledge import router
@@ -118,6 +119,7 @@ def create_app(path: Path):
     api.include_router(interruption_router(lambda: connect(path)))
     api.include_router(router(lambda: connect(path)))
     api.include_router(linked_router(lambda: connect(path)))
+    api.include_router(execution_router(lambda: connect(path)))
     api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
     api.include_router(scope_router(lambda: connect(path)))

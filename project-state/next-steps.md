@@ -1,5 +1,5 @@
 # Next steps
 
-1. Owner review of [P3](../docs/linked-knowledge.md) on feat/linked-knowledge. Follow the software trace and source gap examples, check the exact head and CI, and approve a merge separately.
-2. After integration, propose P4 execution state (AC-30 and the evidence portion of AC-31) using stable project IDs and reviewed references. Preserve the separation between a reported result and owner acceptance.
-3. Recheck [ownership and sequencing](https://github.com/h-zeynali/FoReSt/issues/28) before future work. P7 readiness assessment follows P4 in the proposed sequence, then P5 with P6/P7 integration against P4. These remain unassigned here.
+1. Owner review of [P4](../docs/execution-state.md) on feat/execution-state. Verify the exact head and CI, exercise the inspection report and failed software check, and approve a merge separately.
+2. After integration, recheck [ownership and sequencing](https://github.com/h-zeynali/FoReSt/issues/28). Plan P7 readiness against the new P4 criteria and explicit evidence revisions. Identify the missing P6 runtime handoff contract before any integrated P7 work. Keep advisory findings separate from owner acceptance.
+3. P5 can use the current acceptance flag, evidence gaps and revision history to derive counts. Coordinate ownership before starting P5 or connecting P6/P7. These steps require separate authorization.

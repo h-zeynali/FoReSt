@@ -99,3 +99,7 @@ Merged #22 as 25d146f and verified equality with the approved tree, origin/main 
 ## 2027-01-01 | Codex | P3
 
 Verified origin/main at 35f8447 and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53198449530), checked open claims and found no competing PR. Worked in the owner's primary checkout on feat/linked-knowledge. See [journal](change-journal.md) for commits and [walkthrough](../docs/linked-knowledge.md) for manual checks. Tightened the pre-assignment source check, mounted the dialog on demand and verified the old rationale in both history and the pinned link. Windows and Edge passed 77 tests, Ruff checks and formatting, Prettier and the production build. The existing Starlette TestClient deprecation warning remains. Review P3 and await separate merge approval.
+
+## 2027-01-01 | Codex | P4
+
+Verified [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53203819219) after #29 and checked [#28](https://github.com/h-zeynali/FoReSt/issues/28). No competing claim at branch creation. Used feat/execution-state in the same primary checkout. See the [journal](change-journal.md) for commits and [walkthrough](../docs/execution-state.md) for user checks. Windows and Edge passed 83 tests, Ruff check and formatting, Prettier and production build. Existing Starlette TestClient deprecation warning remains. Review reassignment, stale dependencies, source gaps and separate acceptance. Await specific owner approval for merge.

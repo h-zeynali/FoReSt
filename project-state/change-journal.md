@@ -140,3 +140,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 86c1010 adds linked_knowledge.py, forest.py routing, API regressions and CI coverage.
 - da87c25 adds the web views and navigation, styling and a mobile RTL browser scenario with a server restart.
 - [User guide](../docs/linked-knowledge.md), project and setup guides, roadmap, product boundary, acceptance notes and shared checkpoint describe the same AC-29 flow. Review by commit. The end-to-end feature spans storage, a browser editor and regression tests beyond the usual line target.
+
+## P4 | Execution state
+
+- Merged approved [#29](https://github.com/h-zeynali/FoReSt/pull/29) at cb8e9a4. Verified local main, origin/main and the approved 7b88d86 tree.
+- 7031e63 adds execution_state.py, routing in forest.py, CI checks and API regressions. Reuses the authorized project graph and existing task history.
+- 752af32 adds the execution state UI, navigation, RTL browser coverage, concurrent writer and changed-task checks.
+- [User guide](../docs/execution-state.md), linked product and test guides, roadmap, acceptance coverage and the shared checkpoint document AC-30 and the evidence portion of AC-31. The end-to-end API, browser workflow and regression tests exceed the normal line target. Review by commit.

@@ -8,27 +8,28 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "35f8447dbfb2e9986eb0679740f19263c1df1877",
+    "commit": "cb8e9a402c9dd5394528385af76d8acc48d96ccd",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 27,
-    "approvedHead": "25b1b1ec01b530bcda21b9f27444a4b5b22a133a",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53198449530",
-    "lastIntegrated": "P6-B through P6-E offline previews following P2 and the independent P6/P7 core"
+    "mergedReview": 29,
+    "approvedHead": "7b88d86758c98f31800dfb65992633e9f682fc07",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53203819219",
+    "lastIntegrated": "P3 linked knowledge"
   },
   "assignment": {
-    "id": "P3",
-    "branch": "feat/linked-knowledge",
+    "id": "P4",
+    "branch": "feat/execution-state",
     "owner": "Project owner",
     "worker": "Codex (Agent 2)",
     "status": "prepared_for_review",
-    "scope": "Linked knowledge, dated relations and four project views. Local storage, API, UI, tests, CI and documentation.",
+    "scope": "Versioned assignments and evidence review in the local API and web UI, tests, CI and documentation.",
     "dependencies": [
-      "P2",
-      "PR-004",
-      "PR-005"
+      "P3",
+      "Task history",
+      "#18"
     ],
     "acceptance": [
-      "AC-29 for bidirectional traces, stable project and record identities, preserved rationale and source gaps."
+      "AC-30 for offline assignments, revisioned state, reassignment, dependencies and uninterrupted focus.",
+      "Evidence portion of AC-31 for incomplete or stale results and separate acceptance."
     ],
     "blockers": [],
     "pending": [
@@ -37,8 +38,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review P3 against AC-29, inspect the exact head and CI and await explicit merge approval.",
-    "candidate": "P4",
+    "action": "Review P4 against AC-30 and the evidence portion of AC-31. Verify the exact head and CI before separate merge approval.",
+    "candidate": "P7 readiness planning and P6 integration prerequisites",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -61,6 +62,7 @@
     "changes": "project-state/change-journal.md",
     "projects": "docs/projects.md",
     "parallelBrief": "docs/plans/parallel-handoff-brief.md",
-    "linkedKnowledge": "docs/linked-knowledge.md"
+    "linkedKnowledge": "docs/linked-knowledge.md",
+    "executionState": "docs/execution-state.md"
   }
 }
