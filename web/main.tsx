@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import { AiDesk } from "./ai-desk";
+import { ExecutionState } from "./execution-state";
 import { LinkedKnowledge } from "./linked-knowledge";
 import t from "./en";
 import { ContextDesk, labels } from "./context";
@@ -194,6 +195,7 @@ function App() {
           </button>
           {tasks.launcher}
           <LinkedKnowledge format={format} />
+          <ExecutionState format={format} />
         </div>
         {tasks.dialog}
         <Sessions

@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+
 from test_capture import TEXT, client
 from test_interpretations import capture
 from test_linked_knowledge import create_task, post, record
@@ -115,6 +117,43 @@ def test_offline_projects_reassignment_and_replay(tmp_path):
     hidden = state(home)
     assert hidden["tasks"][task] is None
     assert "Lin" not in str(hidden) and "New private title" not in str(hidden)
+
+
+def test_competing_assignments_and_done_task(tmp_path):
+    path = tmp_path / "db"
+    api, _, work = setup(path)
+    task = task_for(api, work, "Build")
+    evidence = record(work, "test", "Activity", "Run 7")
+    first = request(work, task, **PLAN)
+
+    def write(worker):
+        scoped = client(path)
+        scoped.headers[HEADER] = work.headers[HEADER]
+        return scoped.post(URL, json=first | command(worker=worker)).status_code
+
+    with ThreadPoolExecutor(2) as pool:
+        assert sorted(pool.map(write, ["A", "B"])) == [200, 409]
+    saved = apply(work, task, report(evidence))
+    assert saved["revision"] == 2
+    project = api.get("/api/projects").json()[0]
+    edited = command(
+        action="edit",
+        task=task[2:],
+        previous=saved["tasks"][task]["task"]["rev"],
+        fields={
+            "title": "Build",
+            "status": "done",
+            "project": project["name"],
+            "project_id": project["project_id"],
+            "project_revision": project["seq"],
+        },
+    )
+    api.post("/api/tasks", json=edited).raise_for_status()
+    entry = state(work)["tasks"][task]
+    assert entry["task"]["detail"] == "done" and not entry["accepted"]
+    assert entry["gaps"] == ["task_changed"]
+    apply(work, task, review("verify"), 409)
+    assert apply(work, task, PLAN)["tasks"][task]["gaps"] == ["no_report"]
 
 
 def test_failed_merge_partial_and_stale_checks(tmp_path):
