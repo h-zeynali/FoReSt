@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
+import { AiDesk } from "./ai-desk";
 import t from "./en";
 import { ContextDesk, labels } from "./context";
 import { Sources, words } from "./sources";
@@ -158,6 +159,7 @@ function App() {
           >
             {labels.context}
           </button>
+          <AiDesk format={format} />
           <button
             aria-pressed={sources}
             onClick={() => {

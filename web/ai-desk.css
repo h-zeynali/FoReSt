@@ -1,0 +1,42 @@
+.ai-desk {
+  width: min(92vw, 740px);
+  max-height: 90dvh;
+  padding: 0 clamp(14px, 4vw, 28px) 18px;
+  border: 0;
+  border-radius: 16px;
+  color: inherit;
+  background: #f6f7f2;
+}
+.ai-desk::backdrop {
+  background: #123a3080;
+}
+.ai-heading {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f6f7f2;
+  border-bottom: 1px solid #d5ded6;
+  margin-bottom: 16px;
+}
+.ai-desk pre {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+  max-height: 32dvh;
+  overflow: auto;
+  padding: 16px;
+  background: white;
+  border-inline-start: 4px solid #52816c;
+  font: inherit;
+}
+.ai-desk [role="status"]:not(:empty) {
+  position: sticky;
+  bottom: 0;
+  margin-top: 12px;
+  background: #dce9da;
+  border-radius: 9px;
+  padding: 10px;
+}
