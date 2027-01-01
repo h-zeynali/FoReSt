@@ -19,6 +19,8 @@ Manual use is a first-class path across services, account changes and usage limi
 
 ## PROPOSED — design
 
+The [current manual desk](../manual-ai-desk.md) copies all saved members and the prompt. Under the [selection proposal](../plans/context-selection-assembly.md#review-journey), choose the whole version or review an assembly before step 3. Show the complete outgoing text separately from private provenance and omission reasons. Copy the approved text verbatim. Reopen older requests with their original renderer.
+
 Bind approval to the reviewed payload, destination and model. Editing after review creates a new revision requiring approval. Preserve sent prompts unchanged. Distinguish a copied request from confirmed external submission. On an uncertain network outcome, show the uncertainty before offering a new attempt.
 
 ## OPEN — questions

@@ -25,3 +25,7 @@ Follow [Knowledge and Context Core](knowledge-context.md) to create a pack for t
 GET /api/sessions returns newest first. POST requires approved=true, previous (latest seq or zero), exact activity and action. Start, save and pause send a packet. Resume copies the latest paused packet on the server. A single SQLite transaction checks the sequence and active activity before appending. A stale operation returns 409. Save & pause must succeed before starting another activity. Start creates fresh work even for a known name.
 
 One active session per local database. Saving is explicit. Restart preserves the last committed checkpoint. Unsaved fields do not survive a reload. Session history targets small collections. Reopen Sessions to reload local knowledge. Later revisions use local approval timestamps. No inference about deadlines, priorities, unrelated captures or changes outside the database.
+
+## Session evidence in a request
+
+The current [manual desk](manual-ai-desk.md) uses pack statements. The [proposed checkpoint option](plans/context-selection-assembly.md#evidence-contract) would allow selected fields from one explicitly chosen checkpoint. Review the date and any version mismatch before quoting an earlier stopping point.

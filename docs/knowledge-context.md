@@ -25,3 +25,7 @@ Open http://127.0.0.1:8000. Reuse this directory on restart. The default inbox r
 - A live preview is a read of current revisions. A build requires explicit approval of that exact ordered set and previous pack version. No AI, scanning, external writing or automatic rebuild. A saved version can be empty after all items are archived.
 - The API reads history at GET /api/context. POST /api/context/items and POST /api/context/packs require explicit approval. The first approved write adds tables in the existing SQLite file without converting captures. Revisions and pack membership are append-only through the API. Versioning relies on immutable local records, not external links. Keep the whole database together.
 - A delta describes the displayed version relative to Compare with. Removed items are comparison evidence and do not count toward the displayed version. Activity recovery is the only purpose in this slice. No general entity graph, search, restore, export or draft persistence. Small histories are loaded in memory. Reload to reconcile after an uncertain result.
+
+## Using a version in a request
+
+Open the [manual desk](manual-ai-desk.md) and choose a saved version to review its statements. The [selection proposal](plans/context-selection-assembly.md) would let two questions use different subsets of that same version. A selected subset belongs to the individual request. Comparing pack versions still compares the full saved memberships.

@@ -27,3 +27,7 @@ For an approved rebuild, run the [deterministic builder](../data-model/context-m
 ## OPEN — questions
 
 [OQ-04 and OQ-08](../../project-state/decisions-log.md) cover captured evidence and grouping of explicitly listed steps.
+
+## Proposed request preview
+
+[Selecting from a saved pack](../plans/context-selection-assembly.md#review-journey) is a read-only preview. When missing evidence requires a scan, import or rebuild, return to step 1 for that operation. Preserve the current selection until the user chooses the new version. Approving a request cannot authorize any of those operations.

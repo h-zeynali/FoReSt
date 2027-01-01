@@ -10,6 +10,8 @@
 
 ## PROPOSED
 
+[Selection for a request](../plans/context-selection-assembly.md#selection-rules) starts from a saved version. Filter and rank its members for the question, inspect optional saved evidence and explain omissions. Selecting a subset preserves version membership. To incorporate a newer knowledge revision, review a separate build under step 3 and select its resulting version.
+
 Resolve ordinary question text against known names and terms. Ask the user to disambiguate rather than guessing an identity. Order by explicit relevance rules with stable tie-breaking as in the [context model](../data-model/context-model.md). If there are no matches, show the applied filters, gaps and possible refinements. Do not manufacture evidence.
 
 **OPEN** — Exact snapshot storage, canonical views and ranking. **DEFERRED** — optional local embeddings, hybrid search and provider-specific ranking after evaluation against the deterministic baseline.

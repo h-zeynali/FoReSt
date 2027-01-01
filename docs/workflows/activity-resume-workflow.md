@@ -14,6 +14,8 @@ On return, show the stored stopping point first. Present subsequent evidence sep
 
 ## PROPOSED — failure and recovery
 
+A [proposed manual request](../plans/context-selection-assembly.md#evidence-contract) may quote specific fields of a saved checkpoint. Show the checkpoint time, activity and pinned version before inclusion. Switching the active session cannot change an approved request or grant permission to copy a packet.
+
 Record session start and end times. If preservation fails during a switch, keep the current activity available, show the failure and offer a retry. If evidence is unavailable, restore the saved packet with explicit gaps. Do not imply that missing updates mean nothing changed.
 
 **OPEN** — Session boundaries after an unexpected shutdown and user-configurable absence thresholds.

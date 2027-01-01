@@ -6,7 +6,14 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 ## Product and development guide
 
-Use [Knowledge and Context Core](docs/knowledge-context.md) to link local captures to reviewed items and compare immutable activity packs. PR-002 provides Quick Capture and the durable inbox. Follow the [setup, examples and test guide](docs/quick-capture.md). Use [Sources](docs/source-registry.md) to review read-only Markdown and Obsidian folders, edit or suspend access and confirm file moves. Use [Sessions](docs/activity-sessions.md) to pause, switch and recover the exact next action and pinned evidence. AI, indexing and external services are future work.
+Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to the local inbox.
+
+- [Knowledge and Context Core](docs/knowledge-context.md) links captures to reviewed items and compares immutable activity packs.
+- [Sources](docs/source-registry.md) supports read-only Markdown and Obsidian folders, access changes and confirmed file moves.
+- [Sessions](docs/activity-sessions.md) lets you pause, switch and recover the exact next action and pinned evidence.
+- [Manual AI Request Desk](docs/manual-ai-desk.md) lets you review a saved version, approve a separate prompt, copy the material and reopen pasted replies.
+
+**PROPOSED** — [Context Selection & Assembly](docs/plans/context-selection-assembly.md) would tailor the evidence to each question. Compare the [FPGA examples](docs/plans/context-selection-assembly.md#worked-review) before approving implementation.
 
 Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
 
