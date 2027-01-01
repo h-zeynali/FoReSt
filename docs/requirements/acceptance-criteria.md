@@ -27,7 +27,7 @@
 
 ## Proposed Context Selection and Assembly
 
-These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [proposed design](../plans/context-selection-assembly.md). They describe future behavior. Use synthetic data and a recording clipboard.
+These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [proposed design](../plans/context-selection-assembly.md). [Selection tests](../context-selection.md#api-and-verification) cover A–C. AC-26 is deferred. Use synthetic data and a recording clipboard.
 
 | ID | Exercise | Observable result |
 | --- | --- | --- |

@@ -1,0 +1,46 @@
+# Select context for a manual request
+
+Use [the manual desk setup](manual-ai-desk.md) with uv, Node 24 and pnpm 11.25.0. Use a trusted local machine and synthetic data. In PowerShell from the branch root:
+
+```powershell
+uv sync --locked
+pnpm install --frozen-lockfile
+pnpm build
+$env:FOREST_DATA_DIR = "$HOME\.forest-selection-demo"
+.\.venv\Scripts\python.exe -m uvicorn forest:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000. Reuse the same directory for restart checks. Choose an unused directory for a fresh run.
+
+## Compare two questions over one version
+
+1. Save a single Quick capture with these three lines.
+
+   ```text
+   Bench 2 measured 1.5 Gbit/s using pcap.
+   A simulator was suggested for command replay.
+   Private unrelated note
+   ```
+
+2. Choose Add knowledge. Use activity `FPGA`, Observation and statement `pcap measured 1.5 Gbit/s`. Confirm knowledge. Return to Quick capture and use the same capture to add a Proposal with statement `PS simulator for replay`. Confirm, Review build and Approve build. Use the [pack walkthrough](knowledge-context.md) for additional versions.
+3. In Sessions, start FPGA with objective `Validate throughput`, next action `Check CRC` and the saved version. In AI Request Desk choose FPGA version 1. The existing whole-pack preview includes both statements. Choose Select context.
+4. Enter prompt `What did pcap show?`, set Search terms to `pcap` and Coverage to minimal. Preview selection. Expect the observation with a phrase match. Inspect the omitted proposal. Change the terms to `simulator`, change the prompt to `What could the simulator do?` and update. Expect the proposal, with the old observation removed. Cancel selection. History should have no new request.
+5. Select context again. Enter the first prompt and `pcap` terms, plus a Persian sentence with a joiner in Desired output. Use Optional evidence to select the saved checkpoint and only Next action. Preview. Pin the observation, exclude the proposal, expand Inspect capture under the observation and choose Add quotation. Set First line and Last line to 1. Update preview.
+6. Expect the observation, its first line, the dated next action, desired output and prompt. The objective, second and third lines and project paths should be absent. Toggle layout direction and Persian date format before reopening the desk to test RTL. Repeated ranges for one capture share one quote.
+7. Set Character limit to 30. Update preview. Expect an overflow message and disabled approval. Set 6000, update and review all text. Approve and save locally. Copy reviewed material into a local editor. Check the exact preview, including mixed-direction text. Paste `Verify CRC on bench 2` as a reply and Save response.
+8. Stop the server with Ctrl+C, rerun only the last launch command and reload. Reopen the request by ID. The original copy and response must survive. Edit as new request, change the prompt, then cancel. The saved request stays selected.
+
+## Selection and review
+
+- The purpose changes tie-breaking. Automatic selection searches statement text within the chosen version. Search terms initially follow the prompt. After editing them, Use prompt terms restores that link. Clear terms for an unfiltered Resume work request. No match leaves manual choices available. Review [ranking and presets](plans/context-selection-assembly.md#selection-rules).
+- Include reserves space. Pin also moves the statement ahead of automatic results. Exclude removes its quotes. Mark both sides of a disputed claim as Competing claim. The text retains their original kinds. An exact shared capture can expand Standard results to related decisions and questions. Comprehensive considers other pack statements only after a match, manual pick or unfiltered resume.
+- Inspect capture shows stored local text. Ranges count from 1 within that capture, including imported excerpts. Each quote requires a parent revision. Historical relative paths are opt-in. Access to disabled, archived, missing or suspended source scopes blocks new quotations. No scan or disk read occurs. Reopen the desk to see newly saved data.
+- Checkpoint fields can come from an earlier or later moment. Check the time and pinned version warnings. Compare from version lists revision IDs added, revised and removed from the comparison version to the chosen version. Inspect the statements in Knowledge & context. A comparison does not silently copy old statement text.
+- The budget counts Unicode code points in the complete outgoing text. An edited limit overrides the preset until coverage changes. The limit accepts 1–1,000,000 characters. There is no local token estimator. Review omitted candidates before approval.
+- A preview is temporary. Editing invalidates approval eligibility. If a save fails, leave the desk open and retry with unchanged inputs. A changed or unavailable source requires another preview. Remove the affected quote or review access separately. Saving locally never sends the text, reads the clipboard or updates knowledge.
+
+## API and verification
+
+POST `/api/ai-desk/preview` takes pack ID, prompt, optional provider/model and selection. It returns material, a manifest of choices and decisions, a review stamp and a blocked flag. POST `/api/ai-desk` accepts the same inputs plus request UUID, approval and stamp. The server checks the material in the write transaction. An unchanged retry returns the saved snapshot. Requests without selection continue to use the whole pack. The SQLite database retains the reviewed text in plain text. Prior exchanges are separate from selection.
+
+For installed Edge use `$env:FOREST_BROWSER = "msedge"`. Alternatively install Playwright Chromium with `uv run --locked playwright install chromium`. After building, run `uv run --locked pytest -q`. Selection coverage includes [AC-21 through AC-25](requirements/acceptance-criteria.md#proposed-context-selection-and-assembly), denial of newly revoked quotes, restart, duplicate submission, unchanged knowledge, RTL and a recording clipboard.

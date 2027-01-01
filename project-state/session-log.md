@@ -55,3 +55,7 @@ Verified #9 merged at ad9858d and updated local main. See [journal](change-journ
 Verified #10 at 2792c17. Merged owner-approved #11 at dc5e42d, matched local main to GitHub in both clones and confirmed identical content to 6d675a5. All 18 tests passed on the feature head with Edge and the merged main verification passed on GitHub Actions. See the [journal](change-journal.md) for the manual desk commits.
 
 On docs/context-selection-assembly, f146f0d records the proposal and 0488360 aligns the project guides. Reviewed documentation scope and checked local Markdown targets and anchors. Owner review of scope and defaults is pending. Implementation requires explicit authorization.
+
+## 2027-01-01 | Codex | Selection A–C
+
+Merged approved #12 at b1b8619. Confirmed both local main branches matched GitHub. Claimed [#13](https://github.com/h-zeynali/FoReSt/issues/13) and used an isolated worktree. See the [journal](change-journal.md) for commits. Build, Prettier, Ruff and 25 tests passed locally on Windows with Edge. Verified the preview visually and tested copy with a recording clipboard, RTL, stale permissions, retry and restart. Existing Starlette TestClient deprecation warning remains. Review the real clipboard manually and await explicit feature PR merge approval.

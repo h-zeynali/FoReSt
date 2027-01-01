@@ -1,0 +1,58 @@
+.ai-desk .review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ai-desk .review .tick {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-weight: 400;
+}
+.ai-desk .tick input {
+  width: auto;
+  accent-color: #195743;
+}
+.ai-desk .review article select {
+  width: auto;
+  max-width: 100%;
+  padding: 6px 10px;
+}
+.ai-desk .review .review-reason {
+  font-size: 14px;
+  color: #426654;
+}
+.ai-desk .review ol {
+  max-height: 200px;
+  overflow: auto;
+  background: white;
+  padding: 12px 40px;
+  white-space: pre-wrap;
+}
+.ai-desk .review section {
+  border-block: 1px solid #becfc4;
+  margin-block: 12px;
+  padding-bottom: 10px;
+}
+.ai-desk .review [role="alert"] {
+  color: #963518;
+  margin-block: 12px;
+}
+.ai-desk .review h3 {
+  scroll-margin-block-start: 90px;
+}
+.ai-desk .review :is(input, textarea, select, button) {
+  scroll-margin-block: 85px;
+}
+.ai-desk .review article div.selectors {
+  align-items: flex-end;
+}
+.ai-desk .review textarea {
+  min-height: 90px;
+}
+.ai-desk .review details p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}

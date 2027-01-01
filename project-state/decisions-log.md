@@ -54,3 +54,12 @@ Record future decisions with date, owner, rationale and links to superseded reco
 2027-01-01 | **CONFIRMED** — The owner approved [#11](https://github.com/h-zeynali/FoReSt/pull/11) and requested [Context Selection & Assembly](../docs/plans/context-selection-assembly.md) as the next design priority. Implementation requires a further owner decision. The merged manual desk uses immutable pack IDs, separate local approval and copy actions, and request-scoped response history. Saving a response grants no knowledge approval.
 
 **PROPOSED** — The owner found the reviewed material insufficient. Whole-pack copying preserves revisions but a local UUID cannot explain a source to an external reader. Start with inspectable lexical selection, optional quoted evidence and a frozen request record. Evaluate replay fidelity versus duplicated local text (OQ-04, OQ-07), lexical misses before considering indexing (OQ-05) and approval invalidation after edits (OQ-08). Presets and prior exchange reuse await review.
+
+## Context Selection & Assembly A–C
+
+2027-01-01 | **CONFIRMED** — Owner approved merging #12 and implementing A–C. The [walkthrough](../docs/context-selection.md) documents the whole-pack fallback and the selection path. D remains outside scope.
+
+- Use derived multilingual keys and stable lexical tie-breaking over exact pack membership. The pcap and simulator examples need different evidence from a single version. The current scale permits direct reads without an index.
+- Require explicit quotation ranges and checkpoint fields. One source can contain unrelated material. New imports and scans are separate operations. For historical quotations, conservatively recheck registry scope and availability using stored metadata. Keep relative paths opt-in.
+- Freeze the copy text and manifest in an additive table alongside the approved request. Regeneration after ranking changes could alter the reviewed text. Existing requests keep their original renderer. This increases local plain-text storage. Broader retention remains open.
+- Apply preset or custom Unicode code point budgets. A provider-independent token estimate is unavailable. The comparison lists revision changes by ID to keep historical text out of the copy unless specifically reviewed.

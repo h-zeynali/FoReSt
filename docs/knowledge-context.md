@@ -28,4 +28,4 @@ Open http://127.0.0.1:8000. Reuse this directory on restart. The default inbox r
 
 ## Using a version in a request
 
-Open the [manual desk](manual-ai-desk.md) and choose a saved version to review its statements. The [selection proposal](plans/context-selection-assembly.md) would let two questions use different subsets of that same version. A selected subset belongs to the individual request. Comparing pack versions still compares the full saved memberships.
+Open the [manual desk](manual-ai-desk.md) and choose a saved version to review its statements. [Select context](context-selection.md) lets two questions use different subsets of that same version. A selected subset belongs to the individual request. Comparing pack versions still compares the full saved memberships.

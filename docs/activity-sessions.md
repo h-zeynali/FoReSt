@@ -28,4 +28,4 @@ One active session per local database. Saving is explicit. Restart preserves the
 
 ## Session evidence in a request
 
-The current [manual desk](manual-ai-desk.md) uses pack statements. The [proposed checkpoint option](plans/context-selection-assembly.md#evidence-contract) would allow selected fields from one explicitly chosen checkpoint. Review the date and any version mismatch before quoting an earlier stopping point.
+The [manual desk](manual-ai-desk.md) starts with pack statements. [Select context](context-selection.md) can include specific fields from one explicitly chosen checkpoint. Review the date and any version mismatch before quoting an earlier stopping point.
