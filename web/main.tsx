@@ -30,6 +30,7 @@ function Hills() {
   );
 }
 function App() {
+  const [knowledgeVersion, updateKnowledge] = useState(0);
   const [sessions, showSessions] = useState(false);
   function openSessions() {
     setDesk(false);
@@ -159,7 +160,13 @@ function App() {
           >
             {labels.context}
           </button>
-          <AiDesk format={format} />
+          <AiDesk
+            format={format}
+            onKnowledge={() => {
+              void refresh();
+              updateKnowledge((v) => v + 1);
+            }}
+          />
           <button
             aria-pressed={sources}
             onClick={() => {
@@ -180,6 +187,7 @@ function App() {
           <Sources format={format} refresh={refresh} captures={items} />
         ) : desk ? (
           <ContextDesk
+            knowledgeVersion={knowledgeVersion}
             captures={items}
             source={source}
             format={format}
@@ -274,7 +282,7 @@ function App() {
                       t.origin
                     ) : (
                       <>
-                        {words.historical}
+                        {words.evidenceLabel(item.origin)}
                         <br />
                         {item.origin}
                       </>

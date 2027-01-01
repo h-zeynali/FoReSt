@@ -81,11 +81,13 @@ const headers = { "X-Forest": "1", "Content-Type": "application/json" };
 const base = "/api/context";
 const t = labels;
 export function ContextDesk({
+  knowledgeVersion,
   captures,
   source,
   format,
   back,
 }: {
+  knowledgeVersion: number;
   captures: Capture[];
   source: string;
   format: Intl.DateTimeFormat;
@@ -120,8 +122,9 @@ export function ContextDesk({
     if (!adding) select((a) => a || state.items[0]?.activity || "");
   }
   useEffect(() => {
+    setReview(false);
     load().catch(() => setError(t.error));
-  }, []);
+  }, [knowledgeVersion]);
   async function submit(route: string, payload: object) {
     setBusy(true);
     setMessage("");
@@ -179,7 +182,7 @@ export function ContextDesk({
             <time>{date(src.created_at)}</time>
             {src.origin !== "quick_capture" && (
               <p className="locator" dir="auto">
-                {words.historical}
+                {words.evidenceLabel(src.origin)}
                 <br />
                 {src.origin}
               </p>

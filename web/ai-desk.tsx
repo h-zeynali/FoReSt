@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./ai-desk.css";
 import { ContextReview } from "./context-review";
+import { ResponseReview } from "./response-review";
 import {
   local,
   type Pack,
@@ -53,8 +54,10 @@ const t = {
 const base = "/api/ai-desk";
 
 export function AiDesk({
+  onKnowledge,
   format = new Intl.DateTimeFormat("en"),
 }: {
+  onKnowledge: () => void;
   format?: Intl.DateTimeFormat;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -79,13 +82,19 @@ export function AiDesk({
           <h2>{t.title}</h2>
           <button onClick={() => dialog.current?.close()}>{t.close}</button>
         </div>
-        {open && <Workspace format={format} />}
+        {open && <Workspace format={format} onKnowledge={onKnowledge} />}
       </dialog>
     </>
   );
 }
 
-function Workspace({ format }: { format: Intl.DateTimeFormat }) {
+function Workspace({
+  format,
+  onKnowledge,
+}: {
+  format: Intl.DateTimeFormat;
+  onKnowledge: () => void;
+}) {
   const [data, setData] = useState<{ packs: Pack[]; items: Item[] }>();
   const [history, setHistory] = useState<Entry[]>([]);
   const [draft, setDraft] = useState<Draft>({
@@ -380,6 +389,39 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
                     {date(answer.received_at)}
                   </time>
                   <p dir="auto">{answer.text}</p>
+                  <ResponseReview
+                    request={entry.id}
+                    answer={answer}
+                    activity={pack.activity}
+                    version={pack.version}
+                    date={date}
+                    busy={setBusy}
+                    saved={(review) => {
+                      setHistory((old) =>
+                        old.map((x) =>
+                          x.id !== entry.id
+                            ? x
+                            : {
+                                ...x,
+                                responses: x.responses.map((a) =>
+                                  a.id !== answer.id
+                                    ? a
+                                    : {
+                                        ...a,
+                                        reviews: [
+                                          ...(a.reviews ?? []).filter(
+                                            (r) => r.id !== review.id,
+                                          ),
+                                          review,
+                                        ],
+                                      },
+                                ),
+                              },
+                        ),
+                      );
+                      if (review.decision === "approved") onKnowledge();
+                    }}
+                  />
                 </article>
               ))}
               <label>

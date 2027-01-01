@@ -59,7 +59,25 @@ export type Review = {
     }[];
   };
 };
-export type Answer = { id: string; text: string; received_at: string };
+export type Suggestion = {
+  id: string;
+  start: number;
+  end: number;
+  kind: "question" | "proposal";
+  statement: string;
+};
+export type SavedReview = Suggestion & {
+  created: string;
+  decision: "approved" | "rejected" | null;
+  decided: string | null;
+  revision: number | null;
+};
+export type Answer = {
+  id: string;
+  text: string;
+  received_at: string;
+  reviews?: SavedReview[];
+};
 export type Entry = Draft & {
   approved_at: string;
   responses: Answer[];

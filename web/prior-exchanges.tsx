@@ -19,7 +19,7 @@ const t = {
 };
 
 // Textareas count UTF-16 units with LF newlines. The API counts original code points.
-function sourceOffset(text: string, position: number) {
+export function sourceOffset(text: string, position: number) {
   let units = 0;
   let points = 0;
   for (const [chunk] of text.matchAll(/\r\n|./gsu)) {

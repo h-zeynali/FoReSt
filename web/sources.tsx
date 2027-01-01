@@ -21,7 +21,13 @@ const impact = {
   move: "Check the old path is absent and read the destination to verify its fingerprint. Link both capture histories only if this is the same note.",
 };
 type Action = keyof typeof actions;
+export const isAiExcerpt = (origin: string) =>
+  origin.startsWith("Unverified AI response ") &&
+  origin.includes(" · Review ") &&
+  !origin.includes(" · L");
 export const words = {
+  evidenceLabel: (origin: string) =>
+    isAiExcerpt(origin) ? "Saved AI excerpt · unverified" : words.historical,
   active: "Active",
   disabled: "Disabled",
   archived: "Archived",
