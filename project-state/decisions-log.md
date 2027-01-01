@@ -76,3 +76,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## Response review
 
 2027-01-01 | Owner requested the next roadmap implementation. Chose AI-03 and AC-11 to finish the manual workflow before classification. Limit approved additions to proposals and questions. A user selects an exact passage and can edit the statement separately. Do not infer facts, replace items or rebuild packs. Storing pending reviews permits deferral. Rejected reviews remain in plain text for audit. Use the existing capture and revision model in a single transaction to preserve evidence without duplicating unrelated reply content in the inbox.
+
+## Capture Interpretation
+
+2027-01-01 | Owner approved merging #17 and implementing Capture Interpretation. Follow AC-02 and AC-03 first. Use explicit local text cues for native Quick Capture rather than model inference. Project and topic names are suggestions, not entity links. Keep timing as reported text because relative urgency cannot establish a deadline. Record edits with each decision separately from the original. Deferral resumes the edited fields, rejection allows a fresh review and revisions require another confirmation. History is local plain text. No automatic task creation or activity changes.

@@ -6,7 +6,7 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 ## Product and development guide
 
-Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to the local inbox.
+Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to the local inbox. [Interpret a capture](docs/quick-capture.md#interpret-a-capture) to review local suggestions without switching activities.
 
 - [Knowledge and Context Core](docs/knowledge-context.md) links captures to reviewed items and compares immutable activity packs.
 - [Sources](docs/source-registry.md) supports read-only Markdown and Obsidian folders, access changes and confirmed file moves.

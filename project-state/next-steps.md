@@ -1,5 +1,5 @@
 # Next steps
 
-1. Review the [two-sentence example](../docs/manual-ai-desk.md#review-an-addition) and CI for feat/response-review. Merge only with explicit owner approval.
-2. Proposed phase 6 start: [capture interpretation](../docs/workflows/quick-capture-workflow.md) for AC-02 and AC-03. Keep the original unchanged and let users edit, reject or defer classification. Leave task creation and interruption decisions for separate steps.
+1. Check Capture Interpretation CI and run the [manual walkthrough](../docs/quick-capture.md#interpret-a-capture). Wait for owner approval before merging.
+2. Proposed next slice: AC-04. Explicitly create one or multiple local tasks and link another capture to existing work. Confirming classification alone must still create zero tasks. Keep priority, switching and external writes out of this decision.
 3. Review retention and redaction before expanding beyond trusted local use.

@@ -21,7 +21,7 @@
 
 ## Next owner review
 
-[Sessions](../activity-sessions.md) shipped in [#10](https://github.com/h-zeynali/FoReSt/pull/10) and the [manual desk](../manual-ai-desk.md) in [#11](https://github.com/h-zeynali/FoReSt/pull/11). The desk covers AC-09. [Review additions](../manual-ai-desk.md#review-an-addition) exercises AC-11 with separate decisions on proposals and open questions. Next proposed slice: editable capture classification and rejection without creating tasks or switching activities (AC-02 and AC-03).
+[Sessions](../activity-sessions.md) shipped in [#10](https://github.com/h-zeynali/FoReSt/pull/10) and the [manual desk](../manual-ai-desk.md) in [#11](https://github.com/h-zeynali/FoReSt/pull/11). The desk covers AC-09. [Review additions](../manual-ai-desk.md#review-an-addition) exercises AC-11 with separate decisions on proposals and open questions. [Response review](https://github.com/h-zeynali/FoReSt/pull/17) is merged. Phase 6 starts with [editable capture classification](../quick-capture.md#interpret-a-capture) (AC-02 and AC-03). Next proposed slice is explicit local task creation and capture links (AC-04).
 
 Phase 5a [A–D](../context-selection.md) shipped in [#14](https://github.com/h-zeynali/FoReSt/pull/14) and [#16](https://github.com/h-zeynali/FoReSt/pull/16). This lexical baseline uses existing records. Phase 7 still covers broader retrieval and evaluation.
 

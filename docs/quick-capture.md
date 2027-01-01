@@ -21,15 +21,28 @@ Default storage is ~/.forest/inbox.sqlite3. To isolate test records set `$env:FO
 4. Stop the server with the page open. Submit "Check cable 17". The draft stays visible. Restart the server without refreshing the page. Press Retry save once. Verify one new entry. Editing a failed draft creates a new submission. Unsubmitted drafts are not persisted across reloads.
 5. Whitespace alone disables save. The limit is 50,000 Unicode code points. The inbox displays all entries and currently targets small collections.
 
+## Interpret a capture
+
+Follow the setup above with synthetic data. Optionally start a [Project A session](activity-sessions.md) with next action "Run 10G test".
+
+1. Save "Project B's signal classification display is incorrect. Please inspect both backend and frontend and fix it soon." Verify **Unclassified** in the inbox. The original, time and origin are independent of any later review.
+2. Choose **Interpret**. Expect Possible bug, Project B, both backend and frontend, and Investigate and fix. Check the matched words. "soon" is a timing note. The deadline and task match stay unknown. Reported by stays blank because the message does not name a speaker.
+3. Enter Manager in Reported by and choose **Defer**. Restart the server with the same data directory and reload. Choose **Continue review** and verify Manager. Change Project B to Project Beta, then **Reject**. Reload and expand **Review history**. The edit is retained in the rejected record. The original still says Project B and remains unclassified.
+4. Choose **Interpret** again. The suggestion starts from the original. Select Work request and choose **Confirm classification**. Check that the Project A session and its next action are unchanged. No task, knowledge item, priority, reminder or external write is created. **Revise classification** saves a new confirmation. Cancel discards unsaved edits.
+5. Try "10G" with no recognized cues. Select a category manually before confirming. Also try mixed Persian and English text with FPGA, Ethernet and DMA in RTL. Check the stored spelling after reloading.
+6. Open the same review in two tabs. Save in one, then attempt a different decision in the other. The stale decision must fail. Copy any unsaved edits before reloading. On a network failure retry the same choice without editing or leaving the page.
+
+This first pass covers native Quick Capture entries. File imports and AI excerpts retain separate evidence workflows. Matching runs in the browser only on a fresh review. It uses a small set of English and Persian cues, the first token after a project marker and selected technical terms. Negation, ambiguous names and longer project names require human review. All saved decisions, including rejected text, remain in local plain-text history. Unsaved fields are lost on navigation.
+
 ## Automated checks
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py tests
-uv run --locked ruff format --check forest.py knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py tests
+uv run --locked ruff check forest.py knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tests
+uv run --locked ruff format --check forest.py knowledge.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect 29 passing tests including [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect 32 passing tests including interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).
