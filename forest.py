@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from knowledge import router
+from sources import router as source_router
 
 
 class Submission(BaseModel):
@@ -105,6 +106,7 @@ def create_app(path: Path):
             return Capture(**row)
 
     api.include_router(router(lambda: connect(path)))
+    api.include_router(source_router(lambda: connect(path)))
     api.mount(
         "/",
         StaticFiles(
