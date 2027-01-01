@@ -195,3 +195,68 @@ def preview_returns(
         compare("knowledge"),
         compare("execution"),
     )
+
+
+Choice = Literal["approve", "reject", "postpone"]
+
+
+@dataclass(frozen=True)
+class Outcome:
+    row: Difference
+    choice: Choice | None
+    projected: str | None
+    blocked_by: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class DecisionPreview:
+    target: Target
+    knowledge: tuple[Outcome, ...]
+    execution: tuple[Outcome, ...]
+
+    @property
+    def effects(self) -> tuple[Difference, ...]:
+        """Only the distinct changes that would affect the supplied values."""
+        return tuple(
+            outcome.row
+            for outcome in self.knowledge + self.execution
+            if outcome.choice == "approve" and not outcome.blocked_by
+        )
+
+
+def preview_decisions(
+    review: Preview, choices: Iterable[tuple[Difference, Choice]]
+) -> DecisionPreview:
+    """Simulate choices on the original preview rows. Never issue receipts."""
+    rows = review.knowledge + review.execution
+    selected = {}
+    for row, choice in choices:
+        if not any(row is item for item in rows):
+            raise ValueError("Select a row from this preview")
+        if choice not in ("approve", "reject", "postpone"):
+            raise ValueError("Unknown decision")
+        key = (row.report.submission, row.change.field)
+        if key in selected:
+            raise ValueError("Choose once per change")
+        selected[key] = choice
+
+    def project(row):
+        field = row.change.field
+        choice = selected.get((row.report.submission, field))
+        if row.previous and choice:
+            return Outcome(row, choice, row.current, ("finalized",))
+        if choice != "approve":
+            return Outcome(row, choice, row.current)
+        if row.blockers:
+            return Outcome(row, choice, row.current, row.blockers)
+        if any(selected.get((sid, field)) != "reject" for sid in row.competing):
+            return Outcome(row, choice, row.current, ("unresolved_conflict",))
+        if any(selected.get((sid, field)) == "approve" for sid in row.matching):
+            return Outcome(row, choice, row.current, ("duplicate_approval",))
+        return Outcome(row, choice, row.change.proposed)
+
+    return DecisionPreview(
+        review.target,
+        tuple(map(project, review.knowledge)),
+        tuple(map(project, review.execution)),
+    )

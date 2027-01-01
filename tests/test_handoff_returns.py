@@ -3,7 +3,14 @@ from dataclasses import replace
 import pytest
 
 from handoff_core import Evidence, Scope, Target
-from handoff_core.returns import Change, Field, Receipt, ReturnReport, preview_returns
+from handoff_core.returns import (
+    Change,
+    Field,
+    Receipt,
+    ReturnReport,
+    preview_decisions,
+    preview_returns,
+)
 
 BASE = Target("fpga", "release", "R-10")
 SCOPE = Scope(BASE, ("run",))
@@ -120,3 +127,118 @@ def test_partial_replay_and_collisions():
         preview_returns(
             SCOPE, STATE, [A], [RUN], receipts=[receipt, Receipt(A, STEP, "approve")]
         )
+
+
+def test_choose_one_alternative_then_replay_without_changes():
+    review = preview_returns(SCOPE, STATE, [A, B], [RUN])
+    a, b = review.knowledge
+    (step,) = review.execution
+    picks = [(a, "approve"), (b, "reject"), (step, "postpone")]
+    outcome = preview_decisions(review, picks)
+    assert outcome == preview_decisions(review, reversed(picks))
+    assert [r.projected for r in outcome.knowledge] == ["10 Gbit/s", "1 Gbit/s"]
+    assert outcome.execution[0].projected == STATE[STEP]
+    assert STATE[FACT] == "1 Gbit/s"
+    # A future store supplies actual final decisions separately.
+    history = (Receipt(A, FACT, "approve"), Receipt(B, FACT, "reject"))
+    again = preview_returns(SCOPE, STATE, [A, B], [RUN], receipts=history)
+    result = preview_decisions(again, [(row, "approve") for row in again.knowledge])
+    assert all(
+        r.blocked_by == ("finalized",) and r.projected == STATE[FACT]
+        for r in result.knowledge
+    )
+    assert result.execution[0].choice is None and not again.execution[0].blockers
+    assert outcome.effects == (a,) and not result.effects
+
+
+@pytest.mark.parametrize("other", [None, "postpone", "approve"])
+def test_competing_changes_require_explicit_resolution(other):
+    review = preview_returns(SCOPE, STATE, [B, A], [RUN])
+    b, a = review.knowledge
+    picks = [(a, "approve")]
+    if other:
+        picks.append((b, other))
+    result = preview_decisions(review, picks)
+    assert result.knowledge[1].blocked_by == ("unresolved_conflict",)
+    assert all(r.projected == r.row.current for r in result.knowledge)
+    assert result.effects == ()
+
+
+def test_matching_reports_cannot_project_two_approvals():
+    same = replace(B, changes=(RATE,))
+    review = preview_returns(SCOPE, STATE, [A, same], [RUN])
+    result = preview_decisions(review, [(row, "approve") for row in review.knowledge])
+    assert all(r.blocked_by == ("duplicate_approval",) for r in result.knowledge)
+
+
+def test_choices_are_bound_to_this_review_and_fail_closed():
+    review = preview_returns(SCOPE, STATE, [A], [RUN])
+    (row,) = review.knowledge
+    with pytest.raises(ValueError, match="once"):
+        preview_decisions(review, [(row, "reject"), (row, "approve")])
+    with pytest.raises(ValueError, match="Unknown"):
+        preview_decisions(review, [(row, "accept_all")])
+    for candidate in (
+        preview_returns(SCOPE, STATE, [A], []),
+        preview_returns(SCOPE, {**STATE, FACT: "2 Gbit/s"}, [A], [RUN]),
+        preview_returns(
+            SCOPE, STATE, [replace(A, base=replace(BASE, revision="R-9"))], [RUN]
+        ),
+        preview_returns(
+            SCOPE, STATE, [replace(A, changes=(replace(RATE, citations=()),))], [RUN]
+        ),
+    ):
+        with pytest.raises(ValueError, match="this preview"):
+            preview_decisions(candidate, [(row, "approve")])
+        (new,) = candidate.knowledge
+        (projected,) = preview_decisions(candidate, [(new, "approve")]).knowledge
+        assert projected.blocked_by and projected.projected == new.current
+
+
+def test_home_inspection_addition_and_unselected_work():
+    home = Target("home", "inspect", "visit-2")
+    roof = Field("knowledge", "roof")
+    follow = Field("execution", "repair")
+    evidence = Evidence(home, "report", "Current state", "Leak", "inspection p4")
+    report = ReturnReport(
+        submission="visit",
+        worker="Inspector",
+        base=home,
+        changes=(
+            Change(roof, None, "Leak above kitchen", ("report",)),
+            Change(follow, None, "Get a quote", ("report",)),
+        ),
+    )
+    review = preview_returns(
+        Scope(home, ("report",)),
+        {roof: None, follow: None},
+        [A, report],
+        [RUN, evidence],
+    )
+    result = preview_decisions(review, [(review.knowledge[0], "approve")])
+    assert result.knowledge[0].projected == "Leak above kitchen"
+    assert result.execution[0].projected is None and result.execution[0].choice is None
+    assert "fpga" not in repr(result)
+
+
+def test_agreeing_reports_allow_one_effect_and_a_separate_execution_choice():
+    same = replace(B, changes=(RATE,))
+    review = preview_returns(SCOPE, STATE, [A, same, A], [RUN])
+    a, b = review.knowledge
+    (step,) = review.execution
+    assert not preview_decisions(review, ()).effects
+    result = preview_decisions(review, [(b, "approve"), (step, "approve")])
+    assert result.effects == (b, step)
+    assert a.report.worker != b.report.worker
+    assert result.target == BASE
+
+
+def test_repeated_receipt_from_another_task_does_not_block_local_review():
+    outside = replace(A, base=replace(BASE, task="private"))
+    review = preview_returns(
+        SCOPE, STATE, [A], [RUN], receipts=[Receipt(outside, FACT, "approve")]
+    )
+    assert "private" not in repr(review)
+    assert not review.knowledge[0].blockers
+    with pytest.raises(ValueError, match="receipt"):
+        Receipt(A, STEP, "postpone")
