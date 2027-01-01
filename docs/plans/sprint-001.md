@@ -6,4 +6,4 @@
 
 **PROPOSED** — Start with an unclassified request captured during an ongoing activity. Save it locally and recover the exact text after restarting both server and browser. Evaluate UI friction, persistence failure and unintended side effects before adding classification.
 
-**OPEN** — Select a web stack and local persistence approach after reviewing the memo. Confirm the first implementation boundary before installing dependencies. **DEFERRED** — Desktop packaging and remote deployment.
+**CONFIRMED** — The owner subsequently approved the memo and initial capture scope. **DEFERRED** — Desktop packaging and remote deployment.

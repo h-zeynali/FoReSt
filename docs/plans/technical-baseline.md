@@ -2,7 +2,7 @@
 
 ## CONFIRMED — delivery boundary
 
-Use a browser UI and a server. Core workflows must work without Internet access. The owner's examples are FastAPI and React. No framework or database has been selected. **SUPERSEDED** — the [desktop proposal](https://github.com/h-zeynali/FoReSt/blob/3f884bfc1e5cab6b14d17d5c9422fc424ea1c5f5/docs/plans/technical-baseline.md). **DEFERRED** — native desktop packaging.
+Use a browser UI and a server. Core workflows must work without Internet access. The owner approved the stack below after the comparison. **SUPERSEDED** — the [desktop proposal](https://github.com/h-zeynali/FoReSt/blob/3f884bfc1e5cab6b14d17d5c9422fc424ea1c5f5/docs/plans/technical-baseline.md). **DEFERRED** — native desktop packaging.
 
 ## PROPOSED — compare before committing
 
@@ -18,9 +18,9 @@ OQ-01: evaluate the owner's example first against the simpler rendered alternati
 
 OQ-02: compare a user-located versioned file store with SQLite. The file option needs explicit replacement, concurrent access and recovery rules. SQLite needs packaging, schema evolution and backup decisions. Test interrupted writes, duplicate submissions, restart and Unicode round trips before adoption. Keep external documents at their sources.
 
-## Proposed stack for PR-002
+## Approved stack for PR-002
 
-**PROPOSED** — A single local application with two build toolchains and one runtime service. Assume one user on one machine. This is a design recommendation, not a benchmark or authorization to implement.
+**CONFIRMED** — A single local application with two build toolchains and one runtime service. Assume one user on one machine.
 
 | Layer | Choice and rationale |
 | --- | --- |
@@ -43,7 +43,7 @@ References: [FastAPI and OpenAPI](https://fastapi.tiangolo.com/features/), [Reac
 4. Force a failed write. Keep the draft available, show a localized error and offer manual retry. Check that a repeated submission after an ambiguous response does not duplicate the capture.
 5. Check that there are zero tasks created, priority changes, model calls, index jobs or external writes. Use synthetic data. Automate server round trips and failure paths. Inspect visual ordering and keyboard flow in a browser.
 
-**OPEN** — Decide tooling and durable storage for this slice before scaffolding. These are planned tests, not runtime results.
+See the [Quick Capture guide](../quick-capture.md) for executable checks. The current activity is an empty state until sessions are implemented.
 
 ## DEFERRED — source recovery exercise
 

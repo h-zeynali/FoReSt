@@ -6,7 +6,9 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 ## Product and development guide
 
-The repository currently contains documentation only. Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
+PR-002 implements local Quick Capture and a durable inbox. Follow the [setup, examples and test guide](docs/quick-capture.md). Activity switching, AI, indexing and connectors are future work.
+
+Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
 
 - Start with [vision and eight use cases](docs/product/product-vision.md), [requirements](docs/requirements/requirements.md) and [acceptance scenarios](docs/requirements/acceptance-criteria.md).
 - Trace [Quick Capture](docs/workflows/quick-capture-workflow.md), [activity recovery](docs/workflows/activity-resume-workflow.md) and [Context Pack creation](docs/workflows/context-pack-workflow.md) through the [domain model](docs/data-model/domain-model.md).
@@ -16,4 +18,4 @@ The repository currently contains documentation only. Read **CONFIRMED** as owne
 
 Coding agents must start with [AGENTS.md](AGENTS.md).
 
-The [technical baseline](docs/plans/technical-baseline.md) compares options for the first web workflow. The proposed stack awaits owner approval.
+The [technical baseline](docs/plans/technical-baseline.md) records the first web workflow and its approved stack.

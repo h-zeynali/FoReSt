@@ -25,3 +25,7 @@ Reconciled the owner brief and web direction with PR-000. The [journal](change-j
 ## 2027-01-01 | Codex | Merge verification and stack recommendation
 
 Verified GitHub merge states, both parents of each [merge](change-journal.md), 32 unchanged approved file contents and local/remote main equality at `a0129c5`. The integrated baseline passed whitespace, 114 relative links, seven historical file targets, table structure and ID checks. Reconciled obsolete review instructions in a separate documentation change. No application tests apply. Next: owner review of stack and PR-002 scope.
+
+## 2027-01-01 | Codex | PR-002
+
+Verified approved #5 merge at 2405364 and synced main. Implemented the [journaled changes](change-journal.md) at 79c2010. Locked installs, build, Ruff, Prettier and four pytest cases passed on Windows with Chrome. Checked mobile RTL and desktop screenshots. Starlette warns about the test client transport. No external requests observed from the app in the browser test. Next: review PR-002, no merge authorization.

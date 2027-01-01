@@ -30,3 +30,7 @@ In #3 (`3f884bf`), updated `docs/plans/sprint-001.md` and added `docs/plans/tech
 ## Integration and stack review
 
 Merged [#2](https://github.com/h-zeynali/FoReSt/pull/2) at `c0459d2`, [#3](https://github.com/h-zeynali/FoReSt/pull/3) at `a52294e` and [#4](https://github.com/h-zeynali/FoReSt/pull/4) at `a0129c5`. Updated README, the technical baseline and six state records on `docs/pr-002-stack-review` to replace pre-merge instructions and record the proposed stack. No application changes.
+
+## PR-002: Quick Capture
+
+79c2010 adds forest.py, web assets and entry point, dependency manifests and locks, CI and tests. The feature exceeds the usual size preference to keep storage, UI, failure handling and restart coverage reviewable together. The documentation commit updates README, AGENTS, planning records, the manual test guide and all six state files. Check git diff --stat main...feat/quick-capture for the full inventory.

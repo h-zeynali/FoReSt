@@ -24,4 +24,4 @@ PR-002: one browser form, one server-side local save and an inbox that survives 
 
 Build basic search, approval, history, privacy and multilingual checks alongside each dependent capability. Phase 6 expands approval UX. It cannot postpone controls needed in phases 2–5. Integrated providers may follow reliable manual history and separate approval testing.
 
-**OPEN** — Select the web runtime and local store before coding. Reorder later phases based on evidence from real recovery tasks. **DEFERRED** — desktop clients, external work-item writes and unattended infrastructure.
+**CONFIRMED** — PR-002 uses the approved web runtime and SQLite. Reorder later phases based on evidence from real recovery tasks. **DEFERRED** — desktop clients, external work-item writes and unattended infrastructure.
