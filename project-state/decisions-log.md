@@ -44,3 +44,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## PR-005 scope and assumptions
 
 2027-01-01 | Owner approved merging #8 and implementing source lifecycle management. Use reversible archive and disabled restoration to avoid destructive removal or implicit access. Treat a root or recursion edit as a new scope because path and digest alone cannot prove continuity. Keep old evidence immutable. Limit explicit move linking to verified same-scope candidates. No approval to merge PR-005.
+
+## PR-006 scope and assumptions
+
+2027-01-01 | Owner approved merging #9 and implementing sessions. One active activity per local database. Use explicit save and pause before a separate start or resume so a failed checkpoint cannot displace current work. Last saved state survives shutdown. Exact names follow the context core. Packs are optional to allow work without prior knowledge. Resume copies the original pause even if more evidence exists. Priority automation and absence analysis remain outside this slice.
