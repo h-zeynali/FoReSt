@@ -22,6 +22,8 @@ For C, ask one focused question explaining why the answer matters. Continue inde
 
 ## Deliver the task
 
+End every implementation report with exact manual test instructions for the new feature. Include prerequisites, commands, realistic examples, expected outcomes and relevant failure or restart checks. Keep the corresponding English guide in Git.
+
 - Check [task ownership and parallel work](docs/workflows/agent-handoff-workflow.md#parallel-work) before editing shared paths. Prefer focused PRs of roughly 200–400 changed lines where practical. Smaller fixes are welcome. Explain exceptions and never pad a diff.
 - Use a branch per task, review staged changes and make focused commits. Test important business rules, keep docs in sync and avoid unnecessary dependencies. Record both design alternatives and the evidence behind choices.
 - Break work into small steps and implement on a suitable feature branch. Preserve user edits. Keep secrets and personal sources out of Git. Use synthetic fixtures.

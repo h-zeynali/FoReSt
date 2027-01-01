@@ -8,11 +8,11 @@ The owner approved PR #1 and subsequently PRs #2–#4. All four are merged. The 
 
 The owner requires [shared agent instructions](../docs/architecture/decisions/ADR-004-agent-independent-workflow.md), preservation of raw captures, separate confirmation and interruption choices, and read-only initial professional synchronization. The new FoReSt vault is intended for gradual migration, without automatic edits.
 
-## PROPOSED — alternatives
+## PR-002 implementation
 
-2027-01-01 | [PR-002 stack recommendation](../docs/plans/technical-baseline.md#proposed-stack-for-pr-002): FastAPI, React with TypeScript and SQLite. Assumes a single local user and modest write concurrency. OQ-01 and OQ-02 remain open pending owner review.
+**CONFIRMED** — 2027-01-01. Owner approved #5 and [PR-002](../docs/plans/technical-baseline.md#approved-stack-for-pr-002), resolving OQ-01 and OQ-02 for this slice. Use a FastAPI modular monolith, React with TypeScript and Vite, and SQLite for durable local capture. Assume one local user and modest write concurrency. No remote access or PR-002 merge authorized.
 
-These records distinguish confirmed constraints from provisional implementation details.
+Use client-generated submission IDs for OQ-10 retries in this slice. Edits start a new submission. Cross-channel deduplication remains open. These records distinguish confirmed constraints from provisional implementation details.
 
 - [ADR-001: Local-first operation](../docs/architecture/decisions/ADR-001-local-first.md)
 - [ADR-002: Human control of AI and operations](../docs/architecture/decisions/ADR-002-human-in-the-loop.md)
@@ -22,8 +22,6 @@ These records distinguish confirmed constraints from provisional implementation 
 
 | ID | Alternatives | Provisional recommendation and reason |
 | --- | --- | --- |
-| OQ-01 | Web stack: FastAPI with React or another web implementation | Compare offline operation, integration boundaries, maintenance effort and RTL usability before committing to dependencies. |
-| OQ-02 | File records, SQLite or another local database | Evaluate SQLite for operational metadata and history. Keep originals in place to avoid duplication. |
 | OQ-03 | Computed, curated or hybrid Canonical Context | Defer a maintained view until repeated recovery tasks show what needs curation. |
 | OQ-04 | Versioned source references, retained excerpts or a combination. Structured or readable pack format | Compare replay fidelity, storage and privacy when a source changes or disappears. |
 | OQ-05 | Local lexical search, optional Everything lookup or optional semantic providers | Start with scoped retrieval. Assess embedding cost and disclosure before proposing indexing. |
