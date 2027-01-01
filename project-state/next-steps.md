@@ -1,5 +1,5 @@
 # Next steps
 
-1. Check AC-05 CI and run the [interruption walkthrough](../docs/activity-sessions.md#review-an-interruption). Await explicit owner approval before merging.
-2. Proposed next slice for owner review: surface possible existing task matches before creating work from a capture. Explain matches with local text and project labels. Let users link or create without automatic merging. Test ambiguous names and mixed-language titles.
-3. Review retention and redaction before expanding beyond trusted local use.
+1. Owner review of [ADR-006](../docs/architecture/decisions/ADR-006-project-knowledge.md), [the continuity plan](../docs/plans/roadmap.md#project-continuity) and the [handoff](../docs/workflows/project-handoff.md). Reconcile branch status first. Merge only with explicit approval.
+2. Proposed next task P1 covers a local project registry and shared picker. Check AC-27, preserve unassigned capture and exercise duplicate and legacy inputs from AC-28. Resolve the name comparison policy (OQ-11) before committing to stored uniqueness. P2 handles broader isolation and mappings.
+3. Keep task matching, API contract checks and the remaining [roadmap](../docs/plans/roadmap.md) visible. Review retention and redaction before expanding beyond trusted local use.
