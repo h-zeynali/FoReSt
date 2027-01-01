@@ -100,7 +100,7 @@ def router(connect):
                     if (
                         not item.selection
                         or item.stamp != snapshot["stamp"]
-                        or item.selection.model_dump()
+                        or item.selection.snapshot_options()
                         != snapshot["manifest"]["options"]
                     ):
                         raise HTTPException(409, "request_conflict")
@@ -109,6 +109,8 @@ def router(connect):
                 if item.selection or item.stamp is not None:
                     raise HTTPException(409, "request_conflict")
             if item.selection:
+                if any(part.request_id == item.id for part in item.selection.exchanges):
+                    raise HTTPException(422, "self_reference")
                 snapshot = assemble(db, item, item.selection)
                 if snapshot["blocked"] or item.stamp != snapshot["stamp"]:
                     raise HTTPException(409, "review_again")

@@ -77,3 +77,11 @@ Base b1b8619, [claim #13](https://github.com/h-zeynali/FoReSt/issues/13), feat/c
 - c1fbd50 adds transactional snapshot persistence, revalidation, legacy replay and stale access tests.
 - 35005af integrates review in web/ai-desk.tsx, context-review.tsx and CSS, shares desk-api.ts and covers the RTL browser path.
 - Guides and project-state record the approved scope and [verification steps](../docs/context-selection.md). The combined PR exceeds the usual size target to deliver a single testable manual workflow. Review the independent ranking, preview, approval and browser commits in order.
+
+## 2027-01-01 | Earlier exchanges
+
+Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15](https://github.com/h-zeynali/FoReSt/issues/15) tracks feat/prior-exchanges from that base.
+
+- ec1ca44 adds scoped quotation resolution and approval checks in assembly.py and ai_desk.py with tests/test_exchanges.py.
+- cb80f03 adds web/prior-exchanges.tsx, integrates the review, history and desk types, and tests the RTL browser path in tests/test_exchanges_browser.py.
+- The guide, plan, acceptance checks and handoff describe selection and disclosure. The PR exceeds the usual size target to keep the API, consent UI and regression tests together for end-to-end review.

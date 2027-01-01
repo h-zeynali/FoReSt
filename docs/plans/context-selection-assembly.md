@@ -1,6 +1,6 @@
 # Context Selection & Assembly
 
-**CONFIRMED** — The owner approved [#12](https://github.com/h-zeynali/FoReSt/pull/12) and implementation of A–C. See the [walkthrough](../context-selection.md) for available controls, limits and tests. D remains deferred.
+**CONFIRMED** — The owner approved [#12](https://github.com/h-zeynali/FoReSt/pull/12) and implementation of A–C. See the [walkthrough](../context-selection.md) for available controls, limits and tests. After [#14](https://github.com/h-zeynali/FoReSt/pull/14), the owner approved implementing D. See [disclosure and retention](../context-selection.md#quote-an-earlier-exchange).
 
 ## What should change?
 
@@ -26,7 +26,7 @@ Keep that whole-pack path available. Offer **Select context** as an explicit alt
 | Supporting excerpts | Opt in per linked capture and range. Offer a range only through a selected revision. A single capture may cover unrelated activities. | Quote verbatim with a stable alias and line range. Show stored origin locally. Disclose a relative path only by choice. Flag missing, historical or inaccessible evidence. |
 | Session checkpoint | Offer a same-activity checkpoint by explicit sequence and selected fields. Warn about a different pinned version or a checkpoint later than the pack. | Label objective, completion, pending work, decisions, blockers, stopping point and next action as recorded session state with date. Never substitute the active session. |
 | Changes | Optional second saved version of the same activity, chosen explicitly. | Separate additions, revisions and removals from the selected snapshot. Label both versions. Removed statements are historical. |
-| Earlier AI exchanges | Later opt-in scope. Select specific same-activity request and response IDs and excerpts. | Label as prior prompt or unverified response with receipt time. Never promote a suggestion to a fact. |
+| Earlier AI exchanges | Opt in for each new request. Select specific same-activity request and response IDs and excerpts. | Label as prior prompt or unverified response with receipt time. Never promote a suggestion to a fact. |
 
 Limit the initial scope to existing local records. Exclude unrelated inbox entries and other activities. Keep provider metadata and absolute source paths local. Let the user omit sensitive passages explicitly during review. No live file reads, external search, background refresh, embeddings or model calls. A broader source operation follows [source permissions](../architecture/source-integration.md) and its own approval. Treat quoted material as data, including text that looks like instructions.
 
@@ -85,7 +85,7 @@ Prompt: Distinguish the measurement from the proposed interface. What should we 
 
 This second example uses a synthetic variant with the exact statements above and a one-line excerpt. Pin K2 and K3 explicitly when their short statements lack the search term. The assembler quotes saved wording. It cannot infer missing facts or generate a diagnosis.
 
-## Proposed delivery after approval
+## Delivery slices
 
 | Slice | Work and dependency | Exit evidence |
 | --- | --- | --- |

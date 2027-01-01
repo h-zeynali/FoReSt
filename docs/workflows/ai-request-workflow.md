@@ -8,6 +8,7 @@ Manual use is a first-class path across services, account changes and usage limi
 
 1. Identify a possible use for AI without calling a model. Select a pack version or obtain approval for a [new build](context-refresh-workflow.md).
 2. Prepare a suggested prompt without AI. Show the complete outgoing context and separate editable prompt. Let the user inspect both and select the mode, provider and model where known.
+   For [earlier exchanges](../context-selection.md#quote-an-earlier-exchange), choose each same-activity excerpt explicitly. Inspect the timestamp, unverified response label and destination. The approved text will also remain in local request history.
 3. Require explicit user initiation and approval for this request. Canceling leaves it unsent. Never send on a schedule, on opening a session or as an automatic retry.
 4. Follow the selected path below. Preserve request and response history, including prompt, pack version and provider/model when available.
 5. Present the result for review. Any knowledge change needs its own proposal and explicit approval. Recording a response grants no permission to update knowledge.

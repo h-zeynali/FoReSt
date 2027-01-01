@@ -13,7 +13,7 @@ Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to
 - [Sessions](docs/activity-sessions.md) lets you pause, switch and recover the exact next action and pinned evidence.
 - [Manual AI Request Desk](docs/manual-ai-desk.md) lets you review a saved version, approve a separate prompt, copy the material and reopen pasted replies.
 
-- [Select context](docs/context-selection.md) ranks evidence for a question and lets you add reviewed quotations, checkpoint fields and version changes before manual copy.
+- [Select context](docs/context-selection.md) ranks evidence for a question and lets you add reviewed quotations, checkpoint fields, version changes and [excerpts from earlier exchanges](docs/context-selection.md#quote-an-earlier-exchange) before manual copy.
 
 Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
 

@@ -63,3 +63,12 @@ Record future decisions with date, owner, rationale and links to superseded reco
 - Require explicit quotation ranges and checkpoint fields. One source can contain unrelated material. New imports and scans are separate operations. For historical quotations, conservatively recheck registry scope and availability using stored metadata. Keep relative paths opt-in.
 - Freeze the copy text and manifest in an additive table alongside the approved request. Regeneration after ranking changes could alter the reviewed text. Existing requests keep their original renderer. This increases local plain-text storage. Broader retention remains open.
 - Apply preset or custom Unicode code point budgets. A provider-independent token estimate is unavailable. The comparison lists revision changes by ID to keep historical text out of the copy unless specifically reviewed.
+
+## Context Selection & Assembly D
+
+2027-01-01 | **CONFIRMED** — The owner approved #14 and implementation of optional earlier exchanges. This extends the A–C boundary above. See [AC-26](../docs/requirements/acceptance-criteria.md#proposed-context-selection-and-assembly).
+
+- Require fresh selection even when editing a saved request. Automatic reuse could expose an answer to another account. Provider and model are private labels in manual mode. Choosing a destination cannot verify a sign-in or submission.
+- Resolve exact request and response IDs within one activity. Use original Unicode code point offsets because a single line can contain private text. Store IDs and ranges locally and disclose only the quotation, alias, kind, version and timestamp. Never recursively expand the prior assembly.
+- **ASSUMPTION** — Use the existing plain text approval snapshot for exact replay. The desk warns about the retained copy before selection. References alone would make replay depend on all source records. Long-term retention and deletion remain open under OQ-07.
+- Cap the selection at 100 distinct ranges for this local workflow. Reserve their full size in the existing budget. Empty lists keep the pre-D snapshot shape for retry compatibility.

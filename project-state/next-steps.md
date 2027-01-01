@@ -1,5 +1,5 @@
 # Next steps
 
-1. Review the [two-question walkthrough](../docs/context-selection.md) on feat/context-selection-assembly. Check which statements and quotation lines reach the clipboard. Review the default coverage and character limits with the owner.
-2. Compare the latest PR head with main and check concurrent claims before addressing feedback. Obtain explicit owner approval for the feature PR before merging.
-3. Review retention and disclosure before proposing slice D. Earlier AI exchanges remain separate. Broader retrieval and automatic ingestion require their own scope.
+1. On feat/prior-exchanges, review the [two-response example](../docs/context-selection.md#quote-an-earlier-exchange) with synthetic data. Check the real clipboard in a local editor, including mixed-direction text.
+2. The reviewer should compare the exact PR head with main, check concurrent claims and verify CI. Wait for explicit owner approval of the D PR before merging.
+3. Review retention and redaction needs before expanding beyond trusted local use. Broader retrieval and automatic ingestion require separate scope.

@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from typing import Literal
+from uuid import UUID
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -36,6 +37,15 @@ class Quote(BaseModel):
     path: bool = False
 
 
+class ExchangeExcerpt(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: UUID
+    # A deliberate null selects the prompt. Never default a missing reply to it.
+    response_id: UUID | None
+    start: int = Field(strict=True, ge=0)
+    end: RecordId
+
+
 class Options(Selection):
     limit: int | None = Field(default=None, ge=1, le=1000000)
     output: str = Field(default="", max_length=4000)
@@ -43,6 +53,13 @@ class Options(Selection):
     fields: list[SessionField] = Field(default_factory=list)
     compare: RecordId | None = None
     quotes: list[Quote] = Field(default_factory=list)
+    exchanges: list[ExchangeExcerpt] = Field(default_factory=list, max_length=100)
+
+    def snapshot_options(self):
+        # Match the original option shape for pre-D snapshots and retries.
+        return self.model_dump(
+            mode="json", exclude=set() if self.exchanges else {"exchanges"}
+        )
 
 
 class RequestText(BaseModel):
@@ -179,6 +196,47 @@ def excerpts(db, members, options):
     return rendered
 
 
+def prior_exchanges(db, activity, selections):
+    """Resolve immutable prompt or reply ranges. Never expand a previous assembly."""
+    if not selections:
+        return []
+    if not has_table(db, "ai_requests"):
+        raise HTTPException(409, "exchange_unavailable")
+    rendered = []
+    seen = set()
+    for part in selections:
+        key = (part.request_id, part.response_id, part.start, part.end)
+        if key in seen:
+            raise HTTPException(422, "duplicate_exchange")
+        seen.add(key)
+        row = db.execute(
+            """SELECT p.version, r.prompt, r.approved_at, a.text, a.received_at
+               FROM ai_requests r JOIN context_packs p ON p.id = r.pack
+               LEFT JOIN ai_responses a ON a.request_id = r.id AND a.id = ?
+               WHERE r.id = ? AND p.activity = ?""",
+            (
+                str(part.response_id) if part.response_id else None,
+                str(part.request_id),
+                activity,
+            ),
+        ).fetchone()
+        if not row or (part.response_id and row["text"] is None):
+            raise HTTPException(409, "exchange_unavailable")
+        if part.response_id:
+            label = f"Unverified AI response · received {row['received_at']}"
+            text = row["text"]
+        else:
+            label = f"Prior prompt · approved {row['approved_at']}"
+            text = row["prompt"]
+        excerpt = text[part.start : part.end]
+        if part.end > len(text) or not excerpt.strip():
+            raise HTTPException(422, "invalid_range")
+        rendered.append(
+            f"[H{len(rendered) + 1}] {label} · Version {row['version']} · quoted data\n{excerpt}"
+        )
+    return rendered
+
+
 def assemble(db, draft: RequestText, options: Options):
     pack, members = read_pack(db, draft.pack)
     quotes = excerpts(db, members, options)
@@ -190,6 +248,7 @@ def assemble(db, draft: RequestText, options: Options):
     heading = f"Purpose: {PURPOSES[options.purpose]} · {pack['activity']} · Version {pack['version']}"
     start = [heading, session_section(db, pack, options)]
     end = [*quotes, changes(db, pack, members, options)]
+    end.extend(prior_exchanges(db, pack["activity"], options.exchanges))
     if options.output.strip():
         end.append("Desired output\n" + options.output)
     end.append("Prompt\n" + draft.prompt)
@@ -221,11 +280,11 @@ def assemble(db, draft: RequestText, options: Options):
     material = "\n\n".join(start + [blocks[r] for r in selected] + end)
     manifest = {
         "rules": 1,
-        "renderer": 1,
+        "renderer": 2 if options.exchanges else 1,
         "pack": pack["id"],
         "activity": pack["activity"],
         "version": pack["version"],
-        "options": options.model_dump(),
+        "options": options.snapshot_options(),
         "selected": selected,
         "sources": {str(r): members[r]["source"] for r in selected},
         "decisions": ranked,
@@ -241,5 +300,5 @@ def assemble(db, draft: RequestText, options: Options):
         review,
         stamp=stamp,
         blocked=len(material) > limit
-        or not (selected or options.fields or options.compare),
+        or not (selected or options.fields or options.compare or options.exchanges),
     )

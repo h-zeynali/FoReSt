@@ -9,6 +9,7 @@ import {
   type Review,
   type Quote,
 } from "./desk-api";
+import { PriorExchanges } from "./prior-exchanges";
 import "./context-review.css";
 
 const t = {
@@ -67,7 +68,7 @@ const t = {
   tokens: "Token estimate unavailable",
   overflow:
     "Required text exceeds the limit. Shorten it or increase the limit.",
-  empty: "No evidence selected. Refine the terms or include a statement.",
+  empty: "No evidence selected. Refine the terms or choose evidence manually.",
   approve: "Approve and save locally",
   prefer: "Preferred for purpose",
   saving: "Working…",
@@ -120,6 +121,7 @@ type Capture = { id: string; origin: string; text: string };
 type Props = {
   pack: Pack;
   versions: Pack[];
+  history: Entry[];
   items: Map<number, Item>;
   initial: Draft;
   previous?: Review;
@@ -146,6 +148,7 @@ const defaults: Options = {
 export function ContextReview({
   pack,
   versions,
+  history,
   items,
   initial,
   previous,
@@ -157,9 +160,10 @@ export function ContextReview({
     ...initial,
     id: crypto.randomUUID(),
   }));
-  const [options, setOptions] = useState(
-    previous?.manifest.options ?? defaults,
-  );
+  const [options, setOptions] = useState<Options>(() => ({
+    ...(previous?.manifest.options ?? defaults),
+    exchanges: [],
+  }));
   const [sources, setSources] = useState(new Map<string, Capture>());
   const [sessions, setSessions] = useState<Checkpoint[]>([]);
   const [loadError, setLoadError] = useState(false);
@@ -384,6 +388,14 @@ export function ContextReview({
         </label>
         {options.compare && <p>{t.compareHint}</p>}
       </details>
+      <PriorExchanges
+        history={history}
+        versions={versions}
+        date={date}
+        reset={!!previous?.manifest.options.exchanges?.length}
+        selected={options.exchanges ?? []}
+        onChange={(exchanges) => change({ exchanges })}
+      />
       <div className="selectors">
         {(["provider", "model"] as const).map((key) => (
           <label key={key}>

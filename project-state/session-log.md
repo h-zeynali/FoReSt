@@ -59,3 +59,9 @@ On docs/context-selection-assembly, f146f0d records the proposal and 0488360 ali
 ## 2027-01-01 | Codex | Selection A–C
 
 Merged approved #12 at b1b8619. Confirmed both local main branches matched GitHub. Claimed [#13](https://github.com/h-zeynali/FoReSt/issues/13) and used an isolated worktree. See the [journal](change-journal.md) for commits. Build, Prettier, Ruff and 25 tests passed locally on Windows with Edge. Verified the preview visually and tested copy with a recording clipboard, RTL, stale permissions, retry and restart. Existing Starlette TestClient deprecation warning remains. Review the real clipboard manually and await explicit feature PR merge approval.
+
+## 2027-01-01 | Codex | Selection D
+
+Verified #14 at 49cb27a and merged with owner approval. Both local main branches matched a33a17f. No overlapping work was visible at the shared state check. Claimed #15 on an isolated worktree. See the [journal](change-journal.md) for ec1ca44 and cb80f03.
+
+Ruff, Prettier, TypeScript, build and all 27 tests passed locally on Windows with Edge. Covered mismatched replies, size and stale approval, replay after restart, RTL and explicit copy using a recording clipboard. The existing Starlette TestClient deprecation warning remains. Review the [manual example](../docs/context-selection.md#quote-an-earlier-exchange) and obtain separate owner approval for the D PR.

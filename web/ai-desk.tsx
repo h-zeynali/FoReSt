@@ -15,6 +15,9 @@ const t = {
   select: "Select context",
   edit: "Edit as new request",
   whole: "Whole pack",
+  origins: "Excerpt sources (local only)",
+  original: "Open original request",
+  response: "Response",
   frozen: "Reviewed selection",
   close: "Close",
   loading: "Loading…",
@@ -115,6 +118,7 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
   if (!data) return <p role="status">{status || t.loading}</p>;
   if (!data.packs.length) return <p className="empty">{t.empty}</p>;
   const entry = history.find((x) => x.id === selected);
+  const excerpts = entry?.assembly?.manifest.options.exchanges ?? [];
   const current = entry ?? draft;
   const packs = new Map(data.packs.map((p) => [p.id, p]));
   const pack = packs.get(current.pack);
@@ -186,6 +190,9 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
       <ContextReview
         pack={pack}
         versions={data.packs}
+        history={history.filter(
+          (x) => packs.get(x.pack)?.activity === pack.activity,
+        )}
         items={byRev}
         initial={
           entry
@@ -271,6 +278,39 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
             </button>
           ) : (
             <p>{entry.assembly ? t.frozen : t.whole}</p>
+          )}
+          {excerpts.length > 0 && (
+            <details key={entry?.id}>
+              <summary>{t.origins}</summary>
+              {excerpts.map((part, i) => {
+                const original = history.find((r) => r.id === part.request_id);
+                const index = original?.responses.findIndex(
+                  (a) => a.id === part.response_id,
+                );
+                return (
+                  <article key={i}>
+                    <bdi>
+                      H{i + 1} ·{" "}
+                      {part.response_id
+                        ? t.response +
+                          " " +
+                          (index != null && index >= 0 ? index + 1 : t.unknown)
+                        : t.prompt}{" "}
+                      · {part.request_id.slice(0, 8)}
+                    </bdi>
+                    <button
+                      disabled={!original}
+                      onClick={() => {
+                        select(part.request_id);
+                        setStatus("");
+                      }}
+                    >
+                      {t.original} H{i + 1}
+                    </button>
+                  </article>
+                );
+              })}
+            </details>
           )}
           <h3>{t.preview}</h3>
           <pre dir="auto" tabIndex={0}>

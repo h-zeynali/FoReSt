@@ -27,7 +27,7 @@
 
 ## Proposed Context Selection and Assembly
 
-These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [proposed design](../plans/context-selection-assembly.md). [Selection tests](../context-selection.md#api-and-verification) cover A–C. AC-26 is deferred. Use synthetic data and a recording clipboard.
+These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [proposed design](../plans/context-selection-assembly.md). [Selection tests](../context-selection.md#api-and-verification) cover A–D, including the [history walkthrough](../context-selection.md#quote-an-earlier-exchange). Use synthetic data and a recording clipboard.
 
 | ID | Exercise | Observable result |
 | --- | --- | --- |
@@ -36,4 +36,4 @@ These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [propos
 | AC-23 | Switch presets and set a limit one character below the required text. Include duplicate references, distinct sources with equal wording and a conflicting proposal. | Show size and omissions. Required overflow blocks approval. Each repeated reference is quoted once. Keep independent evidence, uncertainties and proposal labels. |
 | AC-24 | Mix Persian joiners, Arabic letter variants, combining marks, C++ and 10G. Toggle RTL and locale. Edit terms and inspect the preview by keyboard. | Matching uses derived keys. Original text, punctuation and copy order survive. Show why each result qualified. |
 | AC-25 | Cancel, edit the prompt, simulate denied evidence before approval, lose a successful save response and retry. Restart with newer knowledge, then reopen a pre-selection request. | Cancellation leaves no record. Changed or denied material needs review. Retry saves once. Each history entry reproduces its original material. Only explicit copy writes the clipboard. No app transmission or knowledge edits. |
-| AC-26 | In the deferred history scope, select one earlier response and change accounts. | Only the chosen excerpt appears with provenance and an unverified label. The original request retains its responses. |
+| AC-26 | Select part of one earlier response and simulate changing accounts using a different provider label. | Only the chosen excerpt appears with provenance and an unverified label. The original request retains its responses. |
