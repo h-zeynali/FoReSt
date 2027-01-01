@@ -12,6 +12,12 @@ While working on Project A the user receives this message:
 4. **Decide on interruption.** Accepting work does not change priority or switch activity. Show the [trade-offs](activity-resume-workflow.md) and let the user continue A, postpone B or choose to switch.
 5. **Leave a return path.** On an approved switch, preserve A's session and Resume Packet before starting B. Return to A with the same objective, stopping point and next action.
 
+## Implemented classification boundary
+
+See the [inbox walkthrough](../quick-capture.md#interpret-a-capture) for AC-02 and AC-03. Browser rules only inspect the chosen original. They do not infer a manager from the scenario alone. The user can enter the reported source. Defer stores editable fields, reject keeps history and confirm records a classification. A confirmed entry can be revised by another confirmation. Task conversion and switching decisions remain separate future operations.
+
+GET /api/interpretations returns saved decisions newest first. POST /api/interpretations/{capture_id} requires a decision UUID, previous decision UUID (null initially), outcome and fields. The server checks the latest decision for this capture and appends within one transaction. Retry with the identical ID and payload to read current history. A changed retry or stale predecessor returns 409. No original capture is updated.
+
 ## PROPOSED — delivery and failure handling
 
 Start with dashboard entry. Later expose approved Obsidian note and daily journal imports and Azure DevOps synchronization as [source channels](../architecture/source-integration.md). Do not duplicate external records on repeat sync. Creating an external note needs its own permission. No automatic work-item writes.

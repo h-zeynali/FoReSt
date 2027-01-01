@@ -5,6 +5,7 @@ import t from "./en";
 import { ContextDesk, labels } from "./context";
 import { Sources, words } from "./sources";
 import { Sessions, sessionTitle } from "./sessions";
+import { Interpretation, useInterpretations } from "./interpretation";
 import "./style.css";
 
 type Item = { id: string; text: string; created_at: string; origin: string };
@@ -30,6 +31,7 @@ function Hills() {
   );
 }
 function App() {
+  const interpretations = useInterpretations();
   const [knowledgeVersion, updateKnowledge] = useState(0);
   const [sessions, showSessions] = useState(false);
   function openSessions() {
@@ -226,9 +228,7 @@ function App() {
                 }}
               />
               <footer>
-                <span>
-                  {t.activity} · {t.idle}
-                </span>
+                <span>{t.activity}</span>
                 <kbd dir="ltr">{t.shortcut}</kbd>
                 <button
                   className="save"
@@ -249,6 +249,9 @@ function App() {
             <h2>
               {t.inbox} <small>{items.length}</small>
             </h2>
+            {interpretations.warning && (
+              <p role="alert">{interpretations.warning}</p>
+            )}
             {load && (
               <p dir="auto">
                 {load}{" "}
@@ -293,6 +296,14 @@ function App() {
                   </time>
                 </div>
                 <p dir="auto">{item.text}</p>
+                {item.origin === "quick_capture" && interpretations.history && (
+                  <Interpretation
+                    item={item}
+                    rows={interpretations.history[item.id] ?? []}
+                    format={format}
+                    saved={interpretations.saved}
+                  />
+                )}
                 <button
                   className="link"
                   onClick={() => {

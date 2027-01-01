@@ -92,3 +92,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 614f373: ai_desk.py and assembly.py add immutable proposals, final decisions and unverified evidence labels.
 - bc9517c: web/response-review.tsx, ai-desk UI and CSS, desk types, prior exchange offsets, main, context, context-review and source labels. tests/test_response_review.py covers isolation, restart, rollback, quotation and RTL. The cross-view evidence checks and browser tests extend the usual diff target.
 - README, manual desk and setup guides, roadmap and project-state record the walkthrough and remaining scope.
+
+## Capture Interpretation
+
+- eeae9f5: interpretations.py, forest.py and CI add guarded, append-only classification records.
+- c71eba1: web/interpretation.tsx and CSS, main.tsx and en.ts add explicit review and remove an incorrect idle message during active sessions.
+- 4a62632: tests/test_interpretations.py covers decision conflicts, retries, original preservation and mixed-direction browser workflows.
+- README, quick capture guide, workflow, roadmap and project-state handoff. This exceeds the usual size target to cover the full approval path across storage and UI with restart tests. Review each layer independently.

@@ -1,0 +1,52 @@
+.interpretation {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.interpretation .review-capture {
+  margin-top: 16px;
+  padding: 16px;
+  background: #edf4ed;
+  border-radius: 12px;
+}
+.review-capture h3 {
+  margin: 0 0 6px;
+}
+.review-capture aside {
+  margin-top: 12px;
+}
+.review-capture aside bdi {
+  display: inline-block;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin: 2px;
+  max-width: 100%;
+}
+.review-capture .actions .save {
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  .review-capture .actions .save {
+    width: 100%;
+  }
+  .review-capture .actions button {
+    flex: 1;
+  }
+}
+.review-capture .packet-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0 14px;
+}
+.interpretation .actions {
+  align-items: center;
+}
+.interpretation small {
+  color: #456355;
+}
+.interpretation button {
+  max-width: 100%;
+}
+.interpretation [role="alert"] {
+  color: #932b19;
+}
