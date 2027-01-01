@@ -1,5 +1,5 @@
 # Next steps
 
-1. Owner review of [P4](../docs/execution-state.md) on feat/execution-state. Verify the exact head and CI, exercise the inspection report and failed software check, and approve a merge separately.
-2. After integration, recheck [ownership and sequencing](https://github.com/h-zeynali/FoReSt/issues/28). Plan P7 readiness against the new P4 criteria and explicit evidence revisions. Identify the missing P6 runtime handoff contract before any integrated P7 work. Keep advisory findings separate from owner acceptance.
-3. P5 can use the current acceptance flag, evidence gaps and revision history to derive counts. Coordinate ownership before starting P5 or connecting P6/P7. These steps require separate authorization.
+1. Owner review of [P7](../docs/readiness-assessment.md) on feat/readiness-assessment. Try the inspection and failed software scenarios, verify head and CI and approve any merge separately.
+2. After integration, recheck [ownership](https://github.com/h-zeynali/FoReSt/issues/28). Plan P5 status counts from P4 accepted and stale flags. Keep the P7 recommendation advisory.
+3. Design the P6 runtime handoff contract before sharing, saving returned reports or applying approved changes. Preserve independent approval for every such action. These follow-ups need separate scope.

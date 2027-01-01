@@ -13,6 +13,25 @@ Open [the local dashboard](http://127.0.0.1:8000). Stop with Ctrl+C. For offline
 
 Default storage is ~/.forest/inbox.sqlite3. To isolate test records set `$env:FOREST_DATA_DIR = "$HOME\.forest-demo"` before launch and reuse that directory on restart. Keep the database outside Git. There is no login, encryption at rest or remote access support. Other local processes with access to the account can read the records. Use synthetic data. Raw captures cannot be edited or deleted from this UI.
 
+## Update the web interface after pulling
+
+Run these commands from the FoReSt checkout you use to launch the server. Use your normal data directory.
+
+```powershell
+git branch --show-current
+git status -sb
+git switch main
+git pull --ff-only origin main
+git log -1 --oneline
+uv sync --locked
+pnpm install --frozen-lockfile
+pnpm build
+```
+
+If Git reports local changes or divergence, inspect them before switching or updating. Pull updates the checked-out branch. The Python server serves the generated `dist` directory from its own checkout. Git leaves that directory local, so a successful pull needs a web build to show new controls.
+
+Stop the old server, start Uvicorn from the updated checkout using the command above and reload the page. Look for **Linked knowledge** in the main navigation beside **Tasks**. Choose a project under **Change scope** to see its records. If the button is still missing, run `git log -1 --oneline -- web/linked-knowledge.tsx` to check the source and verify the terminal serving the browser uses the same checkout and port.
+
 ## Manual checks
 
 1. Submit "Project B: inspect signal classification in the backend and frontend soon." Press Ctrl+Enter or Save capture. Expect one new entry with Quick Capture origin and local time. No deadline, task, model call or session switch occurs.
@@ -38,11 +57,11 @@ This first pass covers native Quick Capture entries. File imports and AI excerpt
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py knowledge.py linked_knowledge.py execution_state.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
-uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py execution_state.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Checks include [execution state](execution-state.md), [linked knowledge](linked-knowledge.md), [projects](projects.md), [interruption review](activity-sessions.md#review-an-interruption), [tasks](tasks.md), interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Checks include [readiness assessment](readiness-assessment.md), [execution state](execution-state.md), [linked knowledge](linked-knowledge.md), [projects](projects.md), [interruption review](activity-sessions.md#review-an-interruption), [tasks](tasks.md), interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).

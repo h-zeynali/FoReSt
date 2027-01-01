@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AiDesk } from "./ai-desk";
 import { ExecutionState } from "./execution-state";
 import { LinkedKnowledge } from "./linked-knowledge";
+import { Readiness } from "./readiness";
 import t from "./en";
 import { ContextDesk, labels } from "./context";
 import { Sources, words } from "./sources";
@@ -196,6 +197,7 @@ function App() {
           {tasks.launcher}
           <LinkedKnowledge format={format} />
           <ExecutionState format={format} />
+          <Readiness format={format} />
         </div>
         {tasks.dialog}
         <Sessions

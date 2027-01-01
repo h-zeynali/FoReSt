@@ -40,7 +40,7 @@ These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [propos
 
 ## Proposed project continuity checks
 
-Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects. Apply AC-17 above to FoReSt development separately. [P1](../projects.md) exercises AC-27 for navigation and tasks and keeps legacy labels unassigned. [P2](../projects.md#activity-scope) extends selection and tests AC-28. [P3](../linked-knowledge.md) exercises AC-29. [P4](../execution-state.md) exercises AC-30 and the evidence portion of AC-31. Dashboard counts and integrated handoff and assessment remain planned.
+Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects. Apply AC-17 above to FoReSt development separately. [P1](../projects.md) exercises AC-27 for navigation and tasks and keeps legacy labels unassigned. [P2](../projects.md#activity-scope) extends selection and tests AC-28. [P3](../linked-knowledge.md) exercises AC-29. [P4](../execution-state.md) exercises AC-30 and the evidence portion of AC-31. [P7](../readiness-assessment.md) exercises the manual review and reconciliation paths for AC-34 and AC-35. Dashboard counts and integrated handoff delivery remain planned.
 
 | ID | Exercise | Observable result |
 | --- | --- | --- |

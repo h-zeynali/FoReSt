@@ -79,8 +79,9 @@ def inspect_checks(graph, entry):
             check["freshness"] = "current"
 
 
-def snapshot(db, project):
-    graph = read(db, project)
+def snapshot(db, project, *, graph=None):
+    if graph is None:
+        graph = read(db, project)
     tasks, evidence = {}, {}
     for key in graph["nodes"]:
         v = resolve(graph, key)
