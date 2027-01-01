@@ -1,0 +1,61 @@
+.sources form {
+  margin-top: 20px;
+  padding: 12px 20px 20px;
+}
+.sources .toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.sources .toggle input {
+  width: auto;
+}
+.sources .actions {
+  align-items: center;
+  justify-content: space-between;
+}
+.sources .actions details {
+  margin: 0;
+}
+.sources .notice:not(:empty) {
+  position: sticky;
+  top: 8px;
+  background: #fff2cf;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 14px 0;
+  z-index: 1;
+}
+.sources .file {
+  margin-top: 18px;
+  border-top: 1px solid #d5ded6;
+  padding-top: 14px;
+}
+.sources .file button,
+.sources .proposal {
+  margin-top: 12px;
+}
+.sources ol {
+  max-height: 300px;
+  overflow: auto;
+  background: #f6f7f2;
+  padding: 14px 42px;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.sources li {
+  min-height: 1.5em;
+}
+.sources blockquote {
+  white-space: pre-wrap;
+}
+.sources small {
+  display: inline-block;
+  margin-top: 8px;
+}
+.locator {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font: 13px monospace;
+}

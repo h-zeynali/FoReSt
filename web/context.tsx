@@ -57,7 +57,7 @@ const kinds = {
   assumption: "Assumption",
 };
 type Kind = keyof typeof kinds;
-type Capture = { id: string; text: string; created_at: string };
+type Capture = { id: string; text: string; created_at: string; origin: string };
 type Item = {
   id: string;
   rev: number;
@@ -176,6 +176,11 @@ export function ContextDesk({
         {src ? (
           <>
             <time>{date(src.created_at)}</time>
+            {src.origin !== "quick_capture" && (
+              <p className="locator" dir="auto">
+                {src.origin}
+              </p>
+            )}
             <p dir="auto">{src.text}</p>
           </>
         ) : (

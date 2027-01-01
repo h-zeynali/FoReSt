@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import t from "./en";
 import { ContextDesk, labels } from "./context";
+import { Sources, words } from "./sources";
 import "./style.css";
 
 type Item = { id: string; text: string; created_at: string; origin: string };
@@ -27,6 +28,7 @@ function Hills() {
   );
 }
 function App() {
+  const [sources, showSources] = useState(false);
   const [desk, setDesk] = useState(false);
   const [source, setSource] = useState("");
   const [items, setItems] = useState<Item[]>([]);
@@ -128,19 +130,38 @@ function App() {
       <main>
         <div className="views">
           <button
-            aria-pressed={!desk}
+            aria-pressed={!desk && !sources}
             onClick={() => {
+              showSources(false);
               setDesk(false);
               setSource("");
             }}
           >
             {t.title}
           </button>
-          <button aria-pressed={desk} onClick={() => setDesk(true)}>
+          <button
+            aria-pressed={desk}
+            onClick={() => {
+              showSources(false);
+              setDesk(true);
+            }}
+          >
             {labels.context}
           </button>
+          <button
+            aria-pressed={sources}
+            onClick={() => {
+              setDesk(false);
+              setSource("");
+              showSources(true);
+            }}
+          >
+            {words.title}
+          </button>
         </div>
-        {desk ? (
+        {sources ? (
+          <Sources format={format} refresh={refresh} captures={items} />
+        ) : desk ? (
           <ContextDesk
             captures={items}
             source={source}
@@ -231,7 +252,9 @@ function App() {
             {items.map((item) => (
               <article key={item.id}>
                 <div>
-                  <span>{t.origin}</span>
+                  <span className="locator" dir="auto">
+                    {item.origin === "quick_capture" ? t.origin : item.origin}
+                  </span>
                   <time dateTime={item.created_at} dir="auto">
                     {format.format(new Date(item.created_at))}
                   </time>
