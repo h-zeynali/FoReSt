@@ -1,3 +1,4 @@
+import { HandoffPreview } from "./handoff-preview";
 import { useEffect, useRef, useState } from "react";
 import { enter, projectId, scopeHeaders } from "./scope";
 import "./dashboard.css";
@@ -357,6 +358,13 @@ function Workspace({
         <p>
           {t.taskRevision} · {rev(task.task_revision)} · {date(task.task_date)}
         </p>
+        {task.worker && (
+          <HandoffPreview
+            key={p.id + task.id + task.revision + task.task_revision}
+            project={p.id}
+            task={task.id}
+          />
+        )}
         {task.worker && (
           <p>
             {t.worker} · <bdi>{task.worker}</bdi> · {task.role && t[task.role]}
