@@ -8,6 +8,7 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to the local inbox. [Interpret a capture](docs/quick-capture.md#interpret-a-capture) to review local suggestions without switching activities.
 
+- [Tasks and commitments](docs/tasks.md) lets you turn a capture into one or more reviewed tasks, link supporting captures and track due dates and history.
 - [Knowledge and Context Core](docs/knowledge-context.md) links captures to reviewed items and compares immutable activity packs.
 - [Sources](docs/source-registry.md) supports read-only Markdown and Obsidian folders, access changes and confirmed file moves.
 - [Sessions](docs/activity-sessions.md) lets you pause, switch and recover the exact next action and pinned evidence.

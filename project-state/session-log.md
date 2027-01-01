@@ -73,3 +73,7 @@ Updated main from dc5e42d through #12, #14 and #16 to 0611014. Reviewed the othe
 ## 2027-01-01 | Codex | Capture Interpretation
 
 Confirmed #17 merged at 9190931, local and remote main matched the approved tree, and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53172832190) passed. No competing work observed. See [journal](change-journal.md) for commits. Build, Prettier, Ruff and 32 tests passed locally on Windows with Chrome after narrowing test selectors to the current outcome and Cancel button. Inspected RTL at 390px and fixed the confirmation button wrap. Existing Starlette test client deprecation warning remains. Review AC-02 and AC-03 and await explicit merge approval.
+
+## 2027-01-01 | Codex | Task and Commitment Management
+
+Merged approved #18 as 165beaf. Verified local main, remote main, the approved tree and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53174621700). See [journal](change-journal.md) for branch commits. Build, Prettier, Ruff and all 34 tests passed locally on Windows with Chrome. Inspected RTL task creation at 390px. Existing Starlette test client deprecation warning remains. Review AC-04 and await explicit merge approval.

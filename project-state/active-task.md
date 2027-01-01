@@ -1,3 +1,3 @@
-# Capture Interpretation | AC-02 and AC-03
+# Task and Commitment Management | AC-04
 
-Codex owns feat/capture-interpretation from 9190931. No concurrent claims at intake. Scope covers the inbox, interpretation API, CI, tests, guides and handoff. Review the [manager request](../docs/quick-capture.md#interpret-a-capture), especially an edited rejection, a deferred restart, retry and Project A continuity. The new PR needs explicit owner approval before merge.
+Codex owns feat/task-commitments from 165beaf. No competing work observed. Scope covers task API, inbox and task views, CI, tests, guides and handoff. Review the [two-task walkthrough](../docs/tasks.md#two-tasks-from-one-capture), especially zero tasks on classification, two-way links, retries and session continuity. The new PR needs explicit owner approval before merge.
