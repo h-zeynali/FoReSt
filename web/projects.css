@@ -1,0 +1,68 @@
+.projects {
+  width: min(94vw, 560px);
+}
+.projects .task-head {
+  z-index: 1;
+}
+.projects [role="alert"] {
+  color: #923719;
+  margin-block: 12px;
+}
+.project-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.project-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: start;
+  padding: 14px;
+  font-size: 16px;
+}
+.project-list bdi,
+.project-card h2 {
+  white-space: pre-wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project-list small {
+  color: #35634e;
+  font-weight: 500;
+}
+.project-card {
+  margin-top: 16px;
+  border: 1px solid #d5ded6;
+  border-radius: 12px;
+  padding: 18px;
+  background: white;
+}
+.project-card h2 {
+  display: block;
+  margin: 0 0 12px;
+}
+.project-card code {
+  display: block;
+  margin: 4px 0 16px;
+}
+.project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+.project-actions small {
+  color: #536b62;
+}
+.task-draft input[readonly] {
+  background: #edf5ed;
+}
+.projects h3 {
+  margin: 18px 0 8px;
+}
+.projects ul {
+  padding-inline-start: 24px;
+}

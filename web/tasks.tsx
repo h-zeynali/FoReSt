@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./tasks.css";
+import { useProjects, reference, type ProjectRef } from "./projects";
 
 const states = {
   open: "Open",
@@ -19,6 +20,11 @@ const t = {
   edit: "Edit task",
   field: "Task title",
   project: "Project",
+  chooseProject: "Choose project",
+  clearProject: "Unassign",
+  labelOnly: "Text label only",
+  projectLink: "Linked project",
+  projectChanged: "Project changed. Go back and choose the project again.",
   status: "Status",
   due: "Due date",
   unknown: "No due date",
@@ -57,9 +63,8 @@ const t = {
   loadError: "Reload tasks",
   task: "Task",
 };
-type Fields = {
+type Fields = ProjectRef & {
   title: string;
-  project: string;
   due: string | null;
   commitment: boolean;
   status: keyof typeof states;
@@ -127,6 +132,11 @@ export function useTasks(
     void load();
   }, []);
   const { groups, byCapture } = useMemo(() => group(rows ?? []), [rows]);
+  const projects = useProjects(rows && groups.map((g) => g[0]), format);
+  const liveGroups = groups.map(([r, ...past]) => {
+    const p = r.project_id && projects.latest.get(r.project_id);
+    return [p ? { ...r, ...reference(p) } : r, ...past];
+  });
   function controls(
     capture: Capture,
     classification?: { outcome: string; fields: { project: string } },
@@ -165,23 +175,38 @@ export function useTasks(
   }
   return {
     controls,
-    current: groups.map((g) => g[0]).filter((r) => r.status !== "done"),
-    launcher: <button onClick={() => open({ mode: "list" })}>{t.title}</button>,
-    dialog: view && (
-      <TaskDialog
-        interrupt={interrupt}
-        {...{ groups, captures, format, locale, view }}
-        close={() => open(undefined)}
-        saved={setRows}
-        loading={!rows}
-        failed={failed}
-        retry={load}
-      />
+    current: liveGroups.map((g) => g[0]).filter((r) => r.status !== "done"),
+    launcher: (
+      <>
+        <button onClick={() => open({ mode: "list" })}>{t.title}</button>
+        {projects.launcher}
+      </>
+    ),
+    dialog: (
+      <>
+        {view && (
+          <TaskDialog
+            interrupt={interrupt}
+            groups={liveGroups}
+            history={rows ?? []}
+            pick={projects.open}
+            {...{ captures, format, locale, view }}
+            close={() => open(undefined)}
+            saved={setRows}
+            loading={!rows}
+            failed={failed}
+            retry={load}
+          />
+        )}
+        {projects.dialog}
+      </>
     ),
   };
 }
 
 type Props = {
+  history: Row[];
+  pick: ReturnType<typeof useProjects>["open"];
   interrupt: (task: string) => void;
   groups: Row[][];
   captures: Capture[];
@@ -195,6 +220,8 @@ type Props = {
   retry: () => void;
 };
 function TaskDialog({
+  history,
+  pick,
   interrupt,
   groups,
   captures,
@@ -221,6 +248,7 @@ function TaskDialog({
   useEffect(() => {
     dialog.current?.showModal();
   }, []);
+  const snapshots = new Map(history.map((r) => [r.seq, r]));
   const sources = new Map(captures.map((c) => [c.id, c]));
   const current = groups.find(([r]) => r.task === selected)?.[0];
   const capture = view.capture;
@@ -254,6 +282,13 @@ function TaskDialog({
           <span>{states[f.status]}</span>
           {f.commitment && <mark>{t.commitment}</mark>}{" "}
           {f.project && <bdi>{f.project}</bdi>}
+          {f.project_id ? (
+            <small>
+              {t.projectLink} · <bdi>{f.project_id.slice(0, 8)}</bdi>
+            </small>
+          ) : (
+            f.project && <small>{t.labelOnly}</small>
+          )}
           <bdi>{f.due ? date.format(new Date(f.due)) : t.unknown}</bdi>
           {!historical && overdue(f) && <em>{t.overdue}</em>}
         </section>
@@ -308,6 +343,13 @@ function TaskDialog({
         signal: AbortSignal.timeout(10000),
       });
       if (!response.ok) {
+        if (
+          response.status === 409 &&
+          (await response.json()).detail === "stale_project"
+        ) {
+          notify(t.projectChanged);
+          return;
+        }
         notify(
           [404, 409].includes(response.status)
             ? t.conflict
@@ -415,7 +457,7 @@ function TaskDialog({
                           {events[e.action]} ·{" "}
                           {format.format(new Date(e.recorded))}
                         </time>
-                        {summary(e, true)}
+                        {summary(snapshots.get(e.seq)!, true)}
                         {e.capture && <code>{e.capture}</code>}
                       </section>
                     ))}
@@ -423,8 +465,26 @@ function TaskDialog({
                   <button
                     className="link"
                     onClick={() => {
-                      const { title, project, status, due, commitment } = r;
-                      setDrafts([{ title, project, status, due, commitment }]);
+                      const {
+                        title,
+                        project,
+                        project_id,
+                        project_revision,
+                        status,
+                        due,
+                        commitment,
+                      } = r;
+                      setDrafts([
+                        {
+                          title,
+                          project,
+                          project_id,
+                          project_revision,
+                          status,
+                          due,
+                          commitment,
+                        },
+                      ]);
                       select(r.task);
                       move("edit");
                     }}
@@ -509,6 +569,7 @@ function TaskDialog({
                       key={i}
                       i={i}
                       d={d}
+                      pick={pick}
                       update={(patch) => update(i, patch)}
                       remove={
                         drafts.length > 1
@@ -523,7 +584,12 @@ function TaskDialog({
                     onClick={() =>
                       setDrafts([
                         ...drafts,
-                        { ...empty, project: drafts.at(-1)!.project },
+                        {
+                          ...empty,
+                          project: drafts.at(-1)!.project,
+                          project_id: drafts.at(-1)!.project_id,
+                          project_revision: drafts.at(-1)!.project_revision,
+                        },
                       ])
                     }
                   >
@@ -569,11 +635,13 @@ function TaskDialog({
 }
 
 function TaskDraft({
+  pick,
   i,
   d,
   update,
   remove,
 }: {
+  pick: Props["pick"];
   i: number;
   d: Fields;
   update: (patch: Partial<Fields>) => void;
@@ -593,16 +661,46 @@ function TaskDraft({
           onChange={(e) => update({ title: e.target.value })}
         />
       </label>
+      <label>
+        {t.project}
+        <input
+          dir="auto"
+          maxLength={120}
+          readOnly={!!d.project_id}
+          value={d.project}
+          onChange={(e) => update({ project: e.target.value })}
+        />
+      </label>
+      <div className="project-actions">
+        <button
+          onClick={() =>
+            pick({ label: d.project, selected: d.project_id, pick: update })
+          }
+        >
+          {t.chooseProject}
+        </button>
+        {d.project_id ? (
+          <>
+            <small>
+              {t.projectLink} · <bdi>{d.project_id.slice(0, 8)}</bdi>
+            </small>
+            <button
+              onClick={() =>
+                update({
+                  project: "",
+                  project_id: null,
+                  project_revision: null,
+                })
+              }
+            >
+              {t.clearProject}
+            </button>
+          </>
+        ) : (
+          d.project && <small>{t.labelOnly}</small>
+        )}
+      </div>
       <section className="selectors">
-        <label>
-          {t.project}
-          <input
-            dir="auto"
-            maxLength={120}
-            value={d.project}
-            onChange={(e) => update({ project: e.target.value })}
-          />
-        </label>
         <label>
           {t.status}
           <select
