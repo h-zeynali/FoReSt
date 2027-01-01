@@ -107,3 +107,7 @@ Verified [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53203819219)
 ## 2027-01-01 | Codex | P7
 
 Verified [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53207394470) after #30 and checked [#28](https://github.com/h-zeynali/FoReSt/issues/28). Used feat/readiness-assessment in the primary checkout. Rebuilt main and confirmed the Linked knowledge launcher in the generated bundle. Local Windows and Edge passed the suite of 86 tests and the added source-access regression in a separate focused run. Ruff, Prettier and production build passed. Existing Starlette TestClient deprecation warning remains. Review the [walkthrough](../docs/readiness-assessment.md) and wait for owner approval.
+
+## 2027-01-01 | Codex | P5
+
+Merged approved #31 and verified [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53213602559). Checked #28 and the open reviews before branching. Used feat/project-dashboard in the primary checkout. Verified 90 tests on Windows and Edge with the production bundle, Ruff, Prettier, TypeScript and 392 local links. Existing Starlette TestClient deprecation warning remains. The [walkthrough](../docs/dashboard.md) covers the portfolio, source-aware counts, navigation and refresh behavior. Review head and CI before separate merge approval.

@@ -8,28 +8,29 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "14574baa4c70e2a6405c8f61d5c3f3608383d38d",
+    "commit": "7a103dd5468686c4307eac21c04f2444827487d3",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 30,
-    "approvedHead": "b5402ecf92f51618d4be2c2de682f32ffe3f7f13",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53207394470",
-    "lastIntegrated": "P4 execution state"
+    "mergedReview": 31,
+    "approvedHead": "19754beef7d29aceaf9a995b0e14d46a82e0b5f1",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53213602559",
+    "lastIntegrated": "P7 readiness assessment"
   },
   "assignment": {
-    "id": "P7",
-    "branch": "feat/readiness-assessment",
+    "id": "P5",
+    "branch": "feat/project-dashboard",
     "owner": "Project owner",
     "worker": "Codex (Agent 2)",
     "status": "prepared_for_review",
-    "scope": "Read-only P4 review preparation, optional P3 decisions, revision-aware report comparison and advisory readiness.",
+    "scope": "Local multi-project dashboard, focused session, dated acceptance and evidence drill-down.",
     "dependencies": [
+      "P1",
       "P3",
       "P4",
-      "#24"
+      "Sessions"
     ],
     "acceptance": [
-      "AC-34 for the local scoped review and evidence gaps.",
-      "AC-35 for within-revision reconciliation and advisory readiness."
+      "AC-30 for concurrent projects, task revisions and unchanged focus.",
+      "AC-31 for separate report and acceptance counts with dated, source-aware evidence."
     ],
     "blockers": [],
     "pending": [
@@ -38,8 +39,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the manual readiness workflow and obtain separate approval for any merge. Check the P6 runtime prerequisites before integration.",
-    "candidate": "P5 dashboard and P6/P7 integration planning",
+    "action": "Review the portfolio and evidence drill-down. Verify head and checks and obtain owner approval before any merge.",
+    "candidate": "P6 runtime handoff contract and P7 integration planning",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -64,6 +65,7 @@
     "parallelBrief": "docs/plans/parallel-handoff-brief.md",
     "linkedKnowledge": "docs/linked-knowledge.md",
     "executionState": "docs/execution-state.md",
-    "readiness": "docs/readiness-assessment.md"
+    "readiness": "docs/readiness-assessment.md",
+    "dashboard": "docs/dashboard.md"
   }
 }

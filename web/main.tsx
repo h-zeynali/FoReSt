@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import { AiDesk } from "./ai-desk";
+import { Dashboard } from "./dashboard";
 import { ExecutionState } from "./execution-state";
 import { LinkedKnowledge } from "./linked-knowledge";
 import { Readiness } from "./readiness";
@@ -198,6 +199,7 @@ function App() {
           <LinkedKnowledge format={format} />
           <ExecutionState format={format} />
           <Readiness format={format} />
+          <Dashboard format={format} />
         </div>
         {tasks.dialog}
         <Sessions

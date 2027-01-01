@@ -30,6 +30,8 @@ pnpm build
 
 If Git reports local changes or divergence, inspect them before switching or updating. Pull updates the checked-out branch. The Python server serves the generated `dist` directory from its own checkout. Git leaves that directory local, so a successful pull needs a web build to show new controls.
 
+If PowerShell cannot find pnpm, confirm `node --version` and `npx.cmd --version` work in a new terminal with Node 24 enabled. Run `npx.cmd --yes pnpm@11.25.0 install --frozen-lockfile` and `npx.cmd --yes pnpm@11.25.0 build` from the checkout to use the verified version.
+
 Stop the old server, start Uvicorn from the updated checkout using the command above and reload the page. Look for **Linked knowledge** in the main navigation beside **Tasks**. Choose a project under **Change scope** to see its records. If the button is still missing, run `git log -1 --oneline -- web/linked-knowledge.tsx` to check the source and verify the terminal serving the browser uses the same checkout and port.
 
 ## Manual checks
@@ -57,11 +59,11 @@ This first pass covers native Quick Capture entries. File imports and AI excerpt
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
-uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py dashboard.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py dashboard.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Checks include [readiness assessment](readiness-assessment.md), [execution state](execution-state.md), [linked knowledge](linked-knowledge.md), [projects](projects.md), [interruption review](activity-sessions.md#review-an-interruption), [tasks](tasks.md), interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Checks include [dashboard](dashboard.md), [readiness assessment](readiness-assessment.md), [execution state](execution-state.md), [linked knowledge](linked-knowledge.md), [projects](projects.md), [interruption review](activity-sessions.md#review-an-interruption), [tasks](tasks.md), interpretation, [response review](manual-ai-desk.md#review-an-addition), [context selection](context-selection.md), the [manual desk](manual-ai-desk.md), [sessions](activity-sessions.md), [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).

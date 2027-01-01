@@ -1,0 +1,136 @@
+.project-dashboard {
+  width: min(1050px, 94vw);
+}
+.dash-focus {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #e3eee2;
+}
+.dash-focus p {
+  margin: 3px 0 0;
+}
+.dash-focus small,
+.dash-summary small {
+  display: block;
+  margin-top: 4px;
+  color: #536b62;
+}
+.dash-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.dash-intro input {
+  max-width: 290px;
+}
+.dash-intro h3,
+.dash-card h4 {
+  margin: 0;
+  font-size: 19px;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+.dash-card,
+.dash-task {
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #d5ded6;
+  border-radius: 12px;
+}
+.dash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #536b62;
+  font-size: 13px;
+}
+.dash-counts,
+.dash-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dash-counts button {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.dash-counts strong {
+  margin-inline-end: 2px;
+}
+.dash-filters {
+  align-items: center;
+  margin: 14px 0;
+}
+.dash-filters button[aria-pressed="true"] {
+  background: #195743;
+  color: white;
+}
+.dash-summary {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.dash-summary > div {
+  padding-block-start: 8px;
+  border-top: 1px solid #d5ded6;
+}
+.dash-summary span {
+  display: block;
+  font-size: 13px;
+  color: #536b62;
+}
+.dash-summary p {
+  margin: 4px 0;
+}
+.dash-focus,
+.dash-card,
+.dash-project {
+  overflow-wrap: anywhere;
+}
+.dash-text {
+  padding: 2px 0;
+  border: 0;
+  text-align: start;
+  text-decoration: underline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dash-project,
+.dash-task,
+.dash-evidence {
+  margin-block-start: 12px;
+}
+.dash-task-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.dash-task-title span {
+  padding: 2px 8px;
+  background: #e3eee2;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.dash-proof {
+  border-inline-start: 3px solid #aac3b5;
+  margin-top: 10px;
+  padding-inline-start: 10px;
+}
+.dash-project h3,
+.dash-project :is(button, summary) {
+  scroll-margin-block-start: 80px;
+}
