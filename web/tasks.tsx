@@ -10,6 +10,7 @@ const states = {
 const events = { create: "Created", edit: "Revised", link: "Capture linked" };
 const t = {
   title: "Tasks",
+  interrupt: "Review switch",
   close: "Close",
   create: "Create tasks",
   link: "Link task",
@@ -63,7 +64,7 @@ type Fields = {
   commitment: boolean;
   status: keyof typeof states;
 };
-type Row = Fields & {
+export type Row = Fields & {
   task: string;
   seq: number;
   capture: string | null;
@@ -107,6 +108,7 @@ export function useTasks(
   captures: Capture[],
   format: Intl.DateTimeFormat,
   locale: string,
+  interrupt: (task: string) => void,
 ) {
   const [rows, setRows] = useState<Row[]>();
   const [view, open] = useState<View>();
@@ -163,9 +165,11 @@ export function useTasks(
   }
   return {
     controls,
+    current: groups.map((g) => g[0]).filter((r) => r.status !== "done"),
     launcher: <button onClick={() => open({ mode: "list" })}>{t.title}</button>,
     dialog: view && (
       <TaskDialog
+        interrupt={interrupt}
         {...{ groups, captures, format, locale, view }}
         close={() => open(undefined)}
         saved={setRows}
@@ -178,6 +182,7 @@ export function useTasks(
 }
 
 type Props = {
+  interrupt: (task: string) => void;
   groups: Row[][];
   captures: Capture[];
   format: Intl.DateTimeFormat;
@@ -190,6 +195,7 @@ type Props = {
   retry: () => void;
 };
 function TaskDialog({
+  interrupt,
   groups,
   captures,
   format,
@@ -425,6 +431,17 @@ function TaskDialog({
                   >
                     {t.edit}
                   </button>
+                  {r.status !== "done" && (
+                    <button
+                      className="link"
+                      onClick={() => {
+                        close();
+                        interrupt(r.task);
+                      }}
+                    >
+                      {t.interrupt}
+                    </button>
+                  )}
                 </article>
               );
             })}

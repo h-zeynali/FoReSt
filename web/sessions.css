@@ -1,3 +1,31 @@
+.interrupt {
+  border: 1px solid #c8d9cb;
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.interrupt h2 {
+  margin-top: 0;
+}
+.interrupt p {
+  margin-block: 8px;
+  white-space: pre-wrap;
+}
+.interrupt .actions {
+  align-items: center;
+}
+.interrupt .proposal {
+  border-radius: 12px;
+  padding: 14px;
+}
+.interrupt .proposal > button {
+  margin-inline-end: 8px;
+  margin-top: 8px;
+}
+.interrupt [role="alert"] {
+  color: #62421b;
+}
 .sessions .box {
   padding: 20px;
 }

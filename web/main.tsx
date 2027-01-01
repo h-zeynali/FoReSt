@@ -35,6 +35,7 @@ function App() {
   const interpretations = useInterpretations();
   const [knowledgeVersion, updateKnowledge] = useState(0);
   const [sessions, showSessions] = useState(false);
+  const [switchTask, pickTask] = useState("");
   function openSessions() {
     setDesk(false);
     setSource("");
@@ -111,7 +112,11 @@ function App() {
     dateStyle: "medium",
     timeStyle: "short",
   });
-  const tasks = useTasks(items, format, locale);
+  const tasks = useTasks(items, format, locale, (id) => {
+    pickTask(id);
+    openSessions();
+    window.scrollTo(0, 0);
+  });
   return (
     <div dir={rtl ? "rtl" : "ltr"}>
       <header>
@@ -188,7 +193,14 @@ function App() {
           {tasks.launcher}
         </div>
         {tasks.dialog}
-        <Sessions open={sessions} format={format} onOpen={openSessions} />
+        <Sessions
+          open={sessions}
+          format={format}
+          onOpen={openSessions}
+          tasks={tasks.current}
+          switchTask={switchTask}
+          pickTask={pickTask}
+        />
         {sessions ? null : sources ? (
           <Sources format={format} refresh={refresh} captures={items} />
         ) : desk ? (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./sessions.css";
+import { Interruptions, type SwitchProps } from "./interruptions";
 
 export const sessionTitle = "Sessions";
 const t = {
@@ -50,8 +51,8 @@ const fields = {
   problems: "Problems / blockers",
 };
 type Key = keyof typeof fields;
-type Packet = Record<Key, string> & { version: number | null };
-type Entry = {
+export type Packet = Record<Key, string> & { version: number | null };
+export type Entry = {
   seq: number;
   action: "start" | "resume" | "save" | "pause";
   activity: string;
@@ -97,10 +98,13 @@ async function request(path: string, body?: object) {
   return r.json();
 }
 export function Sessions({
+  tasks,
+  switchTask,
+  pickTask,
   open,
   format,
   onOpen,
-}: {
+}: SwitchProps & {
   open: boolean;
   format: Intl.DateTimeFormat;
   onOpen: () => void;
@@ -263,13 +267,27 @@ export function Sessions({
     draft.next_action.trim()
   );
   return (
-    <fieldset
-      className="core sessions"
-      disabled={busy}
-      onChange={() => setStatus(t.unsaved)}
-    >
+    <fieldset className="core sessions" disabled={busy}>
       <h1>{sessionTitle}</h1>
       {status && <p role="status">{status}</p>}
+      <Interruptions
+        key={last?.seq ?? 0}
+        {...{
+          active,
+          entries,
+          draft,
+          tasks,
+          switchTask,
+          pickTask,
+          format,
+          request,
+        }}
+        lock={setBusy}
+        switched={(rows) => {
+          accept(rows);
+          setStatus(t.saved);
+        }}
+      />
       {!active && recent.length > 0 && (
         <>
           <h2>{t.recent}</h2>
@@ -291,7 +309,7 @@ export function Sessions({
           ))}
         </>
       )}
-      <section className="box">
+      <section className="box" onChange={() => setStatus(t.unsaved)}>
         <h2>
           {active ? (
             <>
