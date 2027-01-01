@@ -1,8 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import "./ai-desk.css";
+import { ContextReview } from "./context-review";
+import {
+  local,
+  type Pack,
+  type Item,
+  type Draft,
+  type Entry,
+  type Answer,
+} from "./desk-api";
 
 const t = {
   title: "AI Request Desk",
+  select: "Select context",
+  edit: "Edit as new request",
+  whole: "Whole pack",
+  frozen: "Reviewed selection",
   close: "Close",
   loading: "Loading…",
   failed: "Could not load history. Close and reopen the desk to retry.",
@@ -34,35 +47,7 @@ const t = {
   revision: "Revision",
 };
 
-type Pack = {
-  id: number;
-  activity: string;
-  version: number;
-  revisions: number[];
-  created_at: string;
-};
-type Item = { rev: number; kind: string; text: string; source: string };
-type Draft = {
-  id: string;
-  pack: number;
-  prompt: string;
-  provider: string | null;
-  model: string | null;
-};
-type Answer = { id: string; text: string; received_at: string };
-type Entry = Draft & { approved_at: string; responses: Answer[] };
 const base = "/api/ai-desk";
-
-async function local(path: string, body?: object) {
-  const result = await fetch(path, {
-    headers: { "X-Forest": "1", "Content-Type": "application/json" },
-    method: body ? "POST" : "GET",
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000),
-  });
-  if (!result.ok) throw Error();
-  return result.json();
-}
 
 export function AiDesk({
   format = new Intl.DateTimeFormat("en"),
@@ -108,6 +93,7 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
     model: null,
   });
   const [selected, select] = useState("");
+  const [selecting, setSelecting] = useState(false);
   const [replies, setReplies] = useState<
     Record<string, { id: string; text: string }>
   >({});
@@ -138,16 +124,18 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
   const byRev = new Map(data.items.map((x) => [x.rev, x]));
   const name = (p: Pack) => p.activity + " · " + t.version + " " + p.version;
   const date = (value: string) => format.format(new Date(value));
-  const material = pack
-    ? [
-        t.purpose + " · " + name(pack),
-        ...pack.revisions.map((rev) => {
-          const item = byRev.get(rev)!;
-          return `${item.kind} · ${t.revision} ${rev} · ${t.capture} ${item.source}\n${item.text}`;
-        }),
-        t.prompt + "\n" + current.prompt,
-      ].join("\n\n")
-    : "";
+  const material =
+    entry?.assembly?.material ??
+    (pack
+      ? [
+          t.purpose + " · " + name(pack),
+          ...pack.revisions.map((rev) => {
+            const item = byRev.get(rev)!;
+            return `${item.kind} · ${t.revision} ${rev} · ${t.capture} ${item.source}\n${item.text}`;
+          }),
+          t.prompt + "\n" + current.prompt,
+        ].join("\n\n")
+      : "");
   function edit(change: Partial<Draft>) {
     setDraft({ ...draft, ...change, id: crypto.randomUUID() });
     setStatus("");
@@ -192,6 +180,35 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
     } finally {
       setBusy(false);
     }
+  }
+  if (selecting && pack) {
+    return (
+      <ContextReview
+        pack={pack}
+        versions={data.packs}
+        items={byRev}
+        initial={
+          entry
+            ? {
+                id: entry.id,
+                pack: entry.pack,
+                prompt: entry.prompt,
+                provider: entry.provider,
+                model: entry.model,
+              }
+            : draft
+        }
+        previous={entry?.assembly}
+        format={format}
+        cancel={() => setSelecting(false)}
+        saved={(record) => {
+          setHistory([record, ...history]);
+          select(record.id);
+          setSelecting(false);
+          edit({});
+        }}
+      />
+    );
   }
   return (
     <fieldset className="core" disabled={busy}>
@@ -248,6 +265,13 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
       )}
       {pack && (
         <>
+          {!entry ? (
+            <button className="link" onClick={() => setSelecting(true)}>
+              {t.select}
+            </button>
+          ) : (
+            <p>{entry.assembly ? t.frozen : t.whole}</p>
+          )}
           <h3>{t.preview}</h3>
           <pre dir="auto" tabIndex={0}>
             {material}
@@ -287,6 +311,25 @@ function Workspace({ format }: { format: Intl.DateTimeFormat }) {
             <>
               <button className="save" onClick={copy}>
                 {t.copy}
+              </button>
+              <button
+                onClick={() => {
+                  if (entry.assembly) {
+                    setSelecting(true);
+                    return;
+                  }
+                  setDraft({
+                    id: crypto.randomUUID(),
+                    pack: entry.pack,
+                    prompt: entry.prompt,
+                    provider: entry.provider,
+                    model: entry.model,
+                  });
+                  select("");
+                  setStatus("");
+                }}
+              >
+                {t.edit}
               </button>
               <h3>
                 {t.responses} · {entry.responses.length}
