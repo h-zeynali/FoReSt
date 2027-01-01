@@ -20,7 +20,14 @@ export type Draft = {
   model: string | null;
 };
 export type Quote = { rev: number; first: number; last: number; path: boolean };
+export type ExchangeExcerpt = {
+  request_id: string;
+  response_id: string | null;
+  start: number;
+  end: number;
+};
 export type Options = {
+  exchanges?: ExchangeExcerpt[];
   purpose: string;
   terms: string | null;
   coverage: "minimal" | "standard" | "comprehensive";
