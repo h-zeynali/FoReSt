@@ -1,7 +1,7 @@
 """Offline, advisory review of already authorized worker returns."""
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from .handoff import prepare_handoff
@@ -67,20 +67,74 @@ class ReturnReport:
 
 
 @dataclass(frozen=True)
+class Receipt:
+    """A caller-supplied record of an earlier final decision on one change."""
+
+    report: ReturnReport
+    field: Field
+    decision: Literal["approve", "reject"]
+
+    def __post_init__(self):
+        if self.decision not in ("approve", "reject") or not any(
+            c.field == self.field for c in self.report.changes
+        ):
+            raise ValueError("Invalid receipt")
+
+
+@dataclass(frozen=True)
 class Difference:
     report: ReturnReport
     change: Change
     current: str | None
     evidence: tuple[Evidence, ...]
     missing: tuple[str, ...]
+    previous: str | None
+    blockers: tuple[str, ...]
+    competing: tuple[str, ...] = ()
+    matching: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
 class Preview:
     target: Target
     reports: tuple[ReturnReport, ...]
+    repeated: tuple[str, ...]
     knowledge: tuple[Difference, ...]
     execution: tuple[Difference, ...]
+
+
+def _difference(scope, current, report, change, records, previous):
+    if change.field not in current or not set(change.citations).issubset(scope.allowed):
+        raise ValueError("Proposal outside the review scope")
+    value = current[change.field]
+    if value is not None and not isinstance(value, str):
+        raise TypeError("Expected a current text value or explicit absence")
+    cited = tuple(records[k] for k in change.citations if k in records)
+    missing = tuple(k for k in change.citations if k not in records)
+    blockers = []
+    if previous:
+        blockers.append("finalized")
+    if report.base != scope.target:
+        blockers.append("stale_base")
+    if value != change.before:
+        blockers.append("changed_value")
+    if value == change.proposed:
+        blockers.append("already_current")
+    if missing or not cited:
+        blockers.append("missing_evidence")
+    return Difference(report, change, value, cited, missing, previous, tuple(blockers))
+
+
+def _alternatives(row, candidates):
+    if row.blockers:
+        return row
+    competing, matching = [], []
+    for other in candidates:
+        if other is row:
+            continue
+        peers = matching if other.change.proposed == row.change.proposed else competing
+        peers.append(other.report.submission)
+    return replace(row, competing=tuple(competing), matching=tuple(matching))
 
 
 def preview_returns(
@@ -88,30 +142,56 @@ def preview_returns(
     current: Mapping[Field, str | None],
     reports: Iterable[ReturnReport],
     evidence: Iterable[Evidence],
+    *,
+    receipts: Iterable[Receipt] = (),
 ) -> Preview:
     """Compare with an explicit field allowlist for the supplied target."""
     draft = prepare_handoff(scope, evidence)
     records = {e.id: e for section in draft.sections for e in section.records}
     target = scope.target
-    scoped = []
-    areas = {"knowledge": [], "execution": []}
-    for report in reports:
+    known, history = {}, {}
+
+    def in_scope(report):
         if (report.base.project, report.base.task) != (target.project, target.task):
+            return False
+        if known.setdefault(report.submission, report) != report:
+            raise ValueError("Submission ID reused with different content")
+        return True
+
+    for receipt in receipts:
+        if in_scope(receipt.report):
+            key = (receipt.report.submission, receipt.field)
+            if history.setdefault(key, receipt.decision) != receipt.decision:
+                raise ValueError("Conflicting receipts")
+
+    scoped, repeated = {}, {}
+    areas = {"knowledge": [], "execution": []}
+    candidates = {}
+    for report in reports:
+        if not in_scope(report):
             continue
-        scoped.append(report)
+        sid = report.submission
+        if sid in scoped:
+            repeated[sid] = None
+            continue
+        scoped[sid] = report
         for change in report.changes:
-            if change.field not in current or not set(change.citations).issubset(
-                scope.allowed
-            ):
-                raise ValueError("Proposal outside the review scope")
-            value = current[change.field]
-            if value is not None and not isinstance(value, str):
-                raise TypeError("Expected a current text value or explicit absence")
-            cited = tuple(records[k] for k in change.citations if k in records)
-            missing = tuple(k for k in change.citations if k not in records)
-            areas[change.field.area].append(
-                Difference(report, change, value, cited, missing)
-            )
+            previous = history.get((sid, change.field))
+            row = _difference(scope, current, report, change, records, previous)
+            areas[change.field.area].append(row)
+            if not row.blockers:
+                candidates.setdefault(change.field, []).append(row)
+
+    def compare(area):
+        return tuple(
+            _alternatives(row, candidates.get(row.change.field, ()))
+            for row in areas[area]
+        )
+
     return Preview(
-        target, tuple(scoped), tuple(areas["knowledge"]), tuple(areas["execution"])
+        target,
+        tuple(scoped.values()),
+        tuple(repeated),
+        compare("knowledge"),
+        compare("execution"),
     )

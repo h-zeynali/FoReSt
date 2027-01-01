@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from handoff_core import Evidence, Scope, Target
-from handoff_core.returns import Change, Field, ReturnReport, preview_returns
+from handoff_core.returns import Change, Field, Receipt, ReturnReport, preview_returns
 
 BASE = Target("fpga", "release", "R-10")
 SCOPE = Scope(BASE, ("run",))
@@ -74,3 +74,49 @@ def test_ambiguous_proposals_are_rejected():
         replace(RATE, citations=("run", "run"))
     with pytest.raises(ValueError):
         Field("permissions", "write")
+
+
+B = replace(
+    A, submission="B", worker="Sam", changes=(replace(RATE, proposed="9 Gbit/s"),)
+)
+
+
+def test_competing_and_matching_proposals_keep_attribution():
+    same = replace(B, submission="C", changes=(RATE,))
+    review = preview_returns(SCOPE, STATE, [A, B, same, A, B], [RUN])
+    assert review.repeated == ("A", "B")
+    assert review.reports == (A, B, same)
+    first, second, third = review.knowledge
+    assert first.competing == ("B",) and first.matching == ("C",)
+    assert second.competing == ("A", "C") and third.matching == ("A",)
+    assert not review.execution[0].competing
+
+
+def test_stale_base_intervening_edit_and_no_op():
+    newer = replace(SCOPE, target=replace(BASE, revision="R-11"))
+    review = preview_returns(newer, {FACT: "2 Gbit/s", STEP: TEXT}, [A], [RUN])
+    assert review.knowledge[0].blockers == (
+        "stale_base",
+        "changed_value",
+        "missing_evidence",
+    )
+    assert "already_current" in review.execution[0].blockers
+    assert review.execution[0].previous is None
+    assert review.knowledge[0].missing == ("run",)
+
+
+def test_partial_replay_and_collisions():
+    receipt = Receipt(A, STEP, "reject")
+    review = preview_returns(SCOPE, STATE, [A], [RUN], receipts=[receipt, receipt])
+    assert review.execution[0].previous == "reject"
+    assert review.execution[0].blockers == ("finalized",)
+    assert not review.knowledge[0].blockers
+    altered = replace(A, worker="Other")
+    with pytest.raises(ValueError, match="reused"):
+        preview_returns(SCOPE, STATE, [A, altered], [RUN])
+    with pytest.raises(ValueError, match="reused"):
+        preview_returns(SCOPE, STATE, [altered], [RUN], receipts=[receipt])
+    with pytest.raises(ValueError, match="Conflicting"):
+        preview_returns(
+            SCOPE, STATE, [A], [RUN], receipts=[receipt, Receipt(A, STEP, "approve")]
+        )
