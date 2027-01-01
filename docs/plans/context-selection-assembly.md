@@ -1,6 +1,6 @@
 # Context Selection & Assembly
 
-**PROPOSED · owner review required before implementation.** The owner selected this as the next design priority. This document proposes behavior, defaults and delivery order. The only approved work here is planning and documentation.
+**CONFIRMED** — The owner approved [#12](https://github.com/h-zeynali/FoReSt/pull/12) and implementation of A–C. See the [walkthrough](../context-selection.md) for available controls, limits and tests. D remains deferred.
 
 ## What should change?
 
@@ -98,4 +98,4 @@ Run the [proposed acceptance scenarios](../requirements/acceptance-criteria.md#p
 
 ## Owner review
 
-Are A–C the right initial scope with Standard as the default, optional excerpts and session fields off, and D deferred? The initial numbers and tie-breakers are hypotheses for the pilot.
+Review Standard coverage with optional excerpts and session fields off. Validate the initial character limits and tie-breakers against the pilot before tuning them.

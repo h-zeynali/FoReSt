@@ -30,4 +30,4 @@ Open http://127.0.0.1:8000. Reuse this directory on restart. The local SQLite da
 
 ## How much context is included?
 
-Today, changing the question leaves the selected version's membership intact. The preview copies each saved statement and its local capture ID. Check the original under Knowledge & context when a statement lacks background. Session fields, capture excerpts and earlier replies require separate review in the [proposed selection workflow](plans/context-selection-assembly.md#review-journey).
+The default preview copies the whole version with local capture IDs. Choose [Select context](context-selection.md) to review a subset, add exact quotations and checkpoint fields, or compare versions. A saved selection reopens its frozen copy text. Earlier replies stay in their original history.

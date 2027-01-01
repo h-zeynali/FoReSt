@@ -67,3 +67,13 @@ Added .gitattributes to keep formatted web inputs at LF on checkout, including W
 
 - [#10](https://github.com/h-zeynali/FoReSt/pull/10) merged at 2792c17. [#11](https://github.com/h-zeynali/FoReSt/pull/11) merged at dc5e42d. 5c99ae8 added the manual request API and tests, 92f330b added the desk, browser coverage and guide, a2b01b0 wired the app and 6d675a5 synchronized Sessions.
 - f146f0d on docs/context-selection-assembly records the [plan](../docs/plans/context-selection-assembly.md), AC-21 to AC-26 and task ownership. The documentation follow-up reconciles README, roadmap, product examples, requirements, architecture, data models, workflows, guides and handoff. Runtime work awaits owner approval.
+
+## Context Selection & Assembly A–C
+
+Base b1b8619, [claim #13](https://github.com/h-zeynali/FoReSt/issues/13), feat/context-selection-assembly.
+
+- 3995911 adds deterministic selection and multilingual ordering tests.
+- 20a0103 adds assembly.py, a read-only preview in ai_desk.py, budget and reference checks, test coverage and CI scope.
+- c1fbd50 adds transactional snapshot persistence, revalidation, legacy replay and stale access tests.
+- 35005af integrates review in web/ai-desk.tsx, context-review.tsx and CSS, shares desk-api.ts and covers the RTL browser path.
+- Guides and project-state record the approved scope and [verification steps](../docs/context-selection.md). The combined PR exceeds the usual size target to deliver a single testable manual workflow. Review the independent ranking, preview, approval and browser commits in order.
