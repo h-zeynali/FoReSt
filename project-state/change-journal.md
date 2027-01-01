@@ -12,3 +12,7 @@ Created only `README.md` on main to establish the common base.
 - Added the [six handoff records](../docs/workflows/agent-handoff-workflow.md) under `project-state/` and `recipes/README.md` for agent continuity.
 
 No executable behavior or dependency changes.
+
+## Shared development workflow
+
+After PR #1 merged at `9ffe62f`, updated `AGENTS.md`, `docs/workflows/agent-handoff-workflow.md` and all six project-state records. Replaced the completed PR-000 publication gate with shared decision rules and a repeatable handoff. Claude and Gemini already delegate to AGENTS.md.

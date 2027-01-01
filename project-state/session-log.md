@@ -11,3 +11,7 @@ GitHub authentication remained pending at the last remote check. Next: owner rev
 ## 2027-01-01 | Codex | PR-000 publication
 
 The owner approved the documentation, commit, push and PR creation. Authenticated with GitHub and published main. Verified origin/main matches `ee6de5a`. Updated the six handoff records to reflect approval. See the change journal for the file inventory and Git history for the publication commit. No application tests apply. Next: verify the open PR and await owner feedback. Merge remains unauthorized.
+
+## 2027-01-01 | Codex | Foundation merge and shared policy
+
+Merged approved [PR #1](https://github.com/h-zeynali/FoReSt/pull/1) at `9ffe62f`. Verified GitHub status, local and remote main equality, ancestry of `f86abf6` and preservation of the README edit in `615a6ff`. Reviewed the [workflow changes](change-journal.md) against the owner policy. No runtime tests apply. Next: prepare the technical baseline separately. No further merge authorized.

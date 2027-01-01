@@ -1,5 +1,5 @@
-# Active task: PR-000
+# Active task: Shared workflow and roadmap continuation
 
-**Approved for publication.** The [foundation plan](../docs/plans/pr-000-proposal.md) covers documentation, shared instructions and handoff only.
+Publish the owner-directed policy on `docs/autonomous-agent-workflow`. A fresh agent must be able to resume from Git, make routine decisions and identify owner-only approvals. Preserve the existing Claude and Gemini entry points.
 
-The owner authorized committing the documentation, pushing the feature branch and opening a PR targeting main. See the [session log](session-log.md) for review evidence. Stop at an open, unmerged PR. Implementation requires a separate task.
+Next deliverable: [PR-001 technical baseline](../docs/plans/sprint-001.md). Compare alternatives and specify observable checks. No stack selection, installation or merge is authorized.

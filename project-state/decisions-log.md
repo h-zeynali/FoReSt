@@ -2,7 +2,9 @@
 
 ## Confirmed Requirements
 
-The owner approved the minimal README bootstrap and publication of PR-000 from `docs/project-foundation` to main. Merge is not authorized. The [requirements](../docs/requirements/requirements.md) preserve owner constraints independently of ADR review.
+The owner authorized merging PR #1 only. The shared [development policy](../AGENTS.md) delegates routine execution through PR creation to all agents. Each merge requires its own explicit approval. Development autonomy preserves the [product requirements](../docs/requirements/requirements.md).
+
+Assumption: roadmap continuation covers the reversible Sprint 001 comparison and acceptance design. It does not settle the platform or persistence questions below.
 
 ## Proposed Design
 

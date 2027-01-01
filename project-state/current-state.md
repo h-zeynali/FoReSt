@@ -1,8 +1,5 @@
 # Current state
 
-- Phase: PR-000 documentation approved for publication. No application exists.
-- Verified baseline: local main and origin/main both contained only the minimal README at `ee6de5a` before publication.
-- Working branch: `docs/project-foundation`. See GitHub for live review and merge status. No merge is authorized.
-- Design status: owner constraints recorded, four ADRs proposed and eight groups of [open questions](decisions-log.md) unresolved.
+[PR-000](https://github.com/h-zeynali/FoReSt/pull/1) merged at `9ffe62f`. Local main matched origin/main at verification. The repository contains documentation only.
 
-Continue with the [active task](active-task.md). Verify Git before relying on this snapshot.
+The owner assigned the [shared workflow](../AGENTS.md) update and authorized continuing sufficiently defined roadmap work. See the [active task](active-task.md) and check GitHub for current review status. Product technology choices remain open.
