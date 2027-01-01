@@ -1,6 +1,6 @@
 # Context model
 
-## Confirmed Requirements
+## CONFIRMED — requirements
 
 The **Knowledge Base** is the logical body of knowledge, relationships and evidence. A **Context Pack** is one purpose-specific snapshot selected from it. A prompt belongs to a request and remains separate from the pack.
 
@@ -19,9 +19,9 @@ The **Knowledge Base** is the logical body of knowledge, relationships and evide
 
 Keep explicit user statements, observations and assumptions distinguishable from confirmed facts. Preserve source references through derivation. AI suggestions remain unconfirmed until explicitly reviewed. Disagreement remains visible.
 
-## Proposed Design
+## PROPOSED — design
 
-A **Context Session** links the user's current activity to selected pack versions and requests. Switching versions keeps earlier requests bound to their original inputs.
+Link a [Context Session](../workflows/activity-resume-workflow.md) to selected pack versions and requests. Switching versions keeps earlier requests bound to their original inputs. See [domain relationships](domain-model.md) and the [pack lifecycle](../workflows/context-pack-workflow.md).
 
 A **Canonical Context** could provide a maintained reference view of a subject. Whether to maintain such a view is open. The initial builder can select evidence directly without it.
 
@@ -29,6 +29,6 @@ For reproducible selection, filter by user scope and explicit relationships, app
 
 Example: a meeting pack includes a decision and an unresolved question. After a later approved refresh, the next version links the answer and records the changed question status. The previous pack still shows the question as open. If its evidence becomes unavailable, flag that gap instead of silently substituting today's text.
 
-## Open Questions
+## OPEN — questions
 
 [OQ-03 and OQ-04](../../project-state/decisions-log.md) cover canonical views and snapshot fidelity. Immutability is required. The amount of evidence retained is undecided.

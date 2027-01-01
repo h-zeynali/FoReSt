@@ -1,12 +1,15 @@
 # Architecture overview
 
-## Confirmed Requirements
+## CONFIRMED — system boundary
+
+The [browser interface and server](decisions/ADR-005-web-delivery.md) must support local operation without an Internet connection. Local server traffic is distinct from optional external transmission.
 
 [Requirements](../requirements/requirements.md) govern every component. Core retrieval must work offline. The user controls storage locations and authorizes processing. Keep external integrations optional and replaceable. No source event, timer or AI output may bypass approval.
 
 | Boundary | Invariant |
 | --- | --- |
 | Originals | Files, notes and work items remain authoritative at their sources wherever possible. |
+| Native captures | The original entered in FoReSt needs durable local storage. A derived classification cannot replace it. |
 | Operational records | Track identities, relationships, checkpoints, jobs, approvals and history separately from original content. |
 | Derived material | Preserve evidence and pack versions. Rebuilding an index cannot replace historical evidence. |
 | AI | Separate request approval, response storage and knowledge change approval. Local models have the same approval rules as cloud models. |
@@ -17,12 +20,16 @@ Carry Unicode text and available language metadata from input and adapters throu
 
 Resolve English-default resource strings separately from content. Use independent layout direction, per-value direction and formatting locale. Support RTL and LTR in forms, filters, lists, tables and grids. Isolate technical tokens in mixed text without changing the underlying string. Format dates and numbers at presentation time. Validate the full [I18N lifecycle](../requirements/requirements.md#internationalization-across-the-data-lifecycle) with Persian RTL and English LTR before expanding languages.
 
-## Proposed Design
+## PROPOSED — responsibilities
+
+Start with a modular monolith. The browser presents the dashboard and previews intended changes. The server validates scope and approvals, owns persistence and mediates [source access](source-integration.md). Keep derived indexes, extracted candidates, summaries and pack snapshots distinct from operational records. Rebuildable indexes have different retention needs from immutable history.
+
+Treat client input as untrusted. Keep credentials server-side. Check access on each operation, limit logs to needed audit metadata and exclude private payloads from diagnostics. Test denied paths, denied writes and unauthorized requests with synthetic records.
 
 Route user intent through [logical components](component-design.md). An approved source operation yields references and candidate changes. Approved knowledge feeds deterministic selection for a requested pack. A session can inspect that pack without invoking AI.
 
 Keep adapters outside the core. A disabled adapter leaves existing references visible with unavailable evidence clearly marked. Allow a future secure sync adapter to propose scoped changes without requiring an account for local use.
 
-## Open Questions
+## OPEN — deployment and security
 
-[OQ-01 through OQ-08](../../project-state/decisions-log.md) cover deployment, persistence, retention, search, integration and synchronization. These boundaries prescribe no process topology.
+[OQ-01 through OQ-08](../../project-state/decisions-log.md) cover frameworks, persistence, retention, search, integration and synchronization. Evaluate browser session protection, credential store, encryption, backup, deletion and redaction before using real private data. Remote access needs a separate authorization and security review.

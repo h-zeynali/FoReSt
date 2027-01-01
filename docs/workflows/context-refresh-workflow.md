@@ -1,8 +1,10 @@
 # Context refresh and controlled operations
 
-## Confirmed Requirements
+## CONFIRMED — requirements
 
 Apply this workflow to [OPS-01](../requirements/requirements.md) operations. A user request or known checkpoint may suggest a need. If detection requires a scan, propose that scan first.
+
+Directly opening a permitted note or explicitly saving a new capture authorizes only that action. A refresh proposal must distinguish checked sources from unchecked scope. After approved detection show new and changed records, possible moves or deletions, affected knowledge and proposed follow-up work. Do not equate loss of access with deletion.
 
 1. Show an **Operation Proposal** with operation type, reason, benefit, affected sources, scope, expected changes and applicable cost, privacy exposure or destructive impact. Identify unknown estimates.
 2. Ask the user to choose one outcome.
@@ -16,12 +18,12 @@ Apply this workflow to [OPS-01](../requirements/requirements.md) operations. A u
 
 3. Show results, failures and remaining work. Approval for a source refresh does not imply permission to index, call AI, change knowledge, rebuild a pack or write a note. Apply the [AI workflow](ai-request-workflow.md) to every model request.
 
-## Proposed Design
+## PROPOSED — design
 
 Compare approved readings with the scoped checkpoint. Present added, changed, removed and inaccessible items separately. Advance only the successfully processed scope and retain failures for review. Stop and re-propose if the scope changes.
 
 For an approved rebuild, run the [deterministic builder](../data-model/context-model.md) and publish a new immutable version with its delta only after success. Keep the prior version usable on failure. Never auto-retry.
 
-## Open Questions
+## OPEN — questions
 
 [OQ-04 and OQ-08](../../project-state/decisions-log.md) cover captured evidence and grouping of explicitly listed steps.
