@@ -1,6 +1,6 @@
 # Sprint 001: Technical baseline and first scenario
 
-**Status:** Proposed. Awaiting foundation review and separate authorization.
+**Status:** Foundation merged. [Options and acceptance checks](technical-baseline.md) ready for owner review. Technology choices remain open.
 
 ## Confirmed Requirements
 
