@@ -56,3 +56,9 @@ Added .gitattributes to keep formatted web inputs at LF on checkout, including W
 - 3fcc35b: sources.py and tests/test_sources.py cover access state, old registry compatibility, checkpoint invalidation and verified move links.
 - ec4bfa6: web/sources.tsx, sources.css, main.tsx, context.tsx and tests/test_browser.py cover action review, evidence labels and browser validation.
 - README, source and test guides, project-state records. The PR exceeds the usual size target to deliver access enforcement and browser controls together, split into independently reviewable commits.
+
+## PR-006 | Activity Sessions and Resume Packets
+
+- eff0349: sessions.py, forest.py, .github/workflows/checks.yml. Append-only local session history, activity validation and CI coverage.
+- fda0dfd: web/main.tsx, web/sessions.tsx, web/sessions.css and tests/test_sessions.py. Active work, evidence history, pause and recovery UI and integration tests.
+- README, docs/activity-sessions.md, docs/quick-capture.md and project-state. The diff exceeds the usual size target to exercise the API and browser together across restarts. Review persistence and UI separately.

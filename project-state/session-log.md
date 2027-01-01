@@ -45,3 +45,7 @@ Confirmed #7 merged and [#8](https://github.com/h-zeynali/FoReSt/pull/8) open. L
 ## 2027-01-01 | Codex | PR-005
 
 Merged [#8](https://github.com/h-zeynali/FoReSt/pull/8) at 358151f and verified local and remote main. Implemented the [journal](change-journal.md) changes on feat/source-lifecycle. Locked dependencies, Prettier, build, Ruff checks and 13 pytest tests including Chrome passed on Windows using temporary sources. Existing Starlette transport deprecation warning remains. Review PR-005 and await explicit merge approval.
+
+## 2027-01-01 | Codex | PR-006
+
+Verified #9 merged at ad9858d and updated local main. See [journal](change-journal.md) for commits. Build, Prettier, Ruff and 16 tests passed locally including Chrome on Windows. Browser selectors now use accessible roles for restored values. Verified stale writes, storage lock, absent evidence, restart and RTL. Existing Starlette test client deprecation warning remains. Review PR-006 and await owner authorization to merge.
