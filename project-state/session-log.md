@@ -33,3 +33,11 @@ Verified approved #5 merge at 2405364 and synced main. Implemented the [journale
 ## 2027-01-01 | Codex | PR-003
 
 Verified #6 merge ancestry and main at 62f44df. Implemented the [journaled changes](change-journal.md) on feat/knowledge-context-core. Locked installs, build, Ruff and six pytest tests including Chrome passed. Checked RTL comparison screenshot, unchanged originals, approval refusal, stale revisions, deterministic ordering, archived membership and old versions. Starlette test transport warning persists. Next: review PR-003 with the owner. No merge authorization.
+
+## 2027-01-01 | Codex | PR-004
+
+Merged the verified PR #7 Git head into main using Git when API requests timed out. Verified identical contents and local/remote main at a8ce77e. See the [journal](change-journal.md) for feature commits. Locked install, build, Ruff and 11 pytest tests including Chrome passed locally. The existing Starlette transport warning persists. No personal vault used. Next: review PR-004 and wait for owner merge approval.
+
+## 2027-01-01 | Codex | PR-004 verification
+
+Confirmed #7 merged and [#8](https://github.com/h-zeynali/FoReSt/pull/8) open. Local Windows Prettier verification exposed CRLF checkout drift despite passing Linux CI. Added repository-local line ending rules. Prettier, build, Ruff and all 11 tests passed after normalization. No change to global Git settings. Next: review #8, do not merge without approval.

@@ -153,3 +153,49 @@ def test_context(tmp_path):
         page.locator("article summary").first.click()
         expect(page.locator("article").first.get_by_text(original)).to_be_visible()
         browser.close()
+
+
+def test_sources(tmp_path):
+    root = tmp_path / "vault"
+    root.mkdir()
+    note = root / "pilot.md"
+    raw = "Do not copy\nFPGA test 1.5 Gbit/s\nSeparate note"
+    note.write_bytes(raw.encode())
+    with server(tmp_path) as url, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel=os.getenv("FOREST_BROWSER") or None)
+        page = browser.new_page(viewport={"width": 390, "height": 820})
+        page.set_default_timeout(5000)
+
+        def click(name):
+            page.get_by_role("button", name=name, exact=True).click()
+
+        page.goto(url)
+        click("Sources")
+        page.get_by_label("Source name").fill("Test vault")
+        page.get_by_label("Source type").select_option("obsidian")
+        page.get_by_label("Absolute folder path").fill(str(root))
+        click("Register folder")
+        click("Review scan")
+        click("Postpone")
+        expect(page.get_by_text("No scans yet")).to_be_visible()
+        click("Review scan")
+        click("Approve scan")
+        click("Read note")
+        page.get_by_label("First line").fill("2")
+        page.get_by_label("Last line").fill("2")
+        expect(page.locator("blockquote")).to_have_text("FPGA test 1.5 Gbit/s")
+        click("Layout direction")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if os.getenv("FOREST_PREVIEW"):
+            page.screenshot(path=".forest/sources.png", full_page=True)
+        click("Approve excerpt")
+        expect(page.get_by_role("status")).to_contain_text("Excerpt available")
+        click("Quick capture")
+        expect(page.locator("article p")).to_have_text("FPGA test 1.5 Gbit/s")
+        click("Add knowledge")
+        page.get_by_label("Activity", exact=True).fill("FPGA")
+        click("Confirm knowledge")
+        page.locator("article summary").first.click()
+        expect(page.locator("article").first).to_contain_text("pilot.md")
+        assert note.read_bytes() == raw.encode()
+        browser.close()
