@@ -1,5 +1,5 @@
 # Current state
 
-PR #5 merged at `2405364`. PR-002 on `feat/quick-capture` adds the [local dashboard and inbox](../docs/quick-capture.md). The implementation commit is `79c2010`. Verify review status on GitHub before assuming integration. No PR-002 merge authorization.
+[PR #6](https://github.com/h-zeynali/FoReSt/pull/6) merged at `62f44df`. Local main matched origin/main. The [PR-003 guide](../docs/knowledge-context.md) describes the feature branch `feat/knowledge-context-core`. Check GitHub before assuming integration.
 
-Single-user loopback only. No account protection or database encryption. Activity sessions, classification, source ingestion, search, exports and AI remain outside this slice.
+Single-user local testing only. Existing captures remain usable. Knowledge is user-entered and evidence links point to immutable local captures. There is no AI, external ingestion or automatic indexing.

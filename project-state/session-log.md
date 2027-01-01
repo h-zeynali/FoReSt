@@ -29,3 +29,7 @@ Verified GitHub merge states, both parents of each [merge](change-journal.md), 3
 ## 2027-01-01 | Codex | PR-002
 
 Verified approved #5 merge at 2405364 and synced main. Implemented the [journaled changes](change-journal.md) at 79c2010. Locked installs, build, Ruff, Prettier and four pytest cases passed on Windows with Chrome. Checked mobile RTL and desktop screenshots. Starlette warns about the test client transport. No external requests observed from the app in the browser test. Next: review PR-002, no merge authorization.
+
+## 2027-01-01 | Codex | PR-003
+
+Verified #6 merge ancestry and main at 62f44df. Implemented the [journaled changes](change-journal.md) on feat/knowledge-context-core. Locked installs, build, Ruff and six pytest tests including Chrome passed. Checked RTL comparison screenshot, unchanged originals, approval refusal, stale revisions, deterministic ordering, archived membership and old versions. Starlette test transport warning persists. Next: review PR-003 with the owner. No merge authorization.

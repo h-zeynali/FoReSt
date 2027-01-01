@@ -97,3 +97,59 @@ def test_browser(tmp_path):
                     page.screenshot(path=".forest/desktop.png")
                 browser.close()
     assert not external
+
+
+def test_context(tmp_path):
+    with server(tmp_path) as url, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel=os.getenv("FOREST_BROWSER") or None)
+        page = browser.new_page(viewport={"width": 390, "height": 820})
+        page.set_default_timeout(5000)
+
+        def click(name):
+            page.get_by_role("button", name=name, exact=True).click()
+
+        def add(kind, text):
+            click("Quick capture")
+            click("Add knowledge")
+            page.get_by_label("Activity", exact=True).fill("FPGA")
+            page.get_by_label("Knowledge type").select_option(kind)
+            page.get_by_label("Statement").fill(text)
+            click("Confirm knowledge")
+            expect(page.get_by_text("Live preview", exact=True).first).to_be_attached()
+
+        page.goto(url)
+        original = "Test 1.5 Gbit/s. UDP? 10G?"
+        page.get_by_role("textbox").fill(original)
+        click("Save capture")
+        page.get_by_role("button", name="Add knowledge").wait_for()
+        add("proposal", "UDP")
+        add("question", "10G?")
+        click("Review build")
+        click("Cancel")
+        expect(page.get_by_label("Saved versions").locator("option")).to_have_count(1)
+        click("Review build")
+        click("Approve build")
+        expect(page.get_by_label("Saved versions")).to_have_value("1")
+        page.get_by_label("Saved versions").select_option("0")
+        page.get_by_role("button", name="Revise").last.click()
+        page.get_by_label("Statement").fill("Confirm interface?")
+        click("Confirm revision")
+        page.get_by_role("button", name="Archive", exact=True).first.click()
+        click("Confirm archive")
+        expect(page.get_by_role("button", name="Revise")).to_have_count(1)
+        add("observation", "1.5 Gbit/s")
+        click("Review build")
+        click("Approve build")
+        for label in ["Added", "Removed", "Revised"]:
+            expect(page.locator("mark", has_text=label)).to_be_visible()
+        click("Layout direction")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        if os.getenv("FOREST_PREVIEW"):
+            page.screenshot(path=".forest/context.png", full_page=True)
+        page.reload()
+        click("Knowledge & context")
+        page.get_by_label("Saved versions").select_option("1")
+        expect(page.locator("article").first.locator("p").first).to_have_text("UDP")
+        page.locator("article summary").first.click()
+        expect(page.locator("article").first.get_by_text(original)).to_be_visible()
+        browser.close()

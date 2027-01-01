@@ -34,3 +34,9 @@ Merged [#2](https://github.com/h-zeynali/FoReSt/pull/2) at `c0459d2`, [#3](https
 ## PR-002: Quick Capture
 
 79c2010 adds forest.py, web assets and entry point, dependency manifests and locks, CI and tests. The feature exceeds the usual size preference to keep storage, UI, failure handling and restart coverage reviewable together. The documentation commit updates README, AGENTS, planning records, the manual test guide and all six state files. Check git diff --stat main...feat/quick-capture for the full inventory.
+
+## PR-003: Knowledge and Context Core
+
+- ab5fe0e: knowledge.py, forest.py, tests/test_knowledge.py and CI. Transactional knowledge history, approved pack builds and regression checks.
+- f936fad: web/context.tsx, web/context.css, web/main.tsx and tests/test_browser.py. Review, provenance and version comparison. The larger UI diff keeps a complete testable workflow together, including formatting the original capture view inside navigation.
+- Documentation: README, both feature guides and six state records.

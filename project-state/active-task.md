@@ -1,3 +1,3 @@
-# Active task: PR-002 review
+# Active task: PR-003 review
 
-The approved [web stack](../docs/plans/technical-baseline.md#approved-stack-for-pr-002) powers durable capture and inbox recovery. Run the [test guide](../docs/quick-capture.md) against synthetic data. Review the browser and API tests for restart and retry guarantees. Confirm feedback before expanding scope.
+Verify [AC-07 and AC-08](../docs/requirements/acceptance-criteria.md) using the [pilot walkthrough](../docs/knowledge-context.md). Check source links, explicit approvals, activity isolation, revision history and version comparison. Owner approval is required before merge.
