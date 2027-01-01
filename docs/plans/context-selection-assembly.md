@@ -94,7 +94,7 @@ This second example uses a synthetic variant with the exact statements above and
 | C. Manual desk integration | Requires B and the existing [manual request API](../../ai_desk.py). Freeze approved output, support explicit copy, response history and legacy replay. | Restart, stale preview, failed write, duplicate retry and zero-transmission tests pass. |
 | D. Optional prior exchanges | Review disclosure and retention before enabling selected earlier AI quotations. Depends on C. | Explicit opt-in, attribution and isolation from knowledge pass review. |
 
-Run the [proposed acceptance scenarios](../requirements/acceptance-criteria.md#proposed-context-selection-and-assembly) for each applicable slice. Before coding, obtain owner confirmation of scope, defaults and delivery order, recheck GitHub and claim one bounded branch. Each merge needs its own approval.
+A–C shipped in [#14](https://github.com/h-zeynali/FoReSt/pull/14) and D in [#16](https://github.com/h-zeynali/FoReSt/pull/16). Retain the [selection checks](../requirements/acceptance-criteria.md#proposed-context-selection-and-assembly). [Project handoffs](../workflows/project-handoff.md) would add project, recipient and task boundaries. Existing activity selection alone cannot authorize those disclosures.
 
 ## Owner review
 

@@ -12,6 +12,8 @@ A Context Session is a period of work on an activity. On a pause or deliberate s
 
 On return, show the stored stopping point first. Present subsequent evidence separately so it cannot change the remembered session. For travel or a long absence, compare the last active state with new captures, changed decisions, deadlines, risks, unresolved questions and remaining commitments. Explain a suggested re-entry action. Mark stale sources and offer a [controlled refresh](context-refresh-workflow.md).
 
+A [project handoff](project-handoff.md) transfers scoped work to another participant. An activity pause preserves the current user's stopping point. Planned project assignments and portfolio navigation must leave this session and its priority unchanged.
+
 ## Interruption review
 
 Implemented for [AC-05](../activity-sessions.md#review-an-interruption). Project text prefills an editable destination. Activities use exact names. Only a separate confirmation with a reason changes the active activity's priority. The history records the local user, time and previous and new levels.

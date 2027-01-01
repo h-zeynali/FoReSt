@@ -6,4 +6,4 @@
 
 **PROPOSED** — Start with one local server serving bundled assets and application requests on the same origin. Use a single-user loopback deployment for offline acceptance. Keep the UI independent of file access, credentials and provider calls. Consider a modular monolith before introducing separate services.
 
-**OPEN** — FastAPI with React is an example, not a selection. Compare alternatives for setup, maintainability, testability and bidirectional UX. Decide runtime, persistence, authentication and any network exposure separately. A remote-only backend would fail the local requirement.
+**Historical options** — FastAPI and React were examples when this decision was recorded. **CONFIRMED** — The owner subsequently selected the [PR-002 stack](../../plans/technical-baseline.md#approved-stack-for-pr-002) for the initial local application. **OPEN** — authentication, multi-user access and any remote deployment.

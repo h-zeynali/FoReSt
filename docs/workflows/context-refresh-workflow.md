@@ -18,6 +18,8 @@ Directly opening a permitted note or explicitly saving a new capture authorizes 
 
 3. Show results, failures and remaining work. Approval for a source refresh does not imply permission to index, call AI, change knowledge, rebuild a pack or write a note. Apply the [AI workflow](ai-request-workflow.md) to every model request.
 
+[Project reviews](project-handoff.md) read available evidence only. Checking a remote head, reconciling legacy project labels, importing a return report or applying its suggested changes requires a separate scoped decision for each operation. Missing evidence stays visible when a review is postponed.
+
 ## PROPOSED — design
 
 Compare approved readings with the scoped checkpoint. Present added, changed, removed and inaccessible items separately. Advance only the successfully processed scope and retain failures for review. Stop and re-propose if the scope changes.

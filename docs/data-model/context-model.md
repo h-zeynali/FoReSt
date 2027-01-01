@@ -16,6 +16,9 @@ The **Knowledge Base** is the logical body of knowledge, relationships and evide
 | Activity-specific Context Pack | A pack for a task such as preparing a meeting or resuming a project. |
 | Version / Delta | A fixed pack revision and the identifiable differences between two revisions. |
 | AI Request / AI Response | A request references a pack version and prompt revision. Each received or pasted response links back to its request. |
+| Project state | Machine-readable execution revision linked to [durable project records](domain-model.md#project-records), independent of any one session or recipient. |
+| Handoff Pack | A purpose-specific Context Pack pinned to a project, task, state revision and authorized recipient scope. A Resume Packet alone cannot establish project status. |
+| Handoff Report | Attributed work claims and evidence returned against that base. Preserve each review outcome independently of the report. |
 
 Keep explicit user statements, observations and assumptions distinguishable from confirmed facts. Preserve source references through derivation. AI suggestions remain unconfirmed until explicitly reviewed. Disagreement remains visible.
 
@@ -44,4 +47,4 @@ A [request assembly](../plans/context-selection-assembly.md#reproducibility-and-
 | Manual request | Immutable assembly text, separate prompt, exact copy payload, optional provider/model and approval time. Store the payload once with boundaries for its sections |
 | Response | Existing request identity, receipt time and original answer. Prior replies need separate selection before reuse |
 
-A manifest is optional for historical whole-pack requests. Reopening one must never add newer evidence. A failed approval cannot leave a partial manifest. Evaluate local storage and retention under OQ-04 and OQ-07 before implementing persistence.
+A manifest is optional for historical whole-pack requests. Reopening one must never add newer evidence. A failed approval cannot leave a partial manifest. Manual selection now persists the reviewed assembly. Evaluate broader project evidence retention under OQ-04 and OQ-07 before extending it.

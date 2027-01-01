@@ -33,6 +33,8 @@ Use locally bundled assets. No CDN or separate Node service is required at runti
 
 For each explicit submission, persist the exact original, origin, capture timestamp and unique submission ID in one transaction. A retry with that ID and identical input returns the saved record. A different payload under the same ID must not replace it. A deliberate second capture gets a new ID even when text matches. Report success only after commit. External documents remain at their sources.
 
+**Implementation boundary** — [PR-002](https://github.com/h-zeynali/FoReSt/pull/6) delivered local capture. The [server](../../forest.py) disables public OpenAPI routes. Client types are maintained separately. Automated contract comparison remains pending. Participant records in the [project plan](roadmap.md#project-continuity) do not extend the deployment boundary.
+
 References: [FastAPI and OpenAPI](https://fastapi.tiangolo.com/features/), [React with a build tool](https://react.dev/learn/build-a-react-app-from-scratch), [Vite backend integration](https://vite.dev/guide/backend-integration.html) and [SQLite deployment trade-offs](https://www.sqlite.org/whentouse.html).
 
 ## PROPOSED — PR-002 acceptance boundary

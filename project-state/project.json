@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "project": {
+    "id": "forest",
+    "name": "FoReSt",
+    "status": "active",
+    "repository": "h-zeynali/FoReSt"
+  },
+  "baseline": {
+    "branch": "main",
+    "commit": "b7395dde2b533de77fd6a773a49936769f57cc97",
+    "verifiedOn": "2027-01-01",
+    "mergedReview": 20,
+    "approvedHead": "0dc36e6a43803f1b8282b2e239b0b2f80740f493",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53186654505",
+    "lastIntegrated": "AC-05"
+  },
+  "assignment": {
+    "id": "PK-DOCS",
+    "branch": "docs/project-knowledge-independence",
+    "owner": "Project owner",
+    "worker": "Codex",
+    "status": "prepared_for_review",
+    "scope": "Align product direction, requirements, architecture, handoff and delivery plan. Documentation only.",
+    "dependencies": [
+      "AC-05"
+    ],
+    "acceptance": [
+      "Trace PRJ-01 through PRJ-06 to AC-27 through AC-35 and P1 through P7.",
+      "Preserve existing delivery history, source authority and runtime approval boundaries.",
+      "Resolve project references and verify a successor can identify scope and next action from Git."
+    ],
+    "blockers": [],
+    "pending": [
+      "Check the branch review and exact head. Obtain explicit owner approval before any merge."
+    ]
+  },
+  "next": {
+    "owner": "Project owner",
+    "action": "Review ADR-006 and the proposed sequence. Verify Git for any later decisions.",
+    "candidate": "P1",
+    "implementationAuthorized": false,
+    "openQuestions": [
+      "OQ-11",
+      "OQ-12",
+      "OQ-13"
+    ]
+  },
+  "references": {
+    "product": "docs/product/project-knowledge.md",
+    "requirements": "docs/requirements/requirements.md",
+    "architecture": "docs/architecture/architecture.md",
+    "proposal": "docs/architecture/decisions/ADR-006-project-knowledge.md",
+    "roadmap": "docs/plans/roadmap.md",
+    "acceptance": "docs/requirements/acceptance-criteria.md",
+    "handoff": "docs/workflows/project-handoff.md",
+    "state": "project-state/current-state.md",
+    "task": "project-state/active-task.md",
+    "next": "project-state/next-steps.md",
+    "decisions": "project-state/decisions-log.md",
+    "sessions": "project-state/session-log.md",
+    "changes": "project-state/change-journal.md"
+  }
+}

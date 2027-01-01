@@ -12,4 +12,4 @@ Consider SQLite for operational records with references to original files. Copyi
 
 ## OPEN — consequences and review
 
-References may outlive sources. Storage engine and historical capture remain open (OQ-02 and OQ-04). See the [decision register](../../../project-state/decisions-log.md).
+References may outlive sources. The [approved stack](../../plans/technical-baseline.md#approved-stack-for-pr-002) resolves OQ-02 for the initial application. Broader retention, snapshot fidelity and future storage changes remain open. See [OQ-04 and OQ-07](../../../project-state/decisions-log.md).

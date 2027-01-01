@@ -113,3 +113,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - a3b61da: web/interruptions.tsx, sessions.tsx, sessions.css, main.tsx and tasks.tsx add comparison, scheduling and return plans.
 - 85c4c74: tests/test_interruptions.py checks refusal, priority protection, stale state, rollback, version pins and RTL return.
 - README, session and task guides, setup checks, workflow, roadmap and project-state record the boundaries and walkthrough. The combined change exceeds the usual review target to exercise both sides of the transactional switch through the UI. Review by commit.
+
+## PK-DOCS | Project Knowledge and Agent Independence
+
+- 480b6b0 updates README, product vision, the Project Knowledge Hub, requirements, acceptance checks and current task limitations. UC-09 through UC-11 map to PRJ-01 through PRJ-06 and AC-27 through AC-35.
+- 3a6b4b6 updates architecture, components, source boundaries, ADRs, models, workflows and plans. ADR-006 and P1–P7 are proposals.
+- The handoff commit updates AGENTS.md, the development handoff workflow and project-state, including a Git-versioned project.json pilot. No application code, schema, dependencies or historical PR numbering changed.
