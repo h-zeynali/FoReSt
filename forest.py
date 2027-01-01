@@ -20,6 +20,7 @@ from interruptions import router as interruption_router
 from knowledge import router
 from linked_knowledge import router as linked_router
 from projects import router as project_router
+from readiness import router as readiness_router
 from scope import router as scope_router
 from sessions import router as session_router
 from sources import router as source_router
@@ -120,6 +121,7 @@ def create_app(path: Path):
     api.include_router(router(lambda: connect(path)))
     api.include_router(linked_router(lambda: connect(path)))
     api.include_router(execution_router(lambda: connect(path)))
+    api.include_router(readiness_router(lambda: connect(path)))
     api.include_router(session_router(lambda: connect(path)))
     api.include_router(source_router(lambda: connect(path)))
     api.include_router(scope_router(lambda: connect(path)))
