@@ -62,3 +62,8 @@ Added .gitattributes to keep formatted web inputs at LF on checkout, including W
 - eff0349: sessions.py, forest.py, .github/workflows/checks.yml. Append-only local session history, activity validation and CI coverage.
 - fda0dfd: web/main.tsx, web/sessions.tsx, web/sessions.css and tests/test_sessions.py. Active work, evidence history, pause and recovery UI and integration tests.
 - README, docs/activity-sessions.md, docs/quick-capture.md and project-state. The diff exceeds the usual size target to exercise the API and browser together across restarts. Review persistence and UI separately.
+
+## PR-007 and Context Selection & Assembly planning
+
+- [#10](https://github.com/h-zeynali/FoReSt/pull/10) merged at 2792c17. [#11](https://github.com/h-zeynali/FoReSt/pull/11) merged at dc5e42d. 5c99ae8 added the manual request API and tests, 92f330b added the desk, browser coverage and guide, a2b01b0 wired the app and 6d675a5 synchronized Sessions.
+- f146f0d on docs/context-selection-assembly records the [plan](../docs/plans/context-selection-assembly.md), AC-21 to AC-26 and task ownership. The documentation follow-up reconciles README, roadmap, product examples, requirements, architecture, data models, workflows, guides and handoff. Runtime work awaits owner approval.

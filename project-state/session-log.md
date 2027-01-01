@@ -49,3 +49,9 @@ Merged [#8](https://github.com/h-zeynali/FoReSt/pull/8) at 358151f and verified 
 ## 2027-01-01 | Codex | PR-006
 
 Verified #9 merged at ad9858d and updated local main. See [journal](change-journal.md) for commits. Build, Prettier, Ruff and 16 tests passed locally including Chrome on Windows. Browser selectors now use accessible roles for restored values. Verified stale writes, storage lock, absent evidence, restart and RTL. Existing Starlette test client deprecation warning remains. Review PR-006 and await owner authorization to merge.
+
+## 2027-01-01 | Codex | Manual desk integration and selection design
+
+Verified #10 at 2792c17. Merged owner-approved #11 at dc5e42d, matched local main to GitHub in both clones and confirmed identical content to 6d675a5. All 18 tests passed on the feature head with Edge and the merged main verification passed on GitHub Actions. See the [journal](change-journal.md) for the manual desk commits.
+
+On docs/context-selection-assembly, f146f0d records the proposal and 0488360 aligns the project guides. Reviewed documentation scope and checked local Markdown targets and anchors. Owner review of scope and defaults is pending. Implementation requires explicit authorization.

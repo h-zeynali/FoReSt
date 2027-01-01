@@ -1,5 +1,7 @@
 # Current state
 
-[PR #9](https://github.com/h-zeynali/FoReSt/pull/9) merged at ad9858d. Local and remote main matched. [Sessions](../docs/activity-sessions.md) on feat/activity-sessions adds the first phase 4 recovery loop. Verify publication and review status on GitHub.
+[Sessions #10](https://github.com/h-zeynali/FoReSt/pull/10) merged at 2792c17. [Manual AI Request Desk #11](https://github.com/h-zeynali/FoReSt/pull/11) merged at dc5e42d with owner approval. Both local main branches matched GitHub at verification. The [manual desk](../docs/manual-ai-desk.md) copies all saved statements for one chosen version plus the prompt. Session fields and raw evidence stay outside that copy.
 
-Trusted local use only. No background source refresh. Quick capture does not switch the active session.
+**PROPOSED** — [Context Selection & Assembly](../docs/plans/context-selection-assembly.md) addresses owner feedback about insufficient evidence. The owner requested a documentation review before development. See the [planning task](active-task.md).
+
+Trusted local use only. Source scans and knowledge changes require their own approval. Manual copy leaves external submission under user control.
