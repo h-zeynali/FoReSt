@@ -1,7 +1,35 @@
 import { useEffect, useState } from "react";
 import "./sources.css";
 
+const actions = {
+  edit: "Edit source",
+  disable: "Disable",
+  enable: "Enable",
+  archive: "Archive source",
+  restore: "Restore disabled",
+  move: "Confirm move",
+};
+const impact = {
+  edit: "Changing the folder or subfolder scope clears this file list and checkpoint. The new scope needs a separate scan.",
+  disable: "Block scans, previews and imports. Keep the last checkpoint.",
+  enable:
+    "Allow scan proposals again. Approve a fresh scan before reading files.",
+  archive:
+    "Retire this registration and block access. You can restore it later.",
+  restore:
+    "Return this registration to the disabled list. Enable it separately.",
+  move: "Check the old path is absent and read the destination to verify its fingerprint. Link both capture histories only if this is the same note.",
+};
+type Action = keyof typeof actions;
 export const words = {
+  active: "Active",
+  disabled: "Disabled",
+  archived: "Archived",
+  snapshot:
+    "Historical results only. File access requires an active source and a fresh scan.",
+  keep: "Original files and saved excerpts stay unchanged.",
+  apply: "Approve change",
+  historical: "Saved excerpt · live file availability unverified",
   title: "Sources",
   name: "Source name",
   root: "Absolute folder path",
@@ -59,6 +87,12 @@ export const words = {
 };
 const t = words;
 const events = {
+  edit: "Source edited",
+  disable: "Disabled",
+  enable: "Enabled",
+  archive: "Archived",
+  restore: "Restored disabled",
+  move: "Move linked",
   reject: "Rejected",
   postpone: "Postponed",
   manual: "Manual review",
@@ -70,6 +104,7 @@ const events = {
   preview: t.preview,
 };
 type FileInfo = {
+  origins: string[];
   digest?: string;
   size?: number;
   checked?: string;
@@ -77,6 +112,8 @@ type FileInfo = {
   status: "new" | "changed" | "missing" | "unavailable" | "unchanged";
 };
 type Registry = {
+  state: "active" | "disabled" | "archived";
+  needs_scan: boolean;
   id: string;
   name: string;
   root: string;
@@ -111,7 +148,14 @@ export function Sources({
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [proposal, setProposal] = useState("");
+  const [change, setChange] = useState<{
+    id: string;
+    action: Action;
+    previous?: string;
+    target?: string;
+  }>();
   const [preview, setPreview] = useState<{
+    generation: number;
     id: string;
     path: string;
     digest: string;
@@ -143,6 +187,7 @@ export function Sources({
     void run(load);
   }, []);
   function clear() {
+    setChange(undefined);
     setPreview(null);
     setProposal("");
     setNote("");
@@ -200,6 +245,94 @@ export function Sources({
         {busy ? t.busy : error || note}
       </div>
       {list.map((s) => {
+        const active = s.state === "active";
+        const readable = active && !s.needs_scan;
+        function review(action: Action, previous?: string, target?: string) {
+          clear();
+          setChange({ id: s.id, action, previous, target });
+        }
+        function confirmation() {
+          if (!change || change.id !== s.id) return null;
+          const { action, previous, target } = change;
+          return (
+            <form
+              className="proposal"
+              key={action}
+              onSubmit={(e) => {
+                e.preventDefault();
+                const data = new FormData(e.currentTarget);
+                const settings =
+                  action === "edit"
+                    ? {
+                        ...Object.fromEntries(data),
+                        kind: s.kind,
+                        recursive: data.has("recursive"),
+                      }
+                    : undefined;
+                void run(async () => {
+                  await request("/" + s.id + "/lifecycle", {
+                    action,
+                    previous,
+                    target,
+                    settings,
+                    approved: true,
+                    generation: s.generation,
+                  });
+                  clear();
+                  await load();
+                });
+              }}
+            >
+              <h3>{actions[action]}</h3>
+              {action === "edit" && (
+                <>
+                  <label>
+                    {t.name}
+                    <input
+                      name="name"
+                      required
+                      maxLength={100}
+                      dir="auto"
+                      defaultValue={s.name}
+                    />
+                  </label>
+                  <label>
+                    {t.root}
+                    <input
+                      name="root"
+                      required
+                      maxLength={2048}
+                      dir="ltr"
+                      defaultValue={s.root}
+                    />
+                  </label>
+                  <label className="toggle">
+                    <input
+                      type="checkbox"
+                      name="recursive"
+                      defaultChecked={s.recursive}
+                    />
+                    {t.recursive}
+                  </label>
+                </>
+              )}
+              {target && (
+                <p dir="ltr">
+                  <bdi>{previous}</bdi> → <bdi>{target}</bdi>
+                </p>
+              )}
+              <p dir="auto">
+                {impact[action]} {t.keep}
+              </p>
+              <div className="actions">
+                <button className="save">{t.apply}</button>
+                <button type="button" onClick={clear}>
+                  {t.cancel}
+                </button>
+              </div>
+            </form>
+          );
+        }
         const log = s.history.at(-1)!;
         const entries = Object.entries(s.files).sort(([a], [b]) =>
           a.localeCompare(b),
@@ -213,6 +346,8 @@ export function Sources({
               </span>
             </div>
             <code dir="ltr">{s.root}</code>
+            <mark>{t[s.state]}</mark>
+            {!readable && <p dir="auto">{t.snapshot}</p>}
             <p>
               {events[log.event]} · {date(log.time)}
             </p>
@@ -221,14 +356,31 @@ export function Sources({
             </small>
             {log.event === "manual" && <p dir="auto">{t.manual}</p>}
             <div className="actions">
-              <button
-                onClick={() => {
-                  clear();
-                  setProposal(s.id);
-                }}
-              >
-                {t.propose}
-              </button>
+              {s.state === "archived" ? (
+                <button onClick={() => review("restore")}>
+                  {actions.restore}
+                </button>
+              ) : (
+                <>
+                  <button onClick={() => review("edit")}>{actions.edit}</button>
+                  <button onClick={() => review(active ? "disable" : "enable")}>
+                    {active ? actions.disable : actions.enable}
+                  </button>
+                  <button onClick={() => review("archive")}>
+                    {actions.archive}
+                  </button>
+                </>
+              )}
+              {active && (
+                <button
+                  onClick={() => {
+                    clear();
+                    setProposal(s.id);
+                  }}
+                >
+                  {t.propose}
+                </button>
+              )}
               <details>
                 <summary>{t.history}</summary>
                 {s.history
@@ -241,6 +393,7 @@ export function Sources({
                   ))}
               </details>
             </div>
+            {change?.action !== "move" && confirmation()}
             {proposal === s.id && (
               <section className="proposal">
                 <p dir="auto">{t.proposal}</p>
@@ -284,8 +437,8 @@ export function Sources({
             {entries.map(([path, f]) => {
               const opened = preview?.id === s.id && preview.path === path;
               const related = captures.filter((c) =>
-                c.origin.startsWith(
-                  s.name + " [" + s.id + "] / " + path + " · L",
+                f.origins.some((prefix) =>
+                  c.origin.startsWith(prefix + " · L"),
                 ),
               );
               return (
@@ -304,12 +457,18 @@ export function Sources({
                       {t.related}: {related.length}
                     </p>
                   )}
-                  {f.possible?.map((p) => (
-                    <p key={p}>
-                      {t.move}: <bdi>{p}</bdi>
-                    </p>
-                  ))}
-                  {f.digest &&
+                  {readable &&
+                    f.possible?.map((p) => (
+                      <p key={p}>
+                        {t.move}: <bdi>{p}</bdi>
+                        <button onClick={() => review("move", path, p)}>
+                          {actions.move}
+                        </button>
+                      </p>
+                    ))}
+                  {change?.previous === path && confirmation()}
+                  {readable &&
+                    f.digest &&
                     !["unavailable", "missing"].includes(f.status) && (
                       <button
                         onClick={() => {
@@ -318,10 +477,16 @@ export function Sources({
                             void run(async () => {
                               const lines: string[] = await request(
                                 "/" + s.id + "/preview",
-                                { path, digest: f.digest, approved: true },
+                                {
+                                  path,
+                                  digest: f.digest,
+                                  approved: true,
+                                  generation: s.generation,
+                                },
                               );
                               await load();
                               setPreview({
+                                generation: s.generation,
                                 id: s.id,
                                 path,
                                 digest: f.digest!,
@@ -380,6 +545,7 @@ export function Sources({
                             await request("/" + s.id + "/import", {
                               path,
                               digest: preview.digest,
+                              generation: preview.generation,
                               first,
                               last,
                               approved: true,

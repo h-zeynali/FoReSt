@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./context.css";
+import { words } from "./sources";
 
 export const labels = {
   context: "Knowledge & context",
@@ -178,6 +179,8 @@ export function ContextDesk({
             <time>{date(src.created_at)}</time>
             {src.origin !== "quick_capture" && (
               <p className="locator" dir="auto">
+                {words.historical}
+                <br />
                 {src.origin}
               </p>
             )}

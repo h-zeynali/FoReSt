@@ -1,3 +1,3 @@
-# Active task: PR-004 review
+# Active task: PR-005 review
 
-Validate [source registration and controlled scans](../docs/source-registry.md) against AC-12 and AC-13. Check denied operations, partial checkpoints, stale excerpt handling and source references in knowledge. Await explicit approval before merging.
+Review the [lifecycle walkthrough](../docs/source-registry.md#lifecycle-walkthrough), especially disabled access from stale tabs, scope changes and duplicate evidence after a confirmed move. Await explicit merge approval.

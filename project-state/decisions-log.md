@@ -40,3 +40,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## PR-004 scope and assumptions
 
 2027-01-01 | Owner approved merging #7 and implementing PR-004. Treat Obsidian as a local Markdown folder, opt into recursion and support bounded UTF-8 previews. Compare content fingerprints with the previous checkpoint and flag possible moves. Keep imported line ranges as explicit immutable captures to reuse knowledge approval. Assume trusted small local folders. No automatic knowledge changes or PR-004 merge.
+
+## PR-005 scope and assumptions
+
+2027-01-01 | Owner approved merging #8 and implementing source lifecycle management. Use reversible archive and disabled restoration to avoid destructive removal or implicit access. Treat a root or recursion edit as a new scope because path and digest alone cannot prove continuity. Keep old evidence immutable. Limit explicit move linking to verified same-scope candidates. No approval to merge PR-005.
