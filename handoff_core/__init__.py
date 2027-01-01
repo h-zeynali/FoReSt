@@ -2,5 +2,13 @@
 
 from .handoff import prepare_handoff
 from .models import Criterion, Evidence, Scope, Target
+from .prompt import render_health_prompt
 
-__all__ = ["Criterion", "Evidence", "Scope", "Target", "prepare_handoff"]
+__all__ = [
+    "Criterion",
+    "Evidence",
+    "Scope",
+    "Target",
+    "prepare_handoff",
+    "render_health_prompt",
+]

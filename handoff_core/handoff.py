@@ -46,14 +46,14 @@ def prepare_handoff(scope: Scope, evidence: Iterable[Evidence]) -> Draft:
             continue
         if item.id not in scope.allowed:
             continue
+        if item.criterion is not None and item.criterion not in criteria:
+            continue
         if item.target.revision != target.revision:
             older.add(item.id)
             continue
         if item.id in seen:
             raise ValueError("Ambiguous evidence at the reviewed revision")
         seen.add(item.id)
-        if item.criterion is not None and item.criterion not in criteria:
-            continue
         if (
             item.section not in SECTIONS
             or not item.text.strip()
