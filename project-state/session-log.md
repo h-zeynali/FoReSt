@@ -41,3 +41,7 @@ Merged the verified PR #7 Git head into main using Git when API requests timed o
 ## 2027-01-01 | Codex | PR-004 verification
 
 Confirmed #7 merged and [#8](https://github.com/h-zeynali/FoReSt/pull/8) open. Local Windows Prettier verification exposed CRLF checkout drift despite passing Linux CI. Added repository-local line ending rules. Prettier, build, Ruff and all 11 tests passed after normalization. No change to global Git settings. Next: review #8, do not merge without approval.
+
+## 2027-01-01 | Codex | PR-005
+
+Merged [#8](https://github.com/h-zeynali/FoReSt/pull/8) at 358151f and verified local and remote main. Implemented the [journal](change-journal.md) changes on feat/source-lifecycle. Locked dependencies, Prettier, build, Ruff checks and 13 pytest tests including Chrome passed on Windows using temporary sources. Existing Starlette transport deprecation warning remains. Review PR-005 and await explicit merge approval.

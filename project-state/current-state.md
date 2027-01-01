@@ -1,5 +1,5 @@
 # Current state
 
-PR #7 was merged into main at `a8ce77e`. Local and remote main matched. The [PR-004 feature](../docs/source-registry.md) is on `feat/source-registry`. Verify review status before assuming integration.
+PR #8 merged at `358151f`. Local and remote main matched. [Source lifecycle](../docs/source-registry.md) is on `feat/source-lifecycle`. Check GitHub for review status before integration.
 
-Single-user, trusted local folders only. No external writes or automated scans. Knowledge requires independent confirmation.
+Trusted local folders and one user only. Historical captures stay visible even when reads are suspended. No automatic scans or writes to sources.

@@ -32,4 +32,4 @@ $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect eleven passing tests including [knowledge and context](knowledge-context.md).
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect 13 passing tests including [source lifecycle](source-registry.md) and [knowledge and context](knowledge-context.md).

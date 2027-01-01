@@ -50,3 +50,9 @@ Merged [#2](https://github.com/h-zeynali/FoReSt/pull/2) at `c0459d2`, [#3](https
 ## PR-004 verification
 
 Added .gitattributes to keep formatted web inputs at LF on checkout, including Windows with core.autocrlf enabled. Updated verification records. No application behavior changes.
+
+## PR-005 | Source lifecycle
+
+- 3fcc35b: sources.py and tests/test_sources.py cover access state, old registry compatibility, checkpoint invalidation and verified move links.
+- ec4bfa6: web/sources.tsx, sources.css, main.tsx, context.tsx and tests/test_browser.py cover action review, evidence labels and browser validation.
+- README, source and test guides, project-state records. The PR exceeds the usual size target to deliver access enforcement and browser controls together, split into independently reviewable commits.

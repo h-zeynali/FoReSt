@@ -1,4 +1,4 @@
-# PR-004: Source Registry and controlled local access
+# Source Registry and lifecycle (PR-004 and PR-005)
 
 Use the [local setup](quick-capture.md). Stop any old server before testing. From the repository root in PowerShell, create isolated synthetic data and rebuild:
 
@@ -24,9 +24,25 @@ Open http://127.0.0.1:8000. Reuse the printed Notes path and the same terminal f
 5. With a preview open, edit the synthetic file in another editor. Approve excerpt. A stale version must be refused. Review and approve a fresh scan for Changed. Rename the file without changing bytes and rescan for Missing and a possible move. No automatic relinking occurs. The original captured evidence remains available.
 6. Restart with the same data directory. Verify the registry, decisions and checkpoint are present without scanning. Rename the whole folder and approve another scan. Expect a failed scan and retained prior results. Partial scans keep the last successful file checkpoint for unreadable paths.
 
+## Lifecycle walkthrough
+
+Start after step 4 above. Each action opens a local review. Cancel discards the draft. Approve change records the operation in Activity log.
+
+1. Edit source and change Pilot to Flight test. The checkpoint and linked capture count remain. Import line 2 again and check that only one capture exists with its original locator.
+2. Rename pilot.md to flight.md in the file manager. Approve a scan. Check the Missing entry, select Confirm move and inspect both names. The server checks absence and hashes the destination again on approval. The new row inherits linked captures. The saved excerpt still cites pilot.md. Try restoring the old file before confirmation to see refusal.
+3. Keep a preview open in a second tab. Disable the source in the first. Scans and new reads disappear. Approving an excerpt in the stale tab must fail. Reload to see the current state. Already displayed text cannot be recalled.
+4. Archive source and restart the server. Restore disabled leaves access blocked. Enable permits scan review only. Approve a fresh scan to read again. No action changes the files on disk.
+5. Edit the folder path to another absolute test directory or toggle Include subfolders. Expect no checkpoint until a new approved scan. Even identical files under a new scope start separate histories. Existing excerpts and knowledge remain available as historical evidence.
+
+### API contract
+
+POST /api/sources/{id}/lifecycle requires the current registry generation, approved=true and an action. Use edit with full settings (same kind), disable, enable, archive, restore or move with previous and target relative keys from a scan suggestion. Active and disabled registrations can be edited or archived. Only active registrations can confirm moves. Archived registrations can only be restored to disabled.
+
+Every lifecycle change or scan decision advances generation. Preview and import now also require generation alongside digest. Reload the registry after a 409 and review again. Failed scans retain historical checkpoints but suspend reads. Previous registrations load as active. Legacy references remain valid. Within one scope, only new matching paths become move candidates. Suggestions survive unchanged scans. Review duplicate content carefully before linking. No cross-registration matching or automatic relinking.
+
 ## Boundaries
 
-- One local user on a trusted machine. The browser sends the absolute server path. Use small trusted local folders only. Do not select sensitive, shared, remotely mounted or concurrently reorganized trees. No account protection or encryption. Registration is persistent. Editing and removing registrations are not implemented.
+- One local user on a trusted machine. The browser sends the absolute server path. Use small trusted local folders only. Do not select sensitive, shared, remotely mounted or concurrently reorganized trees. No account protection or encryption. Registration is persistent. Archive retains local history. Permanent deletion is outside this scope.
 - Obsidian is a read-only Markdown folder adapter. No plugin, sync, writes or automatic migration. Only .md files up to 512 KiB each. Dot entries, links, reparse points and multiply linked files are excluded. Recursive scope is opt-in. Markdown is displayed as plain UTF-8 text with optional BOM. No HTML execution or embedded resource fetch.
 - An approved scan enumerates the scope and hashes all eligible files on each pass. The delta is incremental, the disk reads are not. Scans are synchronous. SQLite writes can contend during long scans. Paths, timestamps, sizes, digests and operation history are local. Failed checks never replace successful evidence. A move suggestion is a fingerprint match, not proof.
 - Read note and Approve excerpt each re-read the file and verify its recorded digest. Excerpts retain original line endings, up to 50,000 characters, with a one-based inclusive range. Identical scope, revision and range reuse the prior capture. A changed file never updates knowledge, packs or existing captures. Review linked captures manually.
