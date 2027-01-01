@@ -11,7 +11,7 @@ Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to
 - [Tasks and commitments](docs/tasks.md) lets you turn a capture into one or more reviewed tasks, link supporting captures and track due dates and history.
 - [Knowledge and Context Core](docs/knowledge-context.md) links captures to reviewed items and compares immutable activity packs.
 - [Sources](docs/source-registry.md) supports read-only Markdown and Obsidian folders, access changes and confirmed file moves.
-- [Sessions](docs/activity-sessions.md) lets you pause, switch and recover the exact next action and pinned evidence.
+- [Sessions](docs/activity-sessions.md) lets you [review interruptions](docs/activity-sessions.md#review-an-interruption), pause and recover the exact next action and pinned evidence.
 - [Manual AI Request Desk](docs/manual-ai-desk.md) lets you review a saved version, approve a separate prompt, copy the material and reopen pasted replies.
 - [Review a response](docs/manual-ai-desk.md#review-an-addition) to accept a sourced proposal or open question without modifying existing packs.
 - [Select context](docs/context-selection.md) ranks evidence for a question and lets you add reviewed quotations, checkpoint fields, version changes and [excerpts from earlier exchanges](docs/context-selection.md#quote-an-earlier-exchange) before manual copy.

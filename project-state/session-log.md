@@ -77,3 +77,7 @@ Confirmed #17 merged at 9190931, local and remote main matched the approved tree
 ## 2027-01-01 | Codex | Task and Commitment Management
 
 Merged approved #18 as 165beaf. Verified local main, remote main, the approved tree and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53174621700). See [journal](change-journal.md) for branch commits. Build, Prettier, Ruff and all 34 tests passed locally on Windows with Chrome. Inspected RTL task creation at 390px. Existing Starlette test client deprecation warning remains. Review AC-04 and await explicit merge approval.
+
+## 2027-01-01 | Codex | Activity Switching and Interruption Management
+
+Merged approved #19 as f91d4d7. Verified local and remote main, the approved tree and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53177818711). See [journal](change-journal.md) for branch commits. Corrected the packet fixture to include a pinned version. All 38 tests passed on Windows with Chrome, including 390px RTL, along with build, Prettier and Ruff. Existing Starlette test client deprecation warning remains. Review AC-05 and await explicit merge approval.

@@ -84,3 +84,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## Task and Commitment Management
 
 2027-01-01 | Owner approved merging #18 and implementing AC-04. Treat a commitment as an explicit flag on a local task. A confirmed project label may prefill a draft. It is editable and creates no project entity. Due dates are optional calendar days, never inferred from timing notes. Batches require one explicit approval after review and commit atomically. Append capture links and revisions under stable task IDs to preserve provenance. Classification, priority, session changes and external work items remain independent.
+
+## Activity Switching and Interruption Management
+
+2027-01-01 | Owner approved merging #19 and implementing AC-05. Keep task approval, activity priority and switching independent. Use an exact activity name and an editable destination because project labels are not identities. Start with [explicit rules](../docs/workflows/activity-resume-workflow.md#interruption-review) so each suggestion has a reason. Assume one local user and the server's calendar for comparisons and future review dates. Scheduling is a local list only. Commit the outgoing packet, incoming session and decision together because separate writes could strand the user after a failed start.
