@@ -40,3 +40,9 @@ Merged [#2](https://github.com/h-zeynali/FoReSt/pull/2) at `c0459d2`, [#3](https
 - ab5fe0e: knowledge.py, forest.py, tests/test_knowledge.py and CI. Transactional knowledge history, approved pack builds and regression checks.
 - f936fad: web/context.tsx, web/context.css, web/main.tsx and tests/test_browser.py. Review, provenance and version comparison. The larger UI diff keeps a complete testable workflow together, including formatting the original capture view inside navigation.
 - Documentation: README, both feature guides and six state records.
+
+## PR-004: Source Registry
+
+- b3b8fe9: sources.py, forest.py, CI and tests/test_sources.py. Registry, scan decisions, file checkpoints, controlled preview and excerpt import.
+- c13eb59: web/sources.tsx, web/sources.css, main and context views, tests/test_browser.py. Read-only workflow and provenance. The two commits keep API and UI review separate while testing the complete path.
+- Documentation: README, local setup, source guide and shared state records.

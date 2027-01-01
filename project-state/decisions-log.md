@@ -36,3 +36,7 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## PR-003 scope and assumptions
 
 2027-01-01 | Owner approved merging #6 and implementing PR-003 only. Use immutable native capture IDs and revision references for local activity recovery (bounded OQ-04). External evidence retention remains open. Activity names define exact scopes. Revise by appending and archive without deleting. One activity and one source per item keep the first relationship model reviewable. Reject stale builds rather than refreshing the approved scope.
+
+## PR-004 scope and assumptions
+
+2027-01-01 | Owner approved merging #7 and implementing PR-004. Treat Obsidian as a local Markdown folder, opt into recursion and support bounded UTF-8 previews. Compare content fingerprints with the previous checkpoint and flag possible moves. Keep imported line ranges as explicit immutable captures to reuse knowledge approval. Assume trusted small local folders. No automatic knowledge changes or PR-004 merge.

@@ -1,4 +1,4 @@
 # Next steps
 
-1. Check review feedback and CI for `feat/knowledge-context-core`. Use the pilot and a separate demo directory. Leave PR-003 open pending explicit merge approval.
-2. Proposed next task after integration: read-only local Markdown source registration with explicit scoped scan proposals and checkpoint handling. Verify rejected scans do no work before adding Obsidian support.
+1. Check PR-004 feedback and CI. Run the synthetic vault walkthrough. Do not merge without explicit owner approval.
+2. Proposed next step after integration: review source lifecycle controls for editing paths, disabling sources and retaining historical evidence. Then extend activity sessions and Resume Packets per the roadmap.

@@ -1,3 +1,3 @@
-# Active task: PR-003 review
+# Active task: PR-004 review
 
-Verify [AC-07 and AC-08](../docs/requirements/acceptance-criteria.md) using the [pilot walkthrough](../docs/knowledge-context.md). Check source links, explicit approvals, activity isolation, revision history and version comparison. Owner approval is required before merge.
+Validate [source registration and controlled scans](../docs/source-registry.md) against AC-12 and AC-13. Check denied operations, partial checkpoints, stale excerpt handling and source references in knowledge. Await explicit approval before merging.
