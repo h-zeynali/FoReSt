@@ -32,3 +32,7 @@ Use client-generated submission IDs for OQ-10 retries in this slice. Edits start
 | OQ-10 | Repeated submission or separate intentional capture | Preserve originals. Validate retry behavior before deduplicating across channels. |
 
 Record future decisions with date, owner, rationale and links to superseded records.
+
+## PR-003 scope and assumptions
+
+2027-01-01 | Owner approved merging #6 and implementing PR-003 only. Use immutable native capture IDs and revision references for local activity recovery (bounded OQ-04). External evidence retention remains open. Activity names define exact scopes. Revise by appending and archive without deleting. One activity and one source per item keep the first relationship model reviewable. Reject stale builds rather than refreshing the approved scope.

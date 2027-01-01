@@ -6,7 +6,7 @@ Return to an activity, see what changed, inspect the evidence and decide what to
 
 ## Product and development guide
 
-PR-002 implements local Quick Capture and a durable inbox. Follow the [setup, examples and test guide](docs/quick-capture.md). Activity switching, AI, indexing and connectors are future work.
+Use [Knowledge and Context Core](docs/knowledge-context.md) to link local captures to reviewed items and compare immutable activity packs. PR-002 provides Quick Capture and the durable inbox. Follow the [setup, examples and test guide](docs/quick-capture.md). Activity switching, AI, indexing and connectors are future work.
 
 Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
 

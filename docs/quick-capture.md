@@ -1,6 +1,6 @@
 # Run and test Quick Capture
 
-Use a trusted single-user machine. From the repository root on the PR-002 branch, install with uv, Node 24 and pnpm 11.25.0. Initial package downloads need network access. The Python pin selects 3.13.
+Use a trusted single-user machine. From the repository root on the current feature branch, install with uv, Node 24 and pnpm 11.25.0. Initial package downloads need network access. The Python pin selects 3.13.
 
 ```powershell
 uv sync --locked
@@ -25,11 +25,11 @@ Default storage is ~/.forest/inbox.sqlite3. To isolate test records set `$env:FO
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py tests
-uv run --locked ruff format --check forest.py tests
+uv run --locked ruff check forest.py knowledge.py tests
+uv run --locked ruff format --check forest.py knowledge.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q
 ```
 
-Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect four passing tests.
+Use installed Chrome as above or leave FOREST_BROWSER unset after running `uv run playwright install chromium`. Tests use temporary directories, lock SQLite, simulate loss of a successful response and restart both browser and server. Expect six passing tests including [knowledge and context](knowledge-context.md).
