@@ -1,5 +1,6 @@
 """Local approvals and pasted replies. Pack members stay in the context store."""
 
+import json
 from contextlib import closing
 from datetime import UTC, datetime
 from uuid import UUID
@@ -7,16 +8,14 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
-from assembly import Preview, assemble, has_table
+from assembly import Options, Preview, RequestText, assemble, has_table
 
 
-class ManualRequest(BaseModel):
+class ManualRequest(RequestText):
     id: UUID
-    pack: int = Field(strict=True, gt=0, le=2**63 - 1)
-    prompt: str = Field(max_length=50000)
-    provider: str | None = Field(default=None, max_length=120)
-    model: str | None = Field(default=None, max_length=120)
     approved: StrictBool
+    selection: Options | None = None
+    stamp: str | None = None
 
 
 class Reply(BaseModel):
@@ -31,7 +30,7 @@ def router(connect):
     def preview(item: Preview):
         with closing(connect()) as db:
             db.execute("BEGIN")
-            return assemble(db, item)
+            return assemble(db, item, item.selection)
 
     @api.get("")
     def history():
@@ -43,6 +42,11 @@ def router(connect):
                 row["id"]: dict(row, responses=[])
                 for row in db.execute("SELECT * FROM ai_requests ORDER BY rowid DESC")
             }
+            if has_table(db, "ai_assemblies"):
+                for row in db.execute("SELECT * FROM ai_assemblies"):
+                    requests[row["request_id"]]["assembly"] = json.loads(
+                        row["snapshot"]
+                    )
             for row in db.execute("SELECT * FROM ai_responses ORDER BY rowid"):
                 requests[row["request_id"]]["responses"].append(dict(row))
             return list(requests.values())
@@ -67,7 +71,7 @@ def router(connect):
                 id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES ai_requests(id),
                 text TEXT NOT NULL, received_at TEXT NOT NULL)""")
             values = (str(item.id), item.pack, item.prompt, item.provider, item.model)
-            db.execute(
+            created = db.execute(
                 """INSERT INTO ai_requests(id,pack,prompt,provider,model,approved_at)
                 VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING""",
                 (*values, datetime.now(UTC).isoformat()),
@@ -78,11 +82,47 @@ def router(connect):
             if any(
                 row[key] != value
                 for key, value in item.model_dump(
-                    mode="json", exclude={"approved"}
+                    mode="json", exclude={"approved", "selection", "stamp"}
                 ).items()
             ):
                 raise HTTPException(409, "request_conflict")
-            return dict(row)
+            saved = dict(row)
+            if created.rowcount == 0:
+                existing = (
+                    has_table(db, "ai_assemblies")
+                    and db.execute(
+                        "SELECT snapshot FROM ai_assemblies WHERE request_id=?",
+                        (str(item.id),),
+                    ).fetchone()
+                )
+                if existing:
+                    snapshot = json.loads(existing["snapshot"])
+                    if (
+                        not item.selection
+                        or item.stamp != snapshot["stamp"]
+                        or item.selection.model_dump()
+                        != snapshot["manifest"]["options"]
+                    ):
+                        raise HTTPException(409, "request_conflict")
+                    saved["assembly"] = snapshot
+                    return saved
+                if item.selection or item.stamp is not None:
+                    raise HTTPException(409, "request_conflict")
+            if item.selection:
+                snapshot = assemble(db, item, item.selection)
+                if snapshot["blocked"] or item.stamp != snapshot["stamp"]:
+                    raise HTTPException(409, "review_again")
+                db.execute("""CREATE TABLE IF NOT EXISTS ai_assemblies(
+                    request_id TEXT PRIMARY KEY REFERENCES ai_requests(id),
+                    snapshot TEXT NOT NULL)""")
+                db.execute(
+                    "INSERT INTO ai_assemblies VALUES(?,?)",
+                    (str(item.id), json.dumps(snapshot, ensure_ascii=False)),
+                )
+                saved["assembly"] = snapshot
+            elif item.stamp is not None:
+                raise HTTPException(422, "selection_required")
+            return saved
 
     @api.post("/{request_id}/responses")
     def respond(request_id: UUID, item: Reply):

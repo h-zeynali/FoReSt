@@ -45,12 +45,15 @@ class Options(Selection):
     quotes: list[Quote] = Field(default_factory=list)
 
 
-class Preview(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class RequestText(BaseModel):
     pack: RecordId
     prompt: str = Field(max_length=50000)
     provider: str | None = Field(default=None, max_length=120)
     model: str | None = Field(default=None, max_length=120)
+
+
+class Preview(RequestText):
+    model_config = ConfigDict(extra="forbid")
     selection: Options
 
 
@@ -176,8 +179,7 @@ def excerpts(db, members, options):
     return rendered
 
 
-def assemble(db, draft: Preview):
-    options = draft.selection
+def assemble(db, draft: RequestText, options: Options):
     pack, members = read_pack(db, draft.pack)
     quotes = excerpts(db, members, options)
     choices = options.model_copy(

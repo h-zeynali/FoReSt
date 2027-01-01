@@ -20,10 +20,10 @@ class Selection(BaseModel):
     purpose: Literal["question", "resume", "compare"] = "question"
     terms: str | None = Field(default=None, max_length=50000)
     coverage: Literal["minimal", "standard", "comprehensive"] = "standard"
-    include: list[RecordId] = []
-    pin: list[RecordId] = []
-    exclude: list[RecordId] = []
-    competing: list[RecordId] = []
+    include: list[RecordId] = Field(default_factory=list)
+    pin: list[RecordId] = Field(default_factory=list)
+    exclude: list[RecordId] = Field(default_factory=list)
+    competing: list[RecordId] = Field(default_factory=list)
 
 
 def tokens(text):
@@ -39,6 +39,7 @@ def rank(members, prompt, options: Selection):
     """Return one decision per revision. Only matches and explicit picks seed expansion."""
     terms = tokens(prompt if options.terms is None else options.terms)
     phrase = " ".join(terms)
+    keywords = set(terms)
     pins = set(options.pin)
     excluded = set(options.exclude)
     required = pins | set(options.include) | set(options.competing)
@@ -48,7 +49,7 @@ def rank(members, prompt, options: Selection):
     ordered = []
     for rev, item in members.items():
         words = tokens(item["text"])
-        matches = sorted(set(terms).intersection(words))
+        matches = sorted(keywords.intersection(words))
         exact = bool(phrase and f" {phrase} " in f" {' '.join(words)} ")
         preferred = item["kind"] in PREFER[options.purpose]
         priority = (rev not in pins, not exact, -len(matches), not preferred, rev)
