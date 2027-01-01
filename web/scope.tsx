@@ -45,7 +45,7 @@ const t = {
 type Counts = Record<keyof typeof t.labels, number>;
 const path = "/api/activity-scope";
 
-function enter(id: string) {
+export function enter(id: string) {
   if (id === projectId || !window.confirm(t.confirm)) return;
   const url = new URL(location.href);
   if (id) url.searchParams.set("project", id);
