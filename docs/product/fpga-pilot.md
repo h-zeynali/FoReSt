@@ -17,3 +17,7 @@ Ask for a pack to resume the PC receiver design. Expect H1 for scope and respons
 Recommend confirming the hardware boundary with the PL team, then agreeing on command, ACK, result and diagnostic messages. Candidate follow-ups are a PS simulator, PC receiver and Windows/Linux tests that isolate PC and PL faults. None is a FoReSt implementation task.
 
 Add a synthetic later decision choosing a transport. Rebuild under explicit approval. The new pack must cite the new decision and show the delta. The old pack must still show H5 as a proposal.
+
+## Proposed question-specific review
+
+Use the [worked comparison](../plans/context-selection-assembly.md#worked-review) to test whether a focused question changes which records appear first. Verify that H2 retains its measurement limits and H4 and H5 retain their proposal status. Run the existing full recovery example separately to check coverage.

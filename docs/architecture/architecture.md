@@ -30,6 +30,10 @@ Route user intent through [logical components](component-design.md). An approved
 
 Keep adapters outside the core. A disabled adapter leaves existing references visible with unavailable evidence clearly marked. Allow a future secure sync adapter to propose scoped changes without requiring an account for local use.
 
+### Proposed request assembly
+
+Within the existing monolith, [selection and assembly](../plans/context-selection-assembly.md) read immutable local inputs on demand. The browser presents reasons, exclusions and exact output. The server verifies eligible references and approved text before appending request history. Selection needs no new index or provider. Later source operations keep their separate approval boundary.
+
 ## OPEN — deployment and security
 
 [OQ-01 through OQ-08](../../project-state/decisions-log.md) cover frameworks, persistence, retention, search, integration and synchronization. Evaluate browser session protection, credential store, encryption, backup, deletion and redaction before using real private data. Remote access needs a separate authorization and security review.

@@ -23,4 +23,6 @@ The same individual may act as a project contributor, a manager reviewing eviden
 
 **CONFIRMED** — Preserve originals and user control. FoReSt adds cross-source context. It does not replace professional work-item ownership, require Obsidian, grade people autonomously or act as an unattended AI agent.
 
+**PROPOSED** — For UC-07, [select evidence for the question](../plans/context-selection-assembly.md) and explain each inclusion. UC-01 can contribute selected saved checkpoint fields when the user chooses them.
+
 **PROPOSED** — Deliver [capture and recovery first](../plans/roadmap.md). Measure progress through [observable scenarios](../requirements/acceptance-criteria.md). **DEFERRED** — advanced ranking, additional integrations and device synchronization.

@@ -32,3 +32,16 @@ Example: a meeting pack includes a decision and an unresolved question. After a 
 ## OPEN — questions
 
 [OQ-03 and OQ-04](../../project-state/decisions-log.md) cover canonical views and snapshot fidelity. Immutability is required. The amount of evidence retained is undecided.
+
+## Proposed request assembly
+
+A [request assembly](../plans/context-selection-assembly.md#reproducibility-and-failure) records the exact material chosen for one purpose. A pack can support many requests. The base pack stays complete, and a session checkpoint retains its own sequence and optional pinned version.
+
+| Record | What it preserves |
+| --- | --- |
+| Preview | Transient purpose, terms, version, optional comparison, candidate reasons, omissions, selections and budget |
+| Approved manifest | Ordered revision IDs, linked capture ranges, explicit checkpoint sequence and fields, aliases, rule and renderer versions, reviewed choices and size |
+| Manual request | Immutable assembly text, separate prompt, exact copy payload, optional provider/model and approval time. Store the payload once with boundaries for its sections |
+| Response | Existing request identity, receipt time and original answer. Prior replies need separate selection before reuse |
+
+A manifest is optional for historical whole-pack requests. Reopening one must never add newer evidence. A failed approval cannot leave a partial manifest. Evaluate local storage and retention under OQ-04 and OQ-07 before implementing persistence.

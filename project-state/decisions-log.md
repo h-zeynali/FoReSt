@@ -48,3 +48,9 @@ Record future decisions with date, owner, rationale and links to superseded reco
 ## PR-006 scope and assumptions
 
 2027-01-01 | Owner approved merging #9 and implementing sessions. One active activity per local database. Use explicit save and pause before a separate start or resume so a failed checkpoint cannot displace current work. Last saved state survives shutdown. Exact names follow the context core. Packs are optional to allow work without prior knowledge. Resume copies the original pause even if more evidence exists. Priority automation and absence analysis remain outside this slice.
+
+## Manual desk and context selection
+
+2027-01-01 | **CONFIRMED** — The owner approved [#11](https://github.com/h-zeynali/FoReSt/pull/11) and requested [Context Selection & Assembly](../docs/plans/context-selection-assembly.md) as the next design priority. Implementation requires a further owner decision. The merged manual desk uses immutable pack IDs, separate local approval and copy actions, and request-scoped response history. Saving a response grants no knowledge approval.
+
+**PROPOSED** — The owner found the reviewed material insufficient. Whole-pack copying preserves revisions but a local UUID cannot explain a source to an external reader. Start with inspectable lexical selection, optional quoted evidence and a frozen request record. Evaluate replay fidelity versus duplicated local text (OQ-04, OQ-07), lexical misses before considering indexing (OQ-05) and approval invalidation after edits (OQ-08). Presets and prior exchange reuse await review.

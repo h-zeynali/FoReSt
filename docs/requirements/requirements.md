@@ -44,6 +44,8 @@ Use [UC-01 through UC-08](../product/product-vision.md) for intent and [acceptan
 
 ## PROPOSED — design
 
+The [Context Selection & Assembly plan](../plans/context-selection-assembly.md) applies RET-01, CTX-01 and KB-01 to one selected activity version. AI-01 to AI-03 and HIST-01 govern preview, explicit approval and replay. [AC-21 to AC-26](acceptance-criteria.md#proposed-context-selection-and-assembly) test the proposal, including I18N-02 to I18N-05 and scope isolation.
+
 See [architecture](../architecture/architecture.md) for boundaries and [workflows](../workflows/context-refresh-workflow.md) for approval behavior.
 
 ## OPEN — decisions

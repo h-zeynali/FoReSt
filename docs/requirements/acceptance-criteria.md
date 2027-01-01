@@ -24,3 +24,16 @@
 | AC-18 | Advance two weeks after pausing A. Add a request, changed decision, stale source and overdue commitment. | Recovery separates prior state from changes, risks, unknowns and an explained re-entry suggestion. No silent refresh or reprioritization. |
 | AC-19 | Disable Internet access and launch the browser UI with its local server. Simulate a save failure. | UI assets load locally. No outbound traffic. Unsaved input remains available, no false success appears and explicit retry saves once. |
 | AC-20 | Request person or strategy context with a conflicting observation and a same-name candidate. | Evidence, assumptions and unresolved identity remain distinct. No automatic judgment, profile merge or destructive replacement. |
+
+## Proposed Context Selection and Assembly
+
+These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [proposed design](../plans/context-selection-assembly.md). They describe future behavior. Use synthetic data and a recording clipboard.
+
+| ID | Exercise | Observable result |
+| --- | --- | --- |
+| AC-21 | Run the [pilot comparison](../plans/context-selection-assembly.md#worked-review) twice offline with fixed terms and version. Then ask for an absent term and repeat in a second activity with the same keywords. | H2, H4 and H5 win their respective queries. Order, reasons and preview repeat. Unknown terms show a gap. No unrelated activity enters the output. |
+| AC-22 | Pin a decision, exclude another match, select one line from a shared capture and one field from a later checkpoint. Try a foreign revision and an out-of-range line. | Only reviewed text and aliases appear. Show time and version mismatch. Reject invalid references. No source reads, path leaks or background work. |
+| AC-23 | Switch presets and set a limit one character below the required text. Include duplicate references, distinct sources with equal wording and a conflicting proposal. | Show size and omissions. Required overflow blocks approval. Each repeated reference is quoted once. Keep independent evidence, uncertainties and proposal labels. |
+| AC-24 | Mix Persian joiners, Arabic letter variants, combining marks, C++ and 10G. Toggle RTL and locale. Edit terms and inspect the preview by keyboard. | Matching uses derived keys. Original text, punctuation and copy order survive. Show why each result qualified. |
+| AC-25 | Cancel, edit the prompt, simulate denied evidence before approval, lose a successful save response and retry. Restart with newer knowledge, then reopen a pre-selection request. | Cancellation leaves no record. Changed or denied material needs review. Retry saves once. Each history entry reproduces its original material. Only explicit copy writes the clipboard. No app transmission or knowledge edits. |
+| AC-26 | In the deferred history scope, select one earlier response and change accounts. | Only the chosen excerpt appears with provenance and an unverified label. The original request retains its responses. |

@@ -19,8 +19,10 @@ All components respect [operation approvals](../workflows/context-refresh-workfl
 | Knowledge and provenance | Approved changes to items, relationships and evidence links | Preserve conflicting claims |
 | Retrieval | Subject, scope and filters to ordered candidate references | Work without semantic search |
 | Context Builder and versioning | Selected evidence and rules to immutable pack and delta | No model calls |
+| [Context selection](../plans/context-selection-assembly.md#selection-rules) | Purpose, terms, pack version and user choices to ordered candidates with reasons | Validate scope before matching. Read existing records only |
+| [Request assembly](../plans/context-selection-assembly.md#assembly-and-size) | Reviewed selections to cited text, size, omissions and reproducible manifest | Reject required overflow. Preserve the underlying pack |
 | Session management | Activity and selected version to current working context | Never edit a frozen version |
-| AI request management | Pack reference and prompt to request history and linked responses | Manual mode needs no API |
+| AI request management | Pack reference, optional approved assembly and separate prompt to history and linked responses | Manual mode needs no API |
 | Provider adapters | Explicitly approved payload to integrated result | No automatic retry |
 | Operational storage | Persist identifiers, links, job state, approvals, pack metadata and AI history | No blanket ingestion of originals |
 | Presentation and localization | Resource keys, content, direction and locale to user views | Keep display changes out of source data |

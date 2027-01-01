@@ -27,3 +27,7 @@ Open http://127.0.0.1:8000. Reuse this directory on restart. The local SQLite da
 - POST /api/ai-desk records an explicitly approved manual request. Copy is a separate user action so clipboard denial cannot lose the request. Approval time records local intent. External submission remains unknown. Provider and model are optional labels. Editing a new draft requires fresh approval.
 - POST /api/ai-desk/{request_id}/responses appends a receipt. GET /api/ai-desk reopens the history. Retrying an unchanged save reuses its UUID. Conflicting reuse is rejected. Intentional new submissions may have identical content. Prompts and responses allow 50,000 Unicode code points each. Only saved records survive closing the desk. Reopen to see changes from other tabs.
 - Run `pnpm build`, then `uv run --locked pytest -q tests/test_ai_desk.py tests/test_ai_desk_browser.py` with Playwright Chromium installed or `$env:FOREST_BROWSER = "msedge"` for installed Edge. The browser test substitutes a recording clipboard and checks for external traffic.
+
+## How much context is included?
+
+Today, changing the question leaves the selected version's membership intact. The preview copies each saved statement and its local capture ID. Check the original under Knowledge & context when a statement lacks background. Session fields, capture excerpts and earlier replies require separate review in the [proposed selection workflow](plans/context-selection-assembly.md#review-journey).
