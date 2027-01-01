@@ -1,0 +1,37 @@
+.sessions .box {
+  padding: 20px;
+}
+.sessions textarea {
+  min-height: 78px;
+}
+.packet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 0 18px;
+}
+.packet-grid label:last-child {
+  grid-column: 1/-1;
+}
+.sessions article .save,
+.sessions small {
+  display: block;
+  margin-top: 12px;
+}
+.focus-line {
+  background: #e4eedf;
+  color: #194e40;
+  text-align: start;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+.sessions h2,
+.sessions button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.sessions article p:first-of-type {
+  border-inline-start: 3px solid #47745b;
+  padding-inline-start: 12px;
+}
