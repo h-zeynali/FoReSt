@@ -8,27 +8,27 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "b7395dde2b533de77fd6a773a49936769f57cc97",
+    "commit": "5b88d634156f631fb7529f56c62f684de1d08cea",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 20,
-    "approvedHead": "0dc36e6a43803f1b8282b2e239b0b2f80740f493",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53186654505",
-    "lastIntegrated": "AC-05"
+    "mergedReview": 21,
+    "approvedHead": "b03f5c1889ab32cebb0d492bc98690d208894e92",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53189506032",
+    "lastIntegrated": "PK-DOCS"
   },
   "assignment": {
-    "id": "PK-DOCS",
-    "branch": "docs/project-knowledge-independence",
+    "id": "P1",
+    "branch": "feat/project-registry",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Align product direction, requirements, architecture, handoff and delivery plan. Documentation only.",
+    "scope": "Local project registry, name history and shared selection in navigation and task review. No automatic migration or activity remapping.",
     "dependencies": [
-      "AC-05"
+      "PK-DOCS",
+      "AC-04"
     ],
     "acceptance": [
-      "Trace PRJ-01 through PRJ-06 to AC-27 through AC-35 and P1 through P7.",
-      "Preserve existing delivery history, source authority and runtime approval boundaries.",
-      "Resolve project references and verify a successor can identify scope and next action from Git."
+      "AC-27 for navigation and tasks. Verify stable IDs, rename history and concurrent uniqueness.",
+      "Keep raw captures and legacy labels unassigned until explicit selection. Test retry, cancellation, stale reviews and RTL."
     ],
     "blockers": [],
     "pending": [
@@ -37,11 +37,10 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review ADR-006 and the proposed sequence. Verify Git for any later decisions.",
-    "candidate": "P1",
+    "action": "Review P1 and verify branch status before deciding on merge. Scope project isolation separately.",
+    "candidate": "P2",
     "implementationAuthorized": false,
     "openQuestions": [
-      "OQ-11",
       "OQ-12",
       "OQ-13"
     ]
@@ -59,6 +58,8 @@
     "next": "project-state/next-steps.md",
     "decisions": "project-state/decisions-log.md",
     "sessions": "project-state/session-log.md",
-    "changes": "project-state/change-journal.md"
+    "changes": "project-state/change-journal.md",
+    "projects": "docs/projects.md",
+    "parallelBrief": "docs/plans/parallel-handoff-brief.md"
   }
 }

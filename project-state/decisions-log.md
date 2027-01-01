@@ -30,7 +30,6 @@ Use client-generated submission IDs for OQ-10 retries in this slice. Edits start
 | OQ-08 | Individual approvals or explicitly enumerated batches for non-AI operations | Prefer narrow scopes. Bind each AI approval to one reviewed request and require renewed approval after edits. |
 | OQ-09 | Loopback only or separately authorized remote deployment | Assume one local user for offline testing. Resolve session protection, credential storage and permissions before exposing private data. |
 | OQ-10 | Repeated submission or separate intentional capture | Preserve originals. Validate retry behavior before deduplicating across channels. |
-| OQ-11 | Exact, normalized or case-insensitive project name comparison, including whitespace, aliases and archived names | Preserve original Unicode. Compare derived keys using an explicit locale-independent rule. Test collisions before selecting the policy. |
 | OQ-12 | Map legacy labels individually, in reviewed batches or leave them unresolved | Keep unassigned history readable. Require an explicit mapping and preserve old pack and request scopes. Never merge by name. |
 | OQ-13 | Versioned records, Git projections or a hybrid for project state and exchange | Pilot a small Git-tracked checkpoint for development. Evaluate privacy, concurrent writes, redaction and recovery before choosing the runtime format or sharing model. |
 
@@ -97,3 +96,9 @@ Record future decisions with date, owner, rationale and links to superseded reco
 2027-01-01 | **CONFIRMED** — Owner approved merging [#20](https://github.com/h-zeynali/FoReSt/pull/20) and directed the product to support continuity across people, teams and AI for concurrent professional and personal projects. Require stable project IDs, unique names, four linked views, explicit work scope, acceptance evidence, durable state, handoffs and read-only assessment. Development autonomy cannot authorize runtime operations.
 
 **PROPOSED** — [ADR-006](../docs/architecture/decisions/ADR-006-project-knowledge.md) complements ADR-004. Reuse local records and external references, retain one focused session across multiple active projects, and start with [P1](../docs/plans/roadmap.md#project-continuity). Keep task matching on the backlog. The [JSON pilot](project.json) is a reversible development convention. No user data migration, storage contract, deployment change or implementation is approved here.
+
+## P1 | Local project identity
+
+2027-01-01 | Owner approved merging #21 and implementing P1. OQ-11 is resolved provisionally for this slice. Compare current names under a single SQLite writer lock using NFC, case folding and collapsed whitespace. This rejects ordinary spelling collisions while preserving original text, accents, script differences and joiners. Exact comparison would permit case-only duplicates. Fuzzy matching could merge different projects. Rename retains UUID and prior names. Historical names are reusable.
+
+Add optional project ID and revision fields only on the first linked task write. Keep legacy labels as evidence without inferring identity. Project creation is independent of task approval. No automatic session migration. OQ-12 and OQ-13 remain open.

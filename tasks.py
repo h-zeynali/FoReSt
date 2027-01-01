@@ -6,13 +6,24 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    TypeAdapter,
+    field_validator,
+)
+
+from projects import require_current
 
 
 class Fields(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str = Field(max_length=300)
     project: str = Field(default="", max_length=120)
+    project_id: UUID | None = None
+    project_revision: int | None = Field(default=None, strict=True, ge=1)
     status: Literal["open", "doing", "blocked", "done"] = "open"
     commitment: StrictBool = False
     due: date | None = None
@@ -62,6 +73,12 @@ class Link(Approval):
     capture: UUID
 
 
+def project_columns(db):
+    return any(
+        r["name"] == "project_id" for r in db.execute("PRAGMA table_info(task_events)")
+    )
+
+
 def history(db):
     return [
         dict(row, commitment=bool(row["commitment"]))
@@ -101,7 +118,8 @@ def router(connect):
                 "SELECT payload FROM task_approvals WHERE id=?", (key,)
             ).fetchone()
             if saved:
-                if saved[0] != payload:
+                # Pre-registry payloads omitted the optional project identity.
+                if TypeAdapter(Create | Edit | Link).validate_json(saved[0]) != item:
                     raise HTTPException(409, "approval_conflict")
                 return history(db)
             capture = None if isinstance(item, Edit) else str(item.capture)
@@ -131,34 +149,62 @@ def router(connect):
                     fields = Fields(
                         title=current["title"],
                         project=current["project"],
+                        project_id=current["project_id"]
+                        if project_columns(db)
+                        else None,
+                        project_revision=current["project_revision"]
+                        if project_columns(db)
+                        else None,
                         status=current["status"],
                         commitment=bool(current["commitment"]),
                         due=current["due"],
                     )
                 else:
                     fields = item.fields
+                    if (
+                        project_columns(db)
+                        and current["project_id"]
+                        and "project_id" not in fields.model_fields_set
+                    ):
+                        raise HTTPException(409, "project_choice_required")
                 batch = [(task, fields)]
             now = datetime.now(UTC).isoformat()
             db.execute("INSERT INTO task_approvals VALUES(?,?)", (key, payload))
-            db.executemany(
-                """INSERT INTO task_events(task,approval,recorded,action,capture,title,project,status,commitment,due)
-                VALUES(?,?,?,?,?,?,?,?,?,?)""",
-                [
-                    (
-                        task,
-                        key,
-                        now,
-                        item.action,
-                        capture,
-                        f.title,
-                        f.project,
-                        f.status,
-                        f.commitment,
-                        f.due.isoformat() if f.due else None,
+            linked = project_columns(db)
+            for task, f in batch:
+                if bool(f.project_id) != bool(f.project_revision):
+                    raise HTTPException(422, "incomplete_project")
+                if f.project_id and not isinstance(item, Link):
+                    require_current(db, f.project_id, f.project_revision, f.project)
+                    if not linked:
+                        db.execute("ALTER TABLE task_events ADD COLUMN project_id TEXT")
+                        db.execute(
+                            "ALTER TABLE task_events ADD COLUMN project_revision INTEGER REFERENCES project_events(seq)"
+                        )
+                        linked = True
+                values = (
+                    task,
+                    key,
+                    now,
+                    item.action,
+                    capture,
+                    f.title,
+                    f.project,
+                    f.status,
+                    f.commitment,
+                    f.due.isoformat() if f.due else None,
+                )
+                columns = "task,approval,recorded,action,capture,title,project,status,commitment,due"
+                if linked:
+                    columns += ",project_id,project_revision"
+                    values += (
+                        str(f.project_id) if f.project_id else None,
+                        f.project_revision,
                     )
-                    for task, f in batch
-                ],
-            )
+                marks = ",".join("?" for _ in values)
+                db.execute(
+                    f"INSERT INTO task_events({columns}) VALUES({marks})", values
+                )
             return history(db)
 
     return api

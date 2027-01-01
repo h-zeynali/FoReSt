@@ -119,3 +119,10 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 480b6b0 updates README, product vision, the Project Knowledge Hub, requirements, acceptance checks and current task limitations. UC-09 through UC-11 map to PRJ-01 through PRJ-06 and AC-27 through AC-35.
 - 3a6b4b6 updates architecture, components, source boundaries, ADRs, models, workflows and plans. ADR-006 and P1–P7 are proposals.
 - The handoff commit updates AGENTS.md, the development handoff workflow and project-state, including a Git-versioned project.json pilot. No application code, schema, dependencies or historical PR numbering changed.
+
+## P1 | Project registry
+
+- b6c7533 adds projects.py, task references and validation, server routing and CI checks.
+- 8131582 adds web/projects.tsx and projects.css and connects the picker to tasks.tsx.
+- 42e279d adds tests/test_projects.py covering API, concurrency, retries, history and RTL.
+- Guides, roadmap, optional parallel assignment, component boundaries and shared state document AC-27 coverage. Review by commit. The change exceeds the usual size target to test both task and navigation workflows against the same registry.

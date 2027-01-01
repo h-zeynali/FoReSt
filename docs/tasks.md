@@ -14,9 +14,9 @@ Use [local setup](quick-capture.md) on a trusted machine. To test with an empty 
 
 ## Behavior and limits
 
-A commitment is a user-marked task. Project is an editable text label. A due date is an optional calendar day. The overdue filter compares unfinished tasks against the browser's local day when the view renders. Day display uses the selected locale. Task approval never infers deadlines, changes priorities, switches sessions or writes externally. Use [Review switch](activity-sessions.md#review-an-interruption) on an unfinished task for a separate decision. Reopening a completed task uses the same edit flow.
+A commitment is a user-marked task. Project can be a text label or an explicit link to a registered project. A due date is an optional calendar day. The overdue filter compares unfinished tasks against the browser's local day when the view renders. Day display uses the selected locale. Task approval never infers deadlines, changes priorities, switches sessions or writes externally. Use [Review switch](activity-sessions.md#review-an-interruption) on an unfinished task for a separate decision. Reopening a completed task uses the same edit flow.
 
-[Project identities and assignments](product/project-knowledge.md) are planned. Until then, a matching Project label neither links a project record nor isolates tasks, activities or evidence.
+Use [Choose project](projects.md) to link a stable ID or create one inline. **Unassign** clears the link in the draft. A matching text label alone cannot establish identity. Approving a project name never approves a task. Activity names still determine session and pack scope.
 
 This version targets small local collections. Records and history are plain text. Use a page reload to see another tab's changes. Links are additive. Deletion, unlinking and automatic entity matching are outside this slice. No source file is read when a stored capture is displayed.
 

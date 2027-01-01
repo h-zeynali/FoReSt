@@ -40,7 +40,7 @@ These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [propos
 
 ## Proposed project continuity checks
 
-Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects. Apply AC-17 above to FoReSt development separately. These checks describe future behavior.
+Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects. Apply AC-17 above to FoReSt development separately. [P1](../projects.md) exercises AC-27 for navigation and tasks and keeps legacy labels unassigned. Context isolation and subsequent scenarios remain planned.
 
 | ID | Exercise | Observable result |
 | --- | --- | --- |

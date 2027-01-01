@@ -1,6 +1,5 @@
-# Project Knowledge and Agent Independence
+# P1 | Project Registry and Shared Project Picker
 
-- Assignment PK-DOCS. Codex is the writing agent on docs/project-knowledge-independence from b7395dd. The owner reviews the proposal. No competing assignment was visible at the base.
-- Scope covers shared instructions, requirements, product, architecture, workflows, plans and handoff records. Runtime code, migration and implementation are excluded.
-- Accept when PRJ-01 through PRJ-06 trace to planned checks and delivery slices, software and personal examples work without chat, the checkpoint resolves, proposals remain distinct from shipped behavior and existing approvals stay intact.
-- Check Git and the branch review before continuing. If merged, retire this claim at the next authorized update. No authority to merge this change or start P1.
+Codex owns feat/project-registry from 5b88d63, including registry and task APIs, task and project UI, tests, CI, guides and shared state. Review [AC-27](../docs/projects.md) for navigation and tasks, including concurrent duplicates, restart, explicit links, stale changes and RTL. No authority to merge or implement P2.
+
+The optional [handoff assignment](../docs/plans/parallel-handoff-brief.md) is isolated to handoff_core/, tests/test_handoff_core.py and docs/plans/handoff-review-core.md. Check GitHub for actual ownership and outcomes. P1 does not consume any work from that assignment.
