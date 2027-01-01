@@ -29,6 +29,7 @@ class Choice(BaseModel):
 
 
 class Read(BaseModel):
+    generation: int
     path: str
     digest: str
     approved: StrictBool
@@ -37,6 +38,119 @@ class Read(BaseModel):
 class Import(Read):
     first: int = Field(ge=1)
     last: int = Field(ge=1)
+
+
+class Change(BaseModel):
+    generation: int
+    approved: StrictBool
+    action: Literal["edit", "disable", "enable", "archive", "restore", "move"]
+    settings: Source | None = None
+    previous: str | None = None
+    target: str | None = None
+
+
+def decode(data):
+    """PR-004 registrations and capture locators remain valid without rewriting evidence."""
+    source = json.loads(data)
+    source.setdefault("state", "active")
+    source.setdefault("needs_scan", False)
+    for path, entry in source["files"].items():
+        entry.setdefault("origins", [f"{source['name']} [{source['id']}] / {path}"])
+    return source
+
+
+def refresh_candidates(files):
+    by_digest = {}
+    for path, f in files.items():
+        if f["status"] == "new" and not f.get("linked"):
+            by_digest.setdefault(f["digest"], []).append(path)
+    for f in files.values():
+        previous = f.pop("possible", [])
+        if f["status"] == "missing":
+            candidates = set(by_digest.get(f.get("digest"), []))
+            for path in previous:
+                target = files.get(path, {})
+                if (
+                    target.get("status") == "unchanged"
+                    and target["digest"] == f.get("digest")
+                    and not target.get("linked")
+                ):
+                    candidates.add(path)
+            f["possible"] = sorted(candidates)
+
+
+def confirm_move(source, previous, target):
+    files = source["files"]
+    old = files.get(previous, {})
+    if source["needs_scan"] or target not in old.get("possible", []):
+        raise HTTPException(409, "review_again")
+    root = local_root(source["root"])
+    try:
+        # A missing ancestor must never cause a read through a substituted link.
+        try:
+            directory((root / previous).parent)
+            (root / previous).lstat()
+        except FileNotFoundError:
+            pass
+        else:
+            raise HTTPException(409, "old_path_present")
+        _, digest = contents(root / target)
+    except OSError:
+        raise HTTPException(409, "review_again")
+    if digest != old["digest"] or digest != files[target]["digest"]:
+        raise HTTPException(409, "review_again")
+    files[target]["origins"].extend(old["origins"])
+    files[target]["linked"] = True
+    del files[previous]
+    refresh_candidates(files)
+    return f"{previous} -> {target} · SHA256 {digest}"
+
+
+def change_source(source, item):
+    state = source["state"]
+    if not item.approved or item.generation != source["generation"]:
+        raise HTTPException(409, "review_again")
+    action = item.action
+    transitions = {
+        "active": {
+            "disable": "disabled",
+            "archive": "archived",
+            "edit": "active",
+            "move": "active",
+        },
+        "disabled": {"enable": "active", "archive": "archived", "edit": "disabled"},
+        "archived": {"restore": "disabled"},
+    }
+    if action not in transitions[state]:
+        raise HTTPException(409, "invalid_transition")
+    detail = ""
+    if action == "edit":
+        settings = item.settings
+        if not settings or not settings.name.strip() or settings.kind != source["kind"]:
+            raise HTTPException(422, "invalid_settings")
+        root = str(local_root(settings.root))
+        before = {k: source[k] for k in ("name", "root", "recursive")}
+        after = {"name": settings.name, "root": root, "recursive": settings.recursive}
+        if before == after:
+            raise HTTPException(422, "no_changes")
+        detail = json.dumps([before, after], ensure_ascii=False)
+        if root != source["root"] or settings.recursive != source["recursive"]:
+            source.update(files={}, blocked=[], needs_scan=True)
+            source.pop("scanned", None)
+        elif settings.name != source["name"]:
+            for path, entry in source["files"].items():
+                entry["origins"].insert(
+                    0,
+                    f"{settings.name} [{source['id']}:{source['generation']}] / {path}",
+                )
+        source.update(after)
+    elif action == "move":
+        detail = confirm_move(source, item.previous, item.target)
+    else:
+        source["needs_scan"] = True
+    source["state"] = transitions[state][action]
+    source["generation"] += 1
+    return detail
 
 
 def now():
@@ -142,15 +256,18 @@ def scan(source):
         if key not in files:
             failed = any(key == p or key.startswith(p + "/") for p in blocked)
             files[key] = {**prior, "status": "unavailable" if failed else "missing"}
-    by_digest = {}
     for key, f in files.items():
-        if f["status"] == "new":
-            by_digest.setdefault(f["digest"], []).append(key)
-    for f in files.values():
-        f.pop("possible", None)
-        if f["status"] == "missing":
-            f["possible"] = by_digest.get(f.get("digest"), [])
-    source.update(files=files, blocked=sorted(blocked), scanned=now())
+        previous = old.get(key, {})
+        if "origins" in previous:
+            f["origins"] = previous["origins"]
+        else:
+            f["origins"] = [
+                f"{source['name']} [{source['id']}:{source['generation']}] / {key}"
+            ]
+        if previous.get("linked"):
+            f["linked"] = True
+    refresh_candidates(files)
+    source.update(files=files, blocked=sorted(blocked), scanned=now(), needs_scan=False)
     return "partial" if blocked else "complete"
 
 
@@ -158,6 +275,9 @@ def review(source, item):
     file = source["files"].get(item.path)
     if (
         not item.approved
+        or source["state"] != "active"
+        or source["needs_scan"]
+        or item.generation != source["generation"]
         or not file
         or file["status"] in ("missing", "unavailable")
         or file["digest"] != item.digest
@@ -182,7 +302,7 @@ def router(connect):
         row = db.execute("SELECT data FROM sources WHERE id=?", (sid,)).fetchone()
         if not row:
             raise HTTPException(404, "unknown_source")
-        return json.loads(row[0])
+        return decode(row[0])
 
     def persist(db, source, event, detail=""):
         source["history"].append({"event": event, "time": now(), "detail": detail})
@@ -201,7 +321,7 @@ def router(connect):
     def registry():
         with closing(store()) as db:
             return [
-                json.loads(r[0])
+                decode(r[0])
                 for r in db.execute("SELECT data FROM sources ORDER BY rowid DESC")
             ]
 
@@ -216,6 +336,8 @@ def router(connect):
             files={},
             blocked=[],
             generation=0,
+            state="active",
+            needs_scan=False,
             history=[{"event": "registered", "time": now()}],
         )
         source["root"] = str(root)
@@ -225,12 +347,21 @@ def router(connect):
             )
         return source
 
+    @api.post("/{sid}/lifecycle")
+    def lifecycle(sid: str, item: Change):
+        with closing(store()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            source = get(db, sid)
+            detail = change_source(source, item)
+            persist(db, source, item.action, detail)
+            return source
+
     @api.post("/{sid}/scan")
     def decide(sid: str, item: Choice):
         with closing(store()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             source = get(db, sid)
-            if item.generation != source["generation"]:
+            if source["state"] != "active" or item.generation != source["generation"]:
                 raise HTTPException(409, "review_again")
             source["generation"] += 1
             event = item.decision
@@ -238,6 +369,7 @@ def router(connect):
                 try:
                     event = scan(source)
                 except OSError:
+                    source["needs_scan"] = True
                     event = "failed"
             persist(db, source, event)
             return source
@@ -262,12 +394,15 @@ def router(connect):
             text = "".join(lines[item.first - 1 : item.last])
             if not text.strip() or len(text) > 50000:
                 raise HTTPException(422, "excerpt")
-            origin = f"{source['name']} [{sid}] / {item.path} · L{item.first}-{item.last} · SHA256 {item.digest}"
-            existing = db.execute(
-                "SELECT id FROM captures WHERE origin=?", (origin,)
-            ).fetchone()
-            if existing:
-                return {"id": existing[0]}
+            origins = source["files"][item.path]["origins"]
+            suffix = f" · L{item.first}-{item.last} · SHA256 {item.digest}"
+            for locator in origins:
+                existing = db.execute(
+                    "SELECT id FROM captures WHERE origin=?", (locator + suffix,)
+                ).fetchone()
+                if existing:
+                    return {"id": existing[0]}
+            origin = origins[0] + suffix
             cid = str(uuid4())
             db.execute(
                 "INSERT INTO captures(id,text,created_at,origin) VALUES(?,?,?,?)",
