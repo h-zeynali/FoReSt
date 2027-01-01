@@ -1,13 +1,18 @@
 # Logical component responsibilities
 
-## Confirmed Requirements
+## CONFIRMED — requirements
 
 All components respect [operation approvals](../workflows/context-refresh-workflow.md), source provenance and the [language boundaries](architecture.md#internationalization). No adapter may independently expand access or start processing.
 
-## Proposed Design
+## PROPOSED — design
 
 | Component | Input and output | Limit |
 | --- | --- | --- |
+| Web shell and dashboard | Current activity, inbox, evidence and next-action options to browser views | A suggestion cannot change a priority |
+| Capture | Explicit submission to immutable original and inbox entry | No inferred commitments |
+| Activity and task management | Goals, confirmed tasks and session progress to resume options | Require a distinct decision to switch |
+| History and audit | Events, approvals and revisions to timelines and deltas | Preserve superseded evidence |
+| Settings | User locations, locale and preferences to scoped configuration | No implied processing consent |
 | Source Registry | Configured locations and permissions to source identities and checkpoints | Registration grants no indexing permission |
 | Source adapters | Approved scope to references, revisions and excerpts | Restrict writes to explicitly approved targets |
 | Operation management | Intent to proposal, user decision and execution record | Stop on scope change |
@@ -20,13 +25,11 @@ All components respect [operation approvals](../workflows/context-refresh-workfl
 | Operational storage | Persist identifiers, links, job state, approvals, pack metadata and AI history | No blanket ingestion of originals |
 | Presentation and localization | Resource keys, content, direction and locale to user views | Keep display changes out of source data |
 
-### Source options
+### Adapter boundaries
 
-- Start by considering user-selected local folders, Markdown, other documents and existing project files. Support configured folders in an existing Obsidian vault or a gradually populated dedicated vault. Require separate permission to create or append notes.
-- Keep Search Everything behind a replaceable, optional local lookup adapter. Filter matches to configured scope.
-- Evaluate Azure DevOps Server 2022 APIs for projects, work items, tasks and team context. The target environment uses Active Directory / Windows authentication. Verify actual endpoints, identity and permissions before designing access.
+- Follow the [source ownership matrix](source-integration.md) for files, vaults, local lookup and work items.
 - If approved later, separate embedding generation from retrieval providers. Prefer local processing. Never index every file by default. AI-based embedding calls also require AI approval.
 
-## Open Questions
+## OPEN — questions
 
 See [OQ-02, OQ-05 and OQ-06](../../project-state/decisions-log.md) for storage, retrieval and adapter alternatives.

@@ -1,5 +1,7 @@
 # PR-000: Project foundation and agent handoff
 
+Historical scope completed in [PR #1](https://github.com/h-zeynali/FoReSt/pull/1). The bootstrap exception and pre-commit gate applied only to PR-000. Use [shared instructions](../../AGENTS.md) for subsequent work.
+
 ## Confirmed Requirements
 
 The owner approved preparation of a documentation-only change. Bootstrap an empty main with a minimal README, then prepare all foundation content on `docs/project-foundation`. Report the draft and wait for explicit approval before committing it and opening a PR targeting main. Never merge without separate explicit approval.

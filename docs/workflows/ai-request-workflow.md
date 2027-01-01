@@ -1,10 +1,14 @@
 # AI request workflow
 
-## Confirmed Requirements
+## CONFIRMED — AI Request Desk
+
+The desk presents one request identity, purpose, related activity or entity, pack version, separate prompt, mode, provider and model when known, approval state, request time, execution status and errors. Show each separately stored response and receipt time beside its request. Prompt edits leave the pack unchanged.
+
+Manual use is a first-class path across services, account changes and usage limits. Keep the reviewable package portable. Switching providers does not transfer authorization. Coding agents resume from Git, while analysis uses the pack and request history.
 
 1. Identify a possible use for AI without calling a model. Select a pack version or obtain approval for a [new build](context-refresh-workflow.md).
 2. Prepare a suggested prompt without AI. Show the complete outgoing context and separate editable prompt. Let the user inspect both and select the mode, provider and model where known.
-3. Obtain explicit approval for this request. Canceling leaves it unsent. Never send on a schedule, on opening a session or as an automatic retry.
+3. Require explicit user initiation and approval for this request. Canceling leaves it unsent. Never send on a schedule, on opening a session or as an automatic retry.
 4. Follow the selected path below. Preserve request and response history, including prompt, pack version and provider/model when available.
 5. Present the result for review. Any knowledge change needs its own proposal and explicit approval. Recording a response grants no permission to update knowledge.
 
@@ -13,10 +17,10 @@
 | Integrated | After approval, send the reviewed payload once to the chosen local or cloud model. | Store the response against its request. Surface failure and require new approval to resend. |
 | Manual | After review and approval, the user copies the same pack and prompt to an external chat and controls submission there. FoReSt sends nothing. | The user pastes the answer into the corresponding request. Store it separately. Leave unknown model details unspecified. |
 
-## Proposed Design
+## PROPOSED — design
 
 Bind approval to the reviewed payload, destination and model. Editing after review creates a new revision requiring approval. Preserve sent prompts unchanged. Distinguish a copied request from confirmed external submission. On an uncertain network outcome, show the uncertainty before offering a new attempt.
 
-## Open Questions
+## OPEN — questions
 
 [OQ-07 and OQ-08](../../project-state/decisions-log.md) cover retention, external disclosure and approval records.

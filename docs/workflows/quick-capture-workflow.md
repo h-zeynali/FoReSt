@@ -1,0 +1,21 @@
+# Quick Capture and confirmation
+
+## CONFIRMED — UC-08
+
+While working on Project A the user receives this message:
+
+> Project B's signal classification display is incorrect. Please inspect both backend and frontend and fix it soon.
+
+1. **Save the original.** A single explicit Quick Capture submission authorizes immediate local storage of the raw request, origin and time. No category, long form or model is required. Keep Project A active. Later annotations never rewrite the input.
+2. **Interpret separately.** A possible bug or work request for Project B concerns both backend and frontend. Suggested action: investigate and fix. The manager is the reported source. Existing task match and due date are unknown. “Soon” is not a date. Keep the item unclassified until reviewed. Any AI classification must follow the [AI workflow](ai-request-workflow.md).
+3. **Choose the outcome.** Confirm, edit or reject the interpretation, leave the original in the inbox, convert to a note, link to existing work or explicitly create one or several tasks. Confirming a classification alone creates zero tasks. Several captures may support the same task. Retain all links to sources, people and projects.
+4. **Decide on interruption.** Accepting work does not change priority or switch activity. Show the [trade-offs](activity-resume-workflow.md) and let the user continue A, postpone B or choose to switch.
+5. **Leave a return path.** On an approved switch, preserve A's session and Resume Packet before starting B. Return to A with the same objective, stopping point and next action.
+
+## PROPOSED — delivery and failure handling
+
+Start with dashboard entry. Later expose approved Obsidian note and daily journal imports and Azure DevOps synchronization as [source channels](../architecture/source-integration.md). Do not duplicate external records on repeat sync. Creating an external note needs its own permission. No automatic work-item writes.
+
+Show pending, saved or failed status. Preserve unsaved input on write failure and let the user retry explicitly. Distinguish a repeated submission after a lost response from an intentionally repeated request.
+
+**OPEN** — Duplicate detection across channels and the recovery policy for unsaved drafts.

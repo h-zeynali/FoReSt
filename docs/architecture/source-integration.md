@@ -1,0 +1,20 @@
+# Sources, ownership and refresh
+
+## CONFIRMED — permissions and authority
+
+| Source | Allowed use | Limits |
+| --- | --- | --- |
+| Local files | User-selected locations, source paths, metadata and incremental changes | Keep originals intact. Report missing, moved and inaccessible files separately. No background crawl. |
+| Obsidian | User intends a dedicated FoReSt vault and gradual migration of existing notes. Direct reading of configured notes and daily journals is allowed. | No automatic reorganization. Propose migration, scanning, extraction and refresh separately. Require explicit permission before creating or appending notes. Core work remains independent of Obsidian. |
+| Search Everything | Optional, replaceable local lookup adapter | Restrict returned paths to authorized scope. Support its absence. Search results grant no write or indexing authority. |
+| Azure DevOps Server 2022 | Professional work-item authority. Start with approved read-only incremental sync of work items, projects and team data. Preserve identifiers, links and checkpoints. | Personal context and relationships stay local. Never automatically create, update or close work items. Future writes require explicit review and approval. |
+
+## PROPOSED — registry and reconciliation
+
+Record stable source identity, type, user-configured location or connection reference, read/write grants, supported operations, status, last successful scan and sync, cursor and provenance. Store secrets separately. No fixed folder tree. Begin with selected Markdown files.
+
+Use the [refresh workflow](../workflows/context-refresh-workflow.md) to compare checkpoints. Surface possible moves for confirmation when identity is ambiguous. Re-reading the same revision should not create a second work item. Retain prior references when a source disconnects. Show stale status and offer a scoped retry.
+
+## OPEN — integration details
+
+Investigate actual Azure DevOps Server endpoints, Windows / Active Directory identity, permitted fields and cursor semantics before implementation. Define how to handle expired cursors and identity changes. **DEFERRED** — external writes, additional formats and secure device sync.
