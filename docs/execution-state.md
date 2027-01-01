@@ -1,6 +1,6 @@
 # Execution state
 
-Use **Execution state** to see who is responsible, what was assigned, what the worker reported, what evidence supports each check and what the owner actually accepted. P4 covers [AC-30 and the evidence portion of AC-31](requirements/acceptance-criteria.md#proposed-project-continuity-checks). Portfolio counts and dashboard navigation belong to P5.
+Use **Execution state** to see who is responsible, what was assigned, what the worker reported, what evidence supports each check and what the owner actually accepted. P4 covers [AC-30 and the evidence portion of AC-31](requirements/acceptance-criteria.md#proposed-project-continuity-checks). The [Dashboard](dashboard.md) summarizes current acceptance and evidence gaps across projects and links to the dated records.
 
 ## Start a local trial
 

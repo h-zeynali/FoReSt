@@ -122,3 +122,9 @@ Treat P4 task prerequisites as explicit acceptance gates. Existing descriptive P
 ## P7 | Local independent review
 
 2027-01-01 | Owner approved merging #30 and implementing P7. Adapt the existing read-only handoff prompt and reconciliation helpers to P4's authoritative criteria and P3 visibility. Bind report comparison to the exact project, task, execution revision, P3 snapshot and decision selection. Use owner-verified current checks for pass evidence. The adapter marks decision disputes for manual review and does not infer a formal exemption from text. The manual path can use an optional earlier revision as a reported handoff reference. Persisting and delivering P6 handoffs requires a separate integration design.
+
+## P5 | Live portfolio projection
+
+2027-01-01 | Owner approved merging #31 and implementing P5. Derive portfolio counts from the existing P4 acceptance predicate and the scoped evidence snapshot. Use a single read transaction for a selected drill-down and the surrounding portfolio so counts agree with the rows. A separate dashboard cache would need its own invalidation rules. Read the local database periodically while the view is visible to show registered source and task changes. Keep the last decision date distinct from the time the dashboard reread its inputs.
+
+Show explicit prior acceptance when current evidence changes. Counts group each task once. Portfolio summaries contain basic work metadata, and the selected project exposes dated evidence. Treat assigned tasks and the one focused session independently. FoReSt does not start a session when changing the dashboard selection or workspace scope.
