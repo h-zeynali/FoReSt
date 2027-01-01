@@ -4,11 +4,11 @@
 
 The owner authorized merging PR #1 only. The shared [development policy](../AGENTS.md) delegates routine execution through PR creation to all agents. Each merge requires its own explicit approval. Development autonomy preserves the [product requirements](../docs/requirements/requirements.md).
 
-Assumption: roadmap continuation covers the reversible Sprint 001 comparison and acceptance design. It does not settle the platform or persistence questions below.
+2027-01-01 | Owner decision: deliver a browser-based web UI backed by a server. Defer native desktop applications. This supersedes the [Windows desktop recommendation](https://github.com/h-zeynali/FoReSt/blob/3f884bfc1e5cab6b14d17d5c9422fc424ea1c5f5/docs/plans/technical-baseline.md) because the owner wants web UX first. Preserve local-first operation.
 
 ## Proposed Design
 
-PR-001 assumes Windows is the first validation environment because of the existing Windows workflow. A C#/.NET and WPF shell with synthetic in-memory data is proposed in [#3](https://github.com/h-zeynali/FoReSt/pull/3). OQ-01 and OQ-02 remain open.
+FastAPI and React are the owner's example pairing. The specific frameworks, deployment beyond the local machine and persistence engine remain undecided.
 
 All four records await review. Their design suggestions are provisional.
 
@@ -21,7 +21,7 @@ All four records await review. Their design suggestions are provisional.
 
 | ID | Alternatives | Provisional recommendation and reason |
 | --- | --- | --- |
-| OQ-01 | Desktop, local web or hybrid with different runtimes and localization libraries | Compare offline packaging, Windows access and RTL support before selecting a stack. |
+| OQ-01 | Web stack: FastAPI with React or another web implementation | Compare offline operation, integration boundaries, maintenance effort and RTL usability before committing to dependencies. |
 | OQ-02 | File records, SQLite or another local database | Evaluate SQLite for operational metadata and history. Keep originals in place to avoid duplication. |
 | OQ-03 | Computed, curated or hybrid Canonical Context | Defer a maintained view until repeated recovery tasks show what needs curation. |
 | OQ-04 | Versioned source references, retained excerpts or a combination. Structured or readable pack format | Compare replay fidelity, storage and privacy when a source changes or disappears. |

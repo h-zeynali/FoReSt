@@ -22,6 +22,8 @@ For C, ask one focused question explaining why the answer matters. Continue inde
 
 ## Deliver the task
 
+- Check [task ownership and parallel work](docs/workflows/agent-handoff-workflow.md#parallel-work) before editing shared paths. Prefer focused PRs of roughly 200–400 changed lines where practical. Smaller fixes are welcome. Explain exceptions and never pad a diff.
+- Use a branch per task, review staged changes and make focused commits. Test important business rules, keep docs in sync and avoid unnecessary dependencies. Record both design alternatives and the evidence behind choices.
 - Break work into small steps and implement on a suitable feature branch. Preserve user edits. Keep secrets and personal sources out of Git. Use synthetic fixtures.
 - Run relevant tests and validations, fix issues within scope and recheck. Report failures and untested areas. Development autonomy leaves all FoReSt runtime approval requirements intact.
 - Update documentation and [handoff records](docs/workflows/agent-handoff-workflow.md), including the journal and session log. Review the diff, commit, push to the authorized repository and open a PR when applicable. Verify the remote result. Never merge without explicit owner approval for that PR.

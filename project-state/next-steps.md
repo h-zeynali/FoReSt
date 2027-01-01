@@ -1,5 +1,5 @@
 # Next steps
 
-1. Check PRs #2 and #3 for feedback. Each merge needs explicit owner approval.
-2. Ask the owner to confirm or revise the Windows-first C#/.NET and WPF proposal in #3. Record the decision under OQ-01 before scaffolding PR-002.
-3. Use the approved shell scope and acceptance checks from the memo. Defer persistence selection until restart recovery is in scope.
+1. Verify review status for the shared workflow, technical baseline and product consolidation. Fetch all three branches when evaluating changes before integration. Each merge needs explicit owner approval.
+2. Before implementation, resolve OQ-01 (web stack) and the minimum local record store under OQ-02 with the owner. Evaluate the acceptance checks for local restart and exact Unicode preservation.
+3. PROPOSED PR-002: deliver a web Quick Capture form and durable inbox through a local server. Validate restart, failed saves and zero implicit AI, task creation or priority changes. Later evaluate folder ingestion separately.

@@ -6,6 +6,15 @@ Follow [AGENTS.md](../../AGENTS.md) on every session and account change. Its A/B
 
 Compare the recorded task with the checked-out branch, latest commits, open reviews and local changes. Preserve unrelated edits. If a PR merged since the last session, verify its commit on the target branch before treating the work as integrated. Use the approved scope to select the next unfinished step and proceed without asking the owner to coordinate tools.
 
+## Parallel work
+
+1. Claim a bounded task in an issue, PR or active-task entry. Record owner, acceptance checks, base commit, branch, affected paths and dependencies. Inspect existing claims first. Prefer separate files and agree on shared interfaces before concurrent edits.
+2. Use a separate checkout or worktree per writer. Branch from the verified base using `docs/<topic>`, `feat/<topic>` or `fix/<topic>`. Do not switch a shared working tree underneath another agent.
+3. Keep commits coherent. Stage only owned paths, inspect the staged diff and run relevant checks. Preserve unfinished work in its worktree or an authorized checkpoint branch. Never reset, force-push or discard another agent's edits.
+4. Assign one writer to shared project state for concurrent tasks. Other contributors supply branch, commit, test results, assumptions and pending actions in their PRs. The writer reconciles these by task, appends journal and session entries and verifies that links refer to the correct branch. Avoid competing replacements of current state.
+5. Before publication, fetch and compare both branches to their common base. If paths overlap, inspect both diffs and reconcile with the other owner. Preserve distinct intent, record the resolution and rerun combined checks. Pause only the conflicting part if confirmed requirements cannot be reconciled.
+6. To review another agent's work, check the exact head, scope, dependencies, tests, assumptions and handoff against the agreed criteria. Report actionable findings with paths. Recheck changed heads. Review never grants merge authority.
+
 ## Leave a reproducible handoff
 
 Update changed facts before committing. Distinguish local, committed, pushed, open and merged work. Never predict a merge or invent a hash. Use Git history for the commit containing the handoff and record confirmed references at the next update.
