@@ -160,3 +160,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## Confirmed-link retrieval
 
 The owner assigned retrieval by confirmed person or topic links. Use one explicit entity ID within an authorized pack. Current link events define eligible captures. Search terms order their statements, and explicit exclusions and the existing character budget still apply. Text relevance alone would keep same-name false positives eligible. Keep checkpoints, comparisons and earlier exchanges in the ordinary selection workflow because their evidence has separate provenance. Include link event IDs in the approval stamp so a removed and recreated link requires fresh review.
+
+## Confirmed-link retrieval across activities
+
+The owner assigned retrieval across authorized activity packs. Allow one explicitly chosen saved version per activity within the current scope. Applying this check to both preview and approval prevents a pack ID from bypassing the boundary. Persist pack dependencies in the existing snapshot and recheck all of them before reading history or accepting a reply. This preserves issued snapshots without showing a partial request after a pack moves. Reusing these replies as knowledge or prior exchanges requires a separate design that preserves every pack dependency.

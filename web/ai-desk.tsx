@@ -389,39 +389,45 @@ function Workspace({
                     {date(answer.received_at)}
                   </time>
                   <p dir="auto">{answer.text}</p>
-                  <ResponseReview
-                    request={entry.id}
-                    answer={answer}
-                    activity={pack.activity}
-                    version={pack.version}
-                    date={date}
-                    busy={setBusy}
-                    saved={(review) => {
-                      setHistory((old) =>
-                        old.map((x) =>
-                          x.id !== entry.id
-                            ? x
-                            : {
-                                ...x,
-                                responses: x.responses.map((a) =>
-                                  a.id !== answer.id
-                                    ? a
-                                    : {
-                                        ...a,
-                                        reviews: [
-                                          ...(a.reviews ?? []).filter(
-                                            (r) => r.id !== review.id,
-                                          ),
-                                          review,
-                                        ],
-                                      },
-                                ),
-                              },
-                        ),
-                      );
-                      if (review.decision === "approved") onKnowledge();
-                    }}
-                  />
+                  {entry.assembly?.manifest.options.extra_packs?.length ? (
+                    <p>
+                      Replies to multi-pack requests stay in request history.
+                    </p>
+                  ) : (
+                    <ResponseReview
+                      request={entry.id}
+                      answer={answer}
+                      activity={pack.activity}
+                      version={pack.version}
+                      date={date}
+                      busy={setBusy}
+                      saved={(review) => {
+                        setHistory((old) =>
+                          old.map((x) =>
+                            x.id !== entry.id
+                              ? x
+                              : {
+                                  ...x,
+                                  responses: x.responses.map((a) =>
+                                    a.id !== answer.id
+                                      ? a
+                                      : {
+                                          ...a,
+                                          reviews: [
+                                            ...(a.reviews ?? []).filter(
+                                              (r) => r.id !== review.id,
+                                            ),
+                                            review,
+                                          ],
+                                        },
+                                  ),
+                                },
+                          ),
+                        );
+                        if (review.decision === "approved") onKnowledge();
+                      }}
+                    />
+                  )}
                 </article>
               ))}
               <label>

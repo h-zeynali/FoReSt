@@ -219,3 +219,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Merged [#41](https://github.com/h-zeynali/FoReSt/pull/41) at 38a2815 and verified its tree against d529197.
 - Added the scoped person or topic picker, current link filtering and approval rechecks. Extended the benchmark with linked name and topic cases and added API and browser regression coverage.
 - Updated the [manual walkthrough](../docs/context-selection.md#retrieve-by-confirmed-person-or-topic) and roadmap boundary. Cross-pack retrieval remains a separate candidate.
+
+## Confirmed-link retrieval across activities
+
+- Merged approved [#42](https://github.com/h-zeynali/FoReSt/pull/42) at cdb1032 and verified its tree against 033918e.
+- Extended the picker and assembly to explicit authorized pack selections, with per-statement pack attribution and dependency-based checks for saved history. Added browser and API regressions for a second activity and scope changes.
+- Updated the [cross-activity walkthrough](../docs/context-selection.md#retrieve-across-activities) and documented the boundaries on reply reuse.

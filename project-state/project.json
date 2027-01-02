@@ -8,29 +8,28 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "38a2815213d3387dd0f4db4f6312d3284500559c",
+    "commit": "cdb1032da9fc8326a5d1e0ad57526023b100aa63",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 41,
-    "approvedHead": "d5291978e0067fdc4e02b9418d8225503e966b54",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53274889243",
-    "lastIntegrated": "Retrieval evaluation and product walkthrough"
+    "mergedReview": 42,
+    "approvedHead": "033918e495c64958e7822acede72d5feed2c0c28",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53277691427",
+    "lastIntegrated": "Confirmed person and topic retrieval within a pack"
   },
   "assignment": {
-    "id": "Confirmed person and topic retrieval",
-    "branch": "feat/entity-linked-retrieval",
+    "id": "Cross-activity confirmed-link retrieval",
+    "branch": "feat/cross-activity-entity-retrieval",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Filter a selected Context Pack by current reviewed capture links.",
+    "scope": "Retrieve confirmed linked evidence across explicitly selected activity packs in one scope.",
     "dependencies": [
       "Context Pack selection",
-      "Local person and topic links",
-      "Retrieval evaluation"
+      "Confirmed person and topic retrieval"
     ],
     "acceptance": [
-      "Separate same-name identities and return only linked pack statements.",
-      "Recheck live links at approval and retain historical saved copies.",
-      "Verify project isolation and legacy text selection."
+      "Attribute each selected revision to its saved activity and pack.",
+      "Deny unselected and foreign evidence, including after an activity mapping change.",
+      "Preserve legacy single-pack requests and saved reviews."
     ],
     "blockers": [],
     "pending": [
@@ -39,8 +38,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review confirmed-link retrieval and evidence before authorizing a merge.",
-    "candidate": "Retrieval across authorized activity packs",
+    "action": "Review multi-pack retrieval and evidence before authorizing a merge.",
+    "candidate": "Discovery of authorized packs by confirmed links",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

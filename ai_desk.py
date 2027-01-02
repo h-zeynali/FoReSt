@@ -3,10 +3,10 @@
 import json
 from contextlib import closing
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field, StrictBool
 
 from assembly import (
@@ -14,8 +14,10 @@ from assembly import (
     Preview,
     RequestText,
     assemble,
+    extra_pack_dependencies,
     has_table,
     pack_entity_links,
+    pack_group,
 )
 from scope import Project, Scope
 
@@ -24,10 +26,11 @@ def scoped_requests(db, scope):
     packs = scope.packs()
     if not has_table(db, "ai_requests"):
         return set()
+    dependencies = extra_pack_dependencies(db)
     return {
         r["id"]
         for r in db.execute("SELECT id,pack FROM ai_requests")
-        if r["pack"] in packs
+        if r["pack"] in packs and dependencies.get(r["id"], set()) <= packs
     }
 
 
@@ -60,17 +63,21 @@ def router(connect):
     api = APIRouter(prefix="/api/ai-desk")
 
     @api.get("/packs/{pack_id}/entities")
-    def entities(pack_id: int, project: Project = None):
+    def entities(
+        pack_id: int,
+        project: Project = None,
+        extra: Annotated[list[int] | None, Query()] = None,
+    ):
         with closing(connect()) as db:
             db.execute("BEGIN")
-            if pack_id not in Scope(db, project).packs():
-                raise HTTPException(404, "pack_missing")
+            group = pack_group(db, pack_id, extra or [], Scope(db, project))
             return list(
                 {
                     row["id"]: {
                         key: row[key] for key in ("id", "kind", "name", "detail")
                     }
-                    for row in pack_entity_links(db, pack_id)
+                    for pack, _ in group
+                    for row in pack_entity_links(db, pack["id"])
                 }.values()
             )
 
@@ -134,6 +141,8 @@ def router(connect):
             )
             if not answer or str(request_id) not in scoped_requests(db, scope):
                 raise HTTPException(404, "response_missing")
+            if str(request_id) in extra_pack_dependencies(db):
+                raise HTTPException(422, "multi_pack_review_unavailable")
             if (
                 item.end > len(answer["text"])
                 or not answer["text"][item.start : item.end].strip()
@@ -178,7 +187,7 @@ def router(connect):
                     (key,),
                 ).fetchone()
             )
-            if not row or not scope.includes(row["activity"]):
+            if not row or row["request_id"] not in scoped_requests(db, scope):
                 raise HTTPException(404, "review_missing")
             if row["decision"] and row["decision"] != item.decision:
                 raise HTTPException(409, "already_decided")
@@ -249,6 +258,8 @@ def router(connect):
                 raise HTTPException(409, "request_conflict")
             saved = dict(row)
             if created.rowcount == 0:
+                if str(item.id) not in scoped_requests(db, scope):
+                    raise HTTPException(404, "request_missing")
                 existing = (
                     has_table(db, "ai_assemblies")
                     and db.execute(

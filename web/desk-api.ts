@@ -28,6 +28,7 @@ export type ExchangeExcerpt = {
   end: number;
 };
 export type Options = {
+  extra_packs?: number[];
   entity?: string | null;
   exchanges?: ExchangeExcerpt[];
   purpose: string;

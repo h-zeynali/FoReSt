@@ -1,3 +1,3 @@
-# Retrieve evidence by confirmed links
+# Retrieve evidence across activity packs
 
-The owner approved #41 and assigned confirmed person and topic retrieval. Codex owns feat/entity-linked-retrieval from 38a2815. Filter within an approved pack, retain an explicit choice between same-name identities, and verify current links on approval. The new PR requires separate merge approval.
+The owner approved #42 and assigned confirmed-link retrieval across selected authorized activities. Codex owns feat/cross-activity-entity-retrieval from cdb1032. Verify evidence attribution, exclusion of other scopes, and access rechecks for saved multi-pack history. The new PR requires separate merge approval.

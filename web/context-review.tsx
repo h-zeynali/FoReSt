@@ -147,6 +147,17 @@ const defaults: Options = {
   compare: null,
   output: "",
 };
+const resetEvidence = {
+  include: [],
+  pin: [],
+  exclude: [],
+  competing: [],
+  quotes: [],
+  checkpoint: null,
+  fields: [],
+  compare: null,
+  exchanges: [],
+};
 
 export function ContextReview({
   pack,
@@ -178,6 +189,12 @@ export function ContextReview({
   const [prior, setPrior] = useState<number[]>();
   const [dirty, setDirty] = useState(true);
   const results = useRef<HTMLHeadingElement>(null);
+  const extraPacks = options.extra_packs ?? [];
+  const extraQuery = extraPacks.map((id) => "extra=" + id).join("&");
+  const multiPack = extraPacks.length > 0;
+  const extras = versions.filter(
+    (version) => version.activity !== pack.activity,
+  );
   useEffect(() => {
     Promise.all([local("/api/captures"), local("/api/sessions")])
       .then(([captures, checkpoints]) => {
@@ -190,7 +207,9 @@ export function ContextReview({
   }, [pack.activity]);
   useEffect(() => {
     let active = true;
-    local("/api/ai-desk/packs/" + pack.id + "/entities")
+    setEntities([]);
+    setEntityError(false);
+    local("/api/ai-desk/packs/" + pack.id + "/entities?" + extraQuery)
       .then((rows) => {
         if (active) setEntities(rows);
       })
@@ -200,7 +219,7 @@ export function ContextReview({
     return () => {
       active = false;
     };
-  }, [pack.id]);
+  }, [pack.id, extraQuery]);
   const missingEntity =
     !!options.entity && !entities.some((e) => e.id === options.entity);
   const checkpoint = sessions.find((s) => s.seq === options.checkpoint);
@@ -215,12 +234,21 @@ export function ContextReview({
   const tooLong = Array.from(draft.prompt).length > 50000;
   const needsField = !!(options.checkpoint && !options.fields.length);
   const invalid =
-    !draft.prompt.trim() || tooLong || needsField || missingEntity;
+    !draft.prompt.trim() ||
+    tooLong ||
+    needsField ||
+    missingEntity ||
+    (multiPack && !options.entity);
   function change(values: Partial<Options>, edits: Partial<Draft> = {}) {
     setOptions({ ...options, ...values });
     setDraft({ ...draft, ...edits, id: crypto.randomUUID() });
     setDirty(true);
     setMessage("");
+  }
+  function changeLinkedScope(values: Partial<Options>) {
+    setReview(undefined);
+    setPrior(undefined);
+    change({ ...resetEvidence, ...values });
   }
   async function submit(approve: boolean) {
     setBusy(true);
@@ -300,29 +328,55 @@ export function ContextReview({
       {options.terms !== null && (
         <button onClick={() => change({ terms: null })}>{t.reset}</button>
       )}
+      {extras.length > 0 && (
+        <details open={multiPack || undefined}>
+          <summary>Additional activity packs</summary>
+          <p>Choose one saved version per activity within this scope.</p>
+          {extras.map((other) => {
+            const checked = extraPacks.includes(other.id);
+            return (
+              <label className="tick" key={other.id}>
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  disabled={
+                    !checked &&
+                    (extraPacks.length >= 9 ||
+                      extras.some(
+                        (p) =>
+                          p.activity === other.activity &&
+                          extraPacks.includes(p.id),
+                      ))
+                  }
+                  onChange={() =>
+                    changeLinkedScope({
+                      extra_packs: checked
+                        ? extraPacks.filter((id) => id !== other.id)
+                        : [...extraPacks, other.id],
+                    })
+                  }
+                />
+                <span>
+                  <bdi>{other.activity}</bdi> · v{other.version} · Pack{" "}
+                  {other.id}
+                </span>
+              </label>
+            );
+          })}
+        </details>
+      )}
       <label>
         Linked person or topic
         <select
           dir="auto"
           value={options.entity ?? ""}
-          onChange={(e) => {
-            setReview(undefined);
-            setPrior(undefined);
-            change({
-              entity: e.target.value || null,
-              include: [],
-              pin: [],
-              exclude: [],
-              competing: [],
-              quotes: [],
-              checkpoint: null,
-              fields: [],
-              compare: null,
-              exchanges: [],
-            });
-          }}
+          onChange={(e) =>
+            changeLinkedScope({ entity: e.target.value || null })
+          }
         >
-          <option value="">All pack statements</option>
+          <option value="">
+            {multiPack ? "Choose a confirmed link" : "All pack statements"}
+          </option>
           {missingEntity && (
             <option value={options.entity!} disabled>
               Earlier link unavailable
@@ -343,8 +397,8 @@ export function ContextReview({
       )}
       {options.entity && (
         <p>
-          Only confirmed links in this pack qualify. Search terms order the
-          results.
+          Only confirmed links in the selected packs qualify. Search terms order
+          the results.
         </p>
       )}
       <label>
@@ -386,7 +440,7 @@ export function ContextReview({
           />
         </label>
       </div>
-      {!options.entity && (
+      {!options.entity && !multiPack && (
         <>
           <details
             open={
@@ -464,7 +518,9 @@ export function ContextReview({
             {options.compare && <p>{t.compareHint}</p>}
           </details>
           <PriorExchanges
-            history={history}
+            history={history.filter(
+              (entry) => !entry.assembly?.manifest.options.extra_packs?.length,
+            )}
             versions={versions}
             date={date}
             reset={!!previous?.manifest.options.exchanges?.length}

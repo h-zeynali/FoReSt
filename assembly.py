@@ -48,6 +48,7 @@ class ExchangeExcerpt(BaseModel):
 
 class Options(Selection):
     entity: UUID | None = Field(default=None, strict=False)
+    extra_packs: list[RecordId] = Field(default_factory=list, max_length=9)
     limit: int | None = Field(default=None, ge=1, le=1000000)
     output: str = Field(default="", max_length=4000)
     checkpoint: RecordId | None = None
@@ -60,7 +61,11 @@ class Options(Selection):
         # Match the original option shape for pre-D snapshots and retries.
         return self.model_dump(
             mode="json",
-            exclude={key for key in ("entity", "exchanges") if not getattr(self, key)},
+            exclude={
+                key
+                for key in ("entity", "exchanges", "extra_packs")
+                if not getattr(self, key)
+            },
         )
 
 
@@ -114,6 +119,30 @@ def pack_entity_links(db, pack_id):
            ORDER BY e.name_key,e.kind,e.detail_key,e.id,l.seq""",
         (pack_id,),
     ).fetchall()
+
+
+def extra_pack_dependencies(db):
+    if not has_table(db, "ai_assemblies"):
+        return {}
+    return {
+        row["request_id"]: set(json.loads(row["packs"]))
+        for row in db.execute(
+            """SELECT request_id,json_extract(snapshot,'$.manifest.options.extra_packs') AS packs
+               FROM ai_assemblies WHERE packs IS NOT NULL"""
+        )
+    }
+
+
+def pack_group(db, anchor, extra, scope):
+    ids = [anchor, *sorted(extra)]
+    if len(ids) > 10 or len(set(ids)) != len(ids):
+        raise HTTPException(422, "invalid_pack_group")
+    if not scope or not set(ids) <= scope.packs():
+        raise HTTPException(404, "pack_missing")
+    group = [read_pack(db, pack_id) for pack_id in ids]
+    if len({pack["activity"] for pack, _ in group}) != len(ids):
+        raise HTTPException(422, "one_pack_per_activity")
+    return group
 
 
 def session_section(db, pack, options):
@@ -227,8 +256,11 @@ def prior_exchanges(db, activity, selections):
     if not has_table(db, "ai_requests"):
         raise HTTPException(409, "exchange_unavailable")
     rendered = []
+    multi_pack = extra_pack_dependencies(db)
     seen = set()
     for part in selections:
+        if str(part.request_id) in multi_pack:
+            raise HTTPException(422, "multi_pack_exchange_unavailable")
         key = (part.request_id, part.response_id, part.start, part.end)
         if key in seen:
             raise HTTPException(422, "duplicate_exchange")
@@ -262,14 +294,36 @@ def prior_exchanges(db, activity, selections):
 
 
 def assemble(db, draft: RequestText, options: Options, scope=None):
-    pack, members = read_pack(db, draft.pack)
+    if options.extra_packs and not options.entity:
+        raise HTTPException(422, "entity_required_for_pack_group")
+    group = (
+        pack_group(db, draft.pack, options.extra_packs, scope)
+        if options.extra_packs
+        else [read_pack(db, draft.pack)]
+    )
+    pack = group[0][0]
+    members = {rev: row for _, rows in group for rev, row in rows.items()}
+    provenance = (
+        {
+            rev: {
+                "id": p["id"],
+                "activity": scope.display(p["activity"]),
+                "version": p["version"],
+            }
+            for p, rows in group
+            for rev in rows
+        }
+        if options.extra_packs
+        else {}
+    )
     links = []
     if options.entity:
         if options.checkpoint or options.fields or options.compare or options.exchanges:
             raise HTTPException(422, "entity_selection_requires_pack_evidence")
         links = [
             row
-            for row in pack_entity_links(db, draft.pack)
+            for p, _ in group
+            for row in pack_entity_links(db, p["id"])
             if row["id"] == str(options.entity)
         ]
         if not links:
@@ -306,6 +360,9 @@ def assemble(db, draft: RequestText, options: Options, scope=None):
         flag = " · Competing claim" if rev in options.competing else ""
         if decision["reason"] == "related":
             flag += " · Related by capture"
+        if provenance:
+            source_pack = provenance[rev]
+            flag += f" · {source_pack['activity']} · v{source_pack['version']} · Pack {source_pack['id']}"
         blocks[rev] = f"[K{rev}] {item['kind'].capitalize()}{flag}\n{item['text']}"
 
     # Explicit selections reserve space first. Display in rank order after budgeting.
@@ -340,6 +397,8 @@ def assemble(db, draft: RequestText, options: Options, scope=None):
             key: links[0][key] for key in ("id", "kind", "name", "detail")
         }
         manifest["entity_links"] = {row["capture"]: row["seq"] for row in links}
+    if provenance:
+        manifest["member_packs"] = {str(rev): provenance[rev] for rev in selected}
     review = {"manifest": manifest, "material": material}
     binding = dict(
         review, provider=draft.provider, model=draft.model, prompt=draft.prompt
