@@ -13,11 +13,17 @@
 
 ## PROPOSED — registry and reconciliation
 
-Record stable source identity, type, user-configured location or connection reference, read/write grants, supported operations, status, last successful scan and sync, cursor and provenance. Store secrets separately. No fixed folder tree. Begin with selected Markdown files.
+Record stable source identity, type, user-configured location or connection reference, read/write grants, supported operations, status, last successful scan and sync, cursor and provenance. Store secrets separately. No fixed folder tree. Local folders support an explicit format allowlist for Markdown and UTF-8 TXT. Obsidian is a Markdown vault. See [local search](../local-document-search.md) for user approval steps.
 
 Use the [refresh workflow](../workflows/context-refresh-workflow.md) to compare checkpoints. Surface possible moves for confirmation when identity is ambiguous. Re-reading the same revision should not create a second work item. Retain prior references when a source disconnects. Show stale status and offer a scoped retry.
 
 Map external repository, tracker and file identities to the [local project](../data-model/domain-model.md#project-records) explicitly. Record authority per claim, last verified revision and access gaps. Preserve contradictory records side by side. A changed label, common title or newer timestamp alone cannot resolve identity or truth.
+
+## Local document readers
+
+[The format catalog](../../document_formats.py) associates a selectable extension and label with a pure reader of verified bytes. Sources control traversal, approved checkpoints, the raw file size limit and SHA-256 verification. Search, preview and excerpt import share the reader. The catalog also supplies the UI choices. Markdown and TXT return original text lines and use the existing line locators.
+
+PDF and DOCX would each need a separately reviewed local reader and fixtures. Agree on page, paragraph or table locators and their citation and replay semantics before integrating each format. Bound decoded output and extraction work in addition to the raw file limit. Preserve the existing line locator behavior for Markdown and TXT.
 
 ## OPEN — integration details
 

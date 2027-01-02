@@ -171,3 +171,7 @@ Verified merged #44 and main at 79dda46. The approved scope covers evaluation on
 ## 2027-01-02 | Codex | Direct local search
 
 Verified merged #45 at 88863b5 and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53287409846). The owner assigned direct lexical search and a manual Everything template. Windows and Edge passed 12 focused tests, including no import before confirmation, scoped file selection, revoked access, nested paths and output limits. All 124 local tests passed before the final result layout adjustment. Production build, Ruff and Prettier passed. The run emitted an existing Starlette test client deprecation warning and a Pydantic alias warning in the handoff application test. Review the [user workflow](../docs/local-document-search.md#try-the-workflow) and await separate merge approval.
+
+## 2027-01-02 | Codex | Selectable local document formats
+
+Verified main 2b640f4 after the approved merge of #46. The owner assigned selectable Markdown and TXT and a shared reader boundary. Windows and Edge passed all 126 tests, including 12 focused tests covering mixed formats, Persian normalization, UTF-8 BOM, Windows line endings, stale access, duplicate import and the existing Markdown workflow. The full suite emitted existing Starlette and Pydantic warnings. The production web build, Ruff and Prettier passed. The manual Everything syntax was checked against the vendor guide. Use the [TXT walkthrough](../docs/local-document-search.md#search-a-plain-text-folder) to review the feature and obtain separate owner approval before merging.

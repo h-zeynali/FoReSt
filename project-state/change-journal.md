@@ -243,3 +243,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Verified [#45](https://github.com/h-zeynali/FoReSt/pull/45) on main at 88863b5. The tree matches 5d12d0a.
 - Added the bounded source search route and line matches using the existing source registry and fingerprint review. Tests cover refusal, scope, result bounds, file changes and separate import.
 - Added the Sources search panel, line preselection and manual Everything template. Added the [manual workflow](../docs/local-document-search.md), updated roadmap, source and acceptance notes and reconciled the shared state. The API, UI and regression coverage together exceed the normal line target.
+
+## Selectable local document formats
+
+- Verified [#46](https://github.com/h-zeynali/FoReSt/pull/46) on main at 2b640f4 with the reviewed tree at 0ffde86.
+- Added per-source selection of Markdown and TXT for local folders. Reused the approved scan, fingerprint and import safeguards with a shared reader and format catalog. Updated the manual Everything template to reflect the selected formats.
+- Added integration and browser coverage and documented the [TXT trial](../docs/local-document-search.md#search-a-plain-text-folder) and [reader extension point](../docs/architecture/source-integration.md#local-document-readers).

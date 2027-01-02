@@ -1,4 +1,4 @@
-"""Read-only local Markdown sources. No filesystem access on registration or listing."""
+"""Read-only local document sources. No filesystem access on registration or listing."""
 
 import hashlib
 import json
@@ -11,8 +11,9 @@ from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field, StrictBool
+from pydantic import BaseModel, Field, StrictBool, model_validator
 
+from document_formats import FORMATS, extension, selected
 from document_search import Search, search
 
 LIMIT = 512 * 1024
@@ -23,6 +24,19 @@ class Source(BaseModel):
     root: str = Field(min_length=1, max_length=2048)
     kind: Literal["folder", "obsidian"]
     recursive: StrictBool
+    formats: list[str] | None = Field(
+        default=None, min_length=1, max_length=len(FORMATS)
+    )
+
+    @model_validator(mode="after")
+    def validate_formats(self):
+        if self.formats is not None and (
+            len(set(self.formats)) != len(self.formats)
+            or any(key not in FORMATS for key in self.formats)
+            or (self.kind == "obsidian" and self.formats != ["md"])
+        ):
+            raise ValueError("invalid document formats")
+        return self
 
 
 class Choice(BaseModel):
@@ -54,6 +68,7 @@ class Change(BaseModel):
 def decode(data):
     """PR-004 registrations and capture locators remain valid without rewriting evidence."""
     source = json.loads(data)
+    source.setdefault("formats", ["md"])
     source.setdefault("state", "active")
     source.setdefault("needs_scan", False)
     for path, entry in source["files"].items():
@@ -65,26 +80,32 @@ def refresh_candidates(files):
     by_digest = {}
     for path, f in files.items():
         if f["status"] == "new" and not f.get("linked"):
-            by_digest.setdefault(f["digest"], []).append(path)
-    for f in files.values():
+            by_digest.setdefault((extension(path), f["digest"]), []).append(path)
+    for path, f in files.items():
         previous = f.pop("possible", [])
         if f["status"] == "missing":
-            candidates = set(by_digest.get(f.get("digest"), []))
-            for path in previous:
-                target = files.get(path, {})
+            candidates = set(by_digest.get((extension(path), f.get("digest")), []))
+            for candidate in previous:
+                target = files.get(candidate, {})
                 if (
-                    target.get("status") == "unchanged"
+                    extension(path) == extension(candidate)
+                    and target.get("status") == "unchanged"
                     and target["digest"] == f.get("digest")
                     and not target.get("linked")
                 ):
-                    candidates.add(path)
+                    candidates.add(candidate)
             f["possible"] = sorted(candidates)
 
 
 def confirm_move(source, previous, target):
     files = source["files"]
     old = files.get(previous, {})
-    if source["needs_scan"] or target not in old.get("possible", []):
+    if (
+        source["needs_scan"]
+        or target not in old.get("possible", [])
+        or not selected(source, previous)
+        or not selected(source, target)
+    ):
         raise HTTPException(409, "review_again")
     root = local_root(source["root"])
     try:
@@ -131,8 +152,13 @@ def change_source(source, item):
         if not settings or not settings.name.strip() or settings.kind != source["kind"]:
             raise HTTPException(422, "invalid_settings")
         root = str(local_root(settings.root))
-        before = {k: source[k] for k in ("name", "root", "recursive")}
-        after = {"name": settings.name, "root": root, "recursive": settings.recursive}
+        before = {k: source[k] for k in ("name", "root", "recursive", "formats")}
+        after = {
+            "name": settings.name,
+            "root": root,
+            "recursive": settings.recursive,
+            "formats": sorted(settings.formats or source["formats"]),
+        }
         if before == after:
             raise HTTPException(422, "no_changes")
         detail = json.dumps([before, after], ensure_ascii=False)
@@ -145,6 +171,8 @@ def change_source(source, item):
                     0,
                     f"{settings.name} [{source['id']}:{source['generation']}] / {path}",
                 )
+        if before["formats"] != after["formats"]:
+            source["needs_scan"] = True
         source.update(after)
     elif action == "move":
         detail = confirm_move(source, item.previous, item.target)
@@ -233,7 +261,7 @@ def scan(source):
                 if stat.S_ISDIR(info.st_mode):
                     if source["recursive"]:
                         pending.append(path)
-                elif path.suffix.lower() == ".md":
+                elif selected(source, key):
                     raw, digest = contents(path)
                     previous = old.get(key, {})
                     status = (
@@ -252,10 +280,13 @@ def scan(source):
                     }
             except OSError:
                 blocked.append(key)
-                if path.suffix.lower() == ".md":
+                if selected(source, key):
                     files[key] = {**old.get(key, {}), "status": "unavailable"}
     for key, prior in old.items():
         if key not in files:
+            if not selected(source, key):
+                files[key] = {**prior, "status": "unavailable"}
+                continue
             failed = any(key == p or key.startswith(p + "/") for p in blocked)
             files[key] = {**prior, "status": "unavailable" if failed else "missing"}
     for key, f in files.items():
@@ -281,6 +312,7 @@ def review(source, item):
         or source["needs_scan"]
         or item.generation != source["generation"]
         or not file
+        or not selected(source, item.path)
         or file["status"] in ("missing", "unavailable")
         or file["digest"] != item.digest
     ):
@@ -289,11 +321,8 @@ def review(source, item):
         raw, digest = contents(local_root(source["root"]) / item.path)
         if item.digest != digest:
             raise HTTPException(409, "review_again")
-        text = raw.decode("utf-8-sig")
-        if "\x00" in text:
-            raise HTTPException(422, "binary_note")
-        return text.splitlines(keepends=True)
-    except (OSError, UnicodeError):
+        return FORMATS[extension(item.path)].read_lines(raw)
+    except (OSError, ValueError):
         raise HTTPException(422, "unreadable")
 
 
@@ -327,6 +356,10 @@ def router(connect):
                 for r in db.execute("SELECT data FROM sources ORDER BY rowid DESC")
             ]
 
+    @api.get("/formats")
+    def formats():
+        return {key: fmt.label for key, fmt in FORMATS.items()}
+
     @api.post("")
     def register(item: Source):
         root = local_root(item.root)
@@ -343,6 +376,7 @@ def router(connect):
             history=[{"event": "registered", "time": now()}],
         )
         source["root"] = str(root)
+        source["formats"] = sorted(item.formats or ["md"])
         with closing(store()) as db, db:
             db.execute(
                 "INSERT INTO sources VALUES(?,?)", (source["id"], json.dumps(source))

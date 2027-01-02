@@ -8,39 +8,39 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "88863b5463a57d148326f65e54575ca71a132ef8",
+    "commit": "2b640f4642b10ba4bbc46383a8c6a5031728e143",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 45,
-    "approvedHead": "5d12d0aed507339d65da6d4837a92eaac13d7bcb",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53287409846",
-    "lastIntegrated": "Local document retrieval evaluation"
+    "mergedReview": 46,
+    "approvedHead": "0ffde86f6221e1c0c70da68623d6184394d91952",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53292387785",
+    "lastIntegrated": "Direct local Markdown search"
   },
   "assignment": {
-    "id": "Direct local Markdown search",
-    "branch": "feat/local-document-search",
+    "id": "Selectable local document formats",
+    "branch": "feat/local-text-search",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Bounded lexical search of approved Markdown checkpoints, line preview and a manual Everything query template.",
+    "scope": "Selectable Markdown and TXT with a shared approved scan, lexical search, line preview and excerpt import.",
     "dependencies": [
       "Source registration and approved scans",
       "Source preview and excerpt approval",
-      "Local document retrieval evaluation"
+      "Direct local Markdown search"
     ],
     "acceptance": [
       "Require the active approved source generation and current file fingerprint.",
       "Show scoped line results without importing and recheck when opening and saving.",
-      "Provide a manual Everything filename query and test path narrowing."
+      "Keep legacy sources on Markdown and require a fresh scan after format changes."
     ],
     "blockers": [],
     "pending": [
-      "Review the search flow and await separate merge approval."
+      "Review mixed-format search and TXT import, then await separate merge approval."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review direct search and the Everything template workflow before approving a merge.",
-    "candidate": "Measure direct retrieval outcomes and decide separately whether to add formats or semantic ranking",
+    "action": "Review the TXT and Markdown workflow before approving a merge.",
+    "candidate": "Choose a future document reader and locator design if authorized",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

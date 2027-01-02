@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 88863b5 after [PR #45](https://github.com/h-zeynali/FoReSt/pull/45). Its tree matches 5d12d0a and [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53287409846) passed.
+Verified main at 2b640f4 after [PR #46](https://github.com/h-zeynali/FoReSt/pull/46). Its tree matches the reviewed head 0ffde86.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-P6 includes durable return comparison, individual decisions and [separately confirmed application](../docs/handoff-return-decisions.md#apply-an-approved-proposal) of approved execution fields. [Reviewed person and topic links](../docs/entity-matching.md) are integrated in the Inbox. The benchmark and [product demos](../docs/product/forest-in-practice.md) are integrated. Confirmed-link filtering within a pack is integrated. [Selection across authorized activity packs](../docs/context-selection.md#retrieve-across-activities) is integrated. [Pack lookup by confirmed person or topic](../docs/context-selection.md#find-packs-by-confirmed-link) is integrated. The [local document baseline](../docs/local-document-retrieval-evaluation.md) is integrated. feat/local-document-search adds [direct lexical search and a manual Everything template](../docs/local-document-search.md) for owner review.
+P6 includes durable return comparison, individual decisions and [separately confirmed application](../docs/handoff-return-decisions.md#apply-an-approved-proposal) of approved execution fields. [Reviewed person and topic links](../docs/entity-matching.md) are integrated in the Inbox. The benchmark and [product demos](../docs/product/forest-in-practice.md) are integrated. Confirmed-link filtering within a pack is integrated. [Selection across authorized activity packs](../docs/context-selection.md#retrieve-across-activities) is integrated. [Pack lookup by confirmed person or topic](../docs/context-selection.md#find-packs-by-confirmed-link) is integrated. The [local document baseline](../docs/local-document-retrieval-evaluation.md) is integrated. [Direct lexical search and the manual Everything template](../docs/local-document-search.md) are integrated for Markdown. The feat/local-text-search branch adds selectable Markdown and TXT for owner review.

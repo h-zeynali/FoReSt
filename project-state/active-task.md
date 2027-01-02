@@ -1,5 +1,5 @@
-# Direct local document search
+# Selectable local document formats
 
-The owner assigned lexical search of authorized Markdown and Obsidian files and a manual Everything query template. Branch feat/local-document-search starts at verified main 88863b5, the merge of PR #45. No competing PR was visible at fetch. Scope covers the source search API, Sources UI, tests and documentation.
+The owner assigned Markdown and UTF-8 TXT search, preview and excerpt import on feat/local-text-search from verified main 2b640f4, the merge of PR #46. No open competing PR was visible at fetch. Scope covers the document format catalog, source API, Sources UI, tests and documentation.
 
-Reuse source checkpoints and explicit reading and importing. Verify exact references, stale or revoked access, bounded reads, Unicode and unchanged originals. The Everything template does not run queries or ingest results. Additional formats, semantic search and hybrid ranking require separate scope. Any merge requires explicit owner approval.
+Reuse the source checkpoint and explicit approvals. Verify legacy defaults, selected formats, original Unicode and line endings, stale reads and duplicate imports. The format catalog and reader boundary are available for later extensions. PDF and DOCX require separate assignments and locator designs. Owner review and separate merge approval are pending.

@@ -1,6 +1,6 @@
 # Search authorized local documents
 
-Open **Sources** and expand **Search source text** on a registered Markdown folder or Obsidian vault with an approved scan. Search covers one selected source in the existing local Sources registry. You can find a line before creating an Inbox capture or a Context Pack. This slice covers scoped lexical discovery under RET-01.
+Open **Sources** and expand **Search source text** on a registered local folder or Obsidian vault with an approved scan. Search covers one selected source in the existing local Sources registry. You can find a line before creating an Inbox capture or a Context Pack. This slice covers scoped lexical discovery under RET-01.
 
 ## Try the workflow
 
@@ -9,6 +9,12 @@ Open **Sources** and expand **Search source text** on a registered Markdown fold
 3. Click **Review matching line**. The ordinary note preview opens with lines 2–2 selected. Inspect the passage. **Approve excerpt** imports only the selected lines. Open Quick Capture to verify the text, original source reference, line number and digest. Leave the review before approving to keep the Inbox unchanged.
 4. Edit bench.md or add new.md after the scan. Search again. The edited file counts as skipped and new.md is outside the checkpoint. Approve a new scan to search the current versions. If a file changes after the search, opening its matching line or importing it requires a current scan and review.
 5. Disable the source and verify the search control is unavailable. Re-enable, approve a fresh scan and retry. Existing captures retain their original text and provenance.
+
+## Search a plain-text folder
+
+Use the same isolated setup. Save `lab-log.txt` as UTF-8 with optional BOM and Windows line endings. Put “Calibration log” on line 1 and “کریمی confirmed the 10G link” on line 2. Add `alternate.md` containing “10G backup”. In **Sources** choose **Local folder**, select **Plain text (.txt)** and clear **Markdown (.md)**. Register the folder, review the scan and approve it. Search for `10G` and expect only `lab-log.txt`, line 2. Review that line, approve the excerpt and open **Quick capture** to check the original text and the relative path, line range and fingerprint.
+
+Repeat the import to verify that Quick Capture has one copy. Restart the server with the same data directory and reopen **Sources** to verify the format and scan are retained. Try editing the text file after the scan or changing the format selection under **Edit source**. A stale preview cannot be imported. Approve a new scan to search the current scope. Select both formats to find both files. Existing captures retain their original text and locators.
 
 ## Use the Everything query template
 
@@ -24,7 +30,7 @@ For a source including subfolders, the template uses the folder path with a trai
 "C:\Lab Notes\" ext:md
 ~~~
 
-Add a filename fragment such as bench if useful. See the [Everything guide](https://www.voidtools.com/support/everything/searching/#search-drives-and-folders) and [search functions](https://www.voidtools.com/support/everything/search_functions/). In FoReSt, use the result's path relative to the registered folder in **Exact relative Markdown path (optional)**, for example Measurements/bench.md. Search it inside the same source. The underlying file must appear in that source's approved checkpoint. Everything may report a newer file, a stale path or an out-of-scope result. Review a new scan if an eligible file has changed. The template runs no external process and shares no FoReSt search words.
+The suffix follows the source formats, for example `ext:txt` for TXT or `ext:md;txt` for a mixed folder. Add a filename fragment such as bench if useful. See the [Everything guide](https://www.voidtools.com/support/everything/searching/#search-drives-and-folders) and [search functions](https://www.voidtools.com/support/everything/search_functions/). In FoReSt, use the result's path relative to the registered folder in **Exact relative file path (optional)**, for example Measurements/bench.md. Search it inside the same source. The underlying file must appear in that source's approved checkpoint. Everything may report a newer file, a stale path or an out-of-scope result. Review a new scan if an eligible file has changed. The template runs no external process and shares no FoReSt search words.
 
 ## Access and limits
 
