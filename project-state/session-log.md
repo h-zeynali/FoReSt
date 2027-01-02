@@ -175,3 +175,7 @@ Verified merged #45 at 88863b5 and [main CI](https://github.com/h-zeynali/FoReSt
 ## 2027-01-02 | Codex | Selectable local document formats
 
 Verified main 2b640f4 after the approved merge of #46. The owner assigned selectable Markdown and TXT and a shared reader boundary. Windows and Edge passed all 126 tests, including 12 focused tests covering mixed formats, Persian normalization, UTF-8 BOM, Windows line endings, stale access, duplicate import and the existing Markdown workflow. The full suite emitted existing Starlette and Pydantic warnings. The production web build, Ruff and Prettier passed. The manual Everything syntax was checked against the vendor guide. Use the [TXT walkthrough](../docs/local-document-search.md#search-a-plain-text-folder) to review the feature and obtain separate owner approval before merging.
+
+## 2027-01-02 | Codex | PR #47 and roadmap order
+
+Both review checks passed. Merged the approved head e05232f, fast-forwarded local main to 97028fe and verified identical trees. The owner deferred text PDF to last place. Next, settle the local retrieval evaluation plan before implementation.

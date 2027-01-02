@@ -1,5 +1,5 @@
 # Next steps
 
-1. Review the [plain-text walkthrough](../docs/local-document-search.md#search-a-plain-text-folder) on feat/local-text-search. Verify format changes require a fresh scan, old captures remain intact and selecting both formats finds both files.
-2. Review exact head and checks and obtain owner approval before any merge.
-3. Consider PDF and DOCX separately using the [reader boundary](../docs/architecture/source-integration.md#local-document-readers). Choose identifier and citation behavior for each before implementation. Evaluate local semantic matching and hybrid ranking separately.
+1. Plan the local semantic comparison on the [labeled cases](../docs/local-document-retrieval-evaluation.md). Measure English and Persian synonym and paraphrase retrieval, false positives, time and memory against lexical search.
+2. Plan a separate hybrid comparison if semantic matching recovers useful missed evidence. Check exact names, identifiers, CRC and 10G. Obtain owner approval before implementation.
+3. Keep [text PDF search and preview](../docs/plans/roadmap.md#last-priority-text-pdf) last, after all other future features.

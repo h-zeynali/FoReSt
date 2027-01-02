@@ -8,39 +8,35 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "2b640f4642b10ba4bbc46383a8c6a5031728e143",
+    "commit": "97028fee07919bad646f5bad88b4821385fd6769",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 46,
-    "approvedHead": "0ffde86f6221e1c0c70da68623d6184394d91952",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53292387785",
-    "lastIntegrated": "Direct local Markdown search"
+    "mergedReview": 47,
+    "approvedHead": "e05232ffc44045c8639234adae1582aec83a68e1",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53300817587",
+    "lastIntegrated": "Selectable Markdown and TXT sources"
   },
   "assignment": {
-    "id": "Selectable local document formats",
-    "branch": "feat/local-text-search",
+    "id": "Retrieval priorities",
+    "branch": "docs/defer-text-pdf",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Selectable Markdown and TXT with a shared approved scan, lexical search, line preview and excerpt import.",
+    "scope": "Reconcile PR #47 and put text PDF last on the roadmap.",
     "dependencies": [
-      "Source registration and approved scans",
-      "Source preview and excerpt approval",
-      "Direct local Markdown search"
+      "Selectable Markdown and TXT sources"
     ],
     "acceptance": [
-      "Require the active approved source generation and current file fingerprint.",
-      "Show scoped line results without importing and recheck when opening and saving.",
-      "Keep legacy sources on Markdown and require a fresh scan after format changes."
+      "Record the verified merge and keep text PDF after all other future work."
     ],
     "blockers": [],
     "pending": [
-      "Review mixed-format search and TXT import, then await separate merge approval."
+      "Review the roadmap update and agree on the retrieval evaluation plan."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the TXT and Markdown workflow before approving a merge.",
-    "candidate": "Choose a future document reader and locator design if authorized",
+    "action": "Plan local semantic retrieval evaluation on labeled cases.",
+    "candidate": "Compare hybrid retrieval if semantic matching recovers useful missed evidence.",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

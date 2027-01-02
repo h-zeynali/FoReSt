@@ -249,3 +249,7 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Verified [#46](https://github.com/h-zeynali/FoReSt/pull/46) on main at 2b640f4 with the reviewed tree at 0ffde86.
 - Added per-source selection of Markdown and TXT for local folders. Reused the approved scan, fingerprint and import safeguards with a shared reader and format catalog. Updated the manual Everything template to reflect the selected formats.
 - Added integration and browser coverage and documented the [TXT trial](../docs/local-document-search.md#search-a-plain-text-folder) and [reader extension point](../docs/architecture/source-integration.md#local-document-readers).
+
+## Retrieval priorities
+
+2027-01-02 | Reconciled [#47](https://github.com/h-zeynali/FoReSt/pull/47) and the project checkpoint. Added [text PDF](../docs/plans/roadmap.md#last-priority-text-pdf) at the end of the backlog.

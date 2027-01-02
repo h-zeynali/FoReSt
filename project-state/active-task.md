@@ -1,5 +1,5 @@
-# Selectable local document formats
+# Retrieval priorities after PR #47
 
-The owner assigned Markdown and UTF-8 TXT search, preview and excerpt import on feat/local-text-search from verified main 2b640f4, the merge of PR #46. No open competing PR was visible at fetch. Scope covers the document format catalog, source API, Sources UI, tests and documentation.
+Codex owns the roadmap and project-state update on docs/defer-text-pdf from verified main 97028fe. Check the merged tree against e05232f and keep [text PDF](../docs/plans/roadmap.md#last-priority-text-pdf) after all other future features.
 
-Reuse the source checkpoint and explicit approvals. Verify legacy defaults, selected formats, original Unicode and line endings, stale reads and duplicate imports. The format catalog and reader boundary are available for later extensions. PDF and DOCX require separate assignments and locator designs. Owner review and separate merge approval are pending.
+The owner requested planning for local semantic evaluation followed by a conditional hybrid comparison. Implementation and any further merge need owner approval.
