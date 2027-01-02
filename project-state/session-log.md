@@ -183,3 +183,7 @@ Both review checks passed. Merged the approved head e05232f, fast-forwarded loca
 ## 2027-01-02 | Codex | Stage 4A
 
 Both checks passed on #48. Local main and origin/main matched 01b35bc, whose tree matches the reviewed head 80c48da. Measured 12 cases on each production lexical path in a disposable app. Ruff and 13 focused tests on Windows and Edge passed. The existing Starlette TestClient deprecation warning remains. Review the [baseline and reproduction steps](../docs/lexical-retrieval-baseline.md) before the separate stage 4B evaluation.
+
+## 2027-01-02 | Codex | Stage 4B
+
+Verified #49 at 04d9f9a and matched the reviewed tree bcfd5d4. Nine targeted tests and Ruff passed. Three local runs covered RAM, a new disk cache and reuse in a fresh process. Both paths met the top-three gate. The fresh process rebuilt zero passage vectors. The existing Starlette TestClient deprecation warning remains. Review the [report](../docs/semantic-retrieval-evaluation.md) before assigning stage 5.

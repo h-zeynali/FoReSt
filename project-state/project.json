@@ -8,20 +8,20 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "01b35bc81562272241b254d371a0418ebd9f3e54",
+    "commit": "04d9f9a9ddb98ffda4e23c1bad70ecd3d6458379",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 48,
-    "approvedHead": "80c48daedfa45de87d6820da29345c85a318bf20",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53301752773",
-    "lastIntegrated": "Retrieval priorities and deferred text PDF"
+    "mergedReview": 49,
+    "approvedHead": "bcfd5d41ca4e120ad919b6e140995ba7c600dc4e",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53307652695",
+    "lastIntegrated": "Bilingual lexical retrieval baseline"
   },
   "assignment": {
-    "id": "Stage 4A bilingual lexical retrieval baseline",
-    "branch": "feat/lexical-retrieval-benchmark",
+    "id": "Stage 4B offline semantic evaluation",
+    "branch": "feat/local-semantic-evaluation",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Measure current Sources search and Context Pack preview on labeled Persian and English fixtures.",
+    "scope": "Compare offline E5 Small with lexical ranking on the stage 4A fixtures.",
     "dependencies": [
       "Approved source scan and search",
       "Saved pack preview",
@@ -33,13 +33,13 @@
     ],
     "blockers": [],
     "pending": [
-      "Review the baseline and obtain separate merge approval."
+      "Review the E5 Small findings and obtain separate merge approval."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the bilingual lexical baseline for both routes.",
-    "candidate": "Stage 4B evaluates E5 Small offline against this baseline.",
+    "action": "Review the offline semantic results and scope stage 5 independently per path.",
+    "candidate": "Compare hybrid ranking in a separately approved evaluation.",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

@@ -257,3 +257,7 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 ## Stage 4A bilingual lexical baseline
 
 2027-01-02 | Verified the merge of [#48](https://github.com/h-zeynali/FoReSt/pull/48) at 01b35bc and added the [repeatable lexical report](../docs/lexical-retrieval-baseline.md) for Sources and Context Pack. The synthetic cases expose same-language and cross-language misses, unrelated partial matches, and the difference between scanned text and saved evidence.
+
+## Stage 4B offline semantic evaluation
+
+2027-01-02 | Verified the merge of [#49](https://github.com/h-zeynali/FoReSt/pull/49) at 04d9f9a. Ran pinned E5 Small on CPU in a separate environment. [Results and reproduction](../docs/semantic-retrieval-evaluation.md) show four recovered cases in each path and additional false positives.
