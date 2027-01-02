@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./ai-desk.css";
 import { ContextReview } from "./context-review";
+import { EntityPackDiscovery } from "./entity-pack-discovery";
 import { ResponseReview } from "./response-review";
 import {
   local,
@@ -106,6 +107,10 @@ function Workspace({
   });
   const [selected, select] = useState("");
   const [selecting, setSelecting] = useState(false);
+  const [discovery, setDiscovery] = useState<{
+    pack: number;
+    entity: string;
+  }>();
   const [replies, setReplies] = useState<
     Record<string, { id: string; text: string }>
   >({});
@@ -130,7 +135,7 @@ function Workspace({
   const excerpts = entry?.assembly?.manifest.options.exchanges ?? [];
   const current = entry ?? draft;
   const packs = new Map(data.packs.map((p) => [p.id, p]));
-  const pack = packs.get(current.pack);
+  const pack = packs.get(discovery?.pack ?? current.pack);
   const reply = replies[selected];
   const long =
     Array.from(entry ? (reply?.text ?? "") : draft.prompt).length > 50000;
@@ -194,6 +199,27 @@ function Workspace({
       setBusy(false);
     }
   }
+  async function reviewDiscovered(packId: number, entity: string) {
+    setBusy(true);
+    try {
+      const [context, requests] = await Promise.all([
+        local("/api/context"),
+        local(base),
+      ]);
+      const refreshed: { packs: Pack[]; items: Item[] } = context;
+      const available = new Set(refreshed.packs.map((p) => p.id));
+      if (!available.has(packId)) throw Error("pack unavailable");
+      setData(refreshed);
+      setHistory(
+        (requests as Entry[]).filter((request) => available.has(request.pack)),
+      );
+      select("");
+      setDiscovery({ pack: packId, entity });
+      setSelecting(true);
+    } finally {
+      setBusy(false);
+    }
+  }
   if (selecting && pack) {
     return (
       <ContextReview
@@ -212,14 +238,19 @@ function Workspace({
                 provider: entry.provider,
                 model: entry.model,
               }
-            : draft
+            : { ...draft, pack: pack.id }
         }
+        initialEntity={discovery?.entity}
         previous={entry?.assembly}
         format={format}
-        cancel={() => setSelecting(false)}
+        cancel={() => {
+          setDiscovery(undefined);
+          setSelecting(false);
+        }}
         saved={(record) => {
           setHistory([record, ...history]);
           select(record.id);
+          setDiscovery(undefined);
           setSelecting(false);
           edit({});
         }}
@@ -260,6 +291,7 @@ function Workspace({
         </>
       ) : (
         <>
+          <EntityPackDiscovery format={format} choose={reviewDiscovered} />
           <label>
             {t.pack}
             <select

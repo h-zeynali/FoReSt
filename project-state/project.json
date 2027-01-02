@@ -8,28 +8,29 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "cdb1032da9fc8326a5d1e0ad57526023b100aa63",
+    "commit": "513ed4db7fc23171248876f952449b2de1424450",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 42,
-    "approvedHead": "033918e495c64958e7822acede72d5feed2c0c28",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53277691427",
-    "lastIntegrated": "Confirmed person and topic retrieval within a pack"
+    "mergedReview": 43,
+    "approvedHead": "0409b43d3965040ef2265ba9c0e701a070b207f6",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53279377728",
+    "lastIntegrated": "Confirmed-link retrieval across selected activity packs"
   },
   "assignment": {
-    "id": "Cross-activity confirmed-link retrieval",
-    "branch": "feat/cross-activity-entity-retrieval",
+    "id": "Discovery of authorized packs by confirmed links",
+    "branch": "feat/entity-pack-discovery",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Retrieve confirmed linked evidence across explicitly selected activity packs in one scope.",
+    "scope": "Find saved pack versions by a current confirmed entity link in one scope and open a filtered draft.",
     "dependencies": [
       "Context Pack selection",
-      "Confirmed person and topic retrieval"
+      "Confirmed person and topic links",
+      "Cross-activity retrieval"
     ],
     "acceptance": [
-      "Attribute each selected revision to its saved activity and pack.",
-      "Deny unselected and foreign evidence, including after an activity mapping change.",
-      "Preserve legacy single-pack requests and saved reviews."
+      "List only authorized versions supported by a current confirmed link.",
+      "Keep same-name records separate and count each source capture once per pack.",
+      "Open the chosen version in normal review without saving or changing the prior draft."
     ],
     "blockers": [],
     "pending": [
@@ -38,8 +39,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review multi-pack retrieval and evidence before authorizing a merge.",
-    "candidate": "Discovery of authorized packs by confirmed links",
+    "action": "Review pack discovery and evidence before authorizing a merge.",
+    "candidate": "Broader local document retrieval evaluation",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

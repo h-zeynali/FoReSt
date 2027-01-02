@@ -20,11 +20,10 @@ For a short demo, start with the interruption, reopen the saved next action, the
 
 ## What is planned and why
 
-These are roadmap items. Current retrieval can use one saved Context Pack or [several explicitly chosen activity packs](../context-selection.md#retrieve-across-activities) with a confirmed person or topic filter. The examples below describe outcomes to validate before release.
+These are roadmap items. Current retrieval can [find saved packs by confirmed links](../context-selection.md#find-packs-by-confirmed-link) and use one saved Context Pack or [several explicitly chosen activity packs](../context-selection.md#retrieve-across-activities). The examples below describe outcomes to validate before release.
 
 | Planned improvement | Problem it addresses |
 | --- | --- |
-| Find candidate activity packs by reviewed person or topic links. | You remember who mentioned a decision or what it concerned, but cannot remember which activity or pack to select. |
 | Broader local document retrieval. Evaluate optional Everything integration, additional formats and local semantic or hybrid search separately. | The useful wording is buried in a local document, or your query uses a different phrase. The evaluation should expose false matches before adding an index. |
 | Read-only Azure DevOps Server connection. | Work item status and evidence live in the company tracker and have to be checked or copied by hand. |
 | Recovery after time away and a view of what needs attention. | Several projects changed while you were away. You need to see what moved, what is overdue, and why a next action deserves attention. |

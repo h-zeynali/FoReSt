@@ -159,3 +159,7 @@ Merged approved #41 and verified main and its CI at 38a2815. Added a scoped pack
 ## Cross-activity confirmed-link retrieval
 
 Merged approved #42 and verified main and its CI at cdb1032. Added explicit additional pack selection, per-statement pack provenance and access rechecks for multi-pack history. Production build, Ruff, Prettier, documentation checks and nine focused tests passed on Windows with Chrome. The existing Starlette transport warning appeared. Review the [cross-activity walkthrough](../docs/context-selection.md#retrieve-across-activities), PR checks and the [journal](change-journal.md#confirmed-link-retrieval-across-activities).
+
+## Pack discovery by confirmed links
+
+Merged approved #43 and verified main and its CI at 513ed4d. Added scoped metadata lookup and a desk entry point that opens the chosen version in normal filtered review. Build, Ruff, Prettier, documentation checks and eight focused tests passed on Windows with Chrome. The existing Starlette transport warning appeared. Review the [manual scenarios](../docs/context-selection.md#find-packs-by-confirmed-link), PR checks and the [journal](change-journal.md#discovery-by-confirmed-links).

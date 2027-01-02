@@ -106,18 +106,23 @@ def read_pack(db, pack_id):
 
 
 def pack_entity_links(db, pack_id):
-    if not has_table(db, "capture_entity_events"):
+    return linked_pack_rows(db, [pack_id])
+
+
+def linked_pack_rows(db, pack_ids, entity=None):
+    if not pack_ids or not has_table(db, "capture_entity_events"):
         return []
     return db.execute(
-        """SELECT DISTINCT e.id,e.kind,e.name,e.detail,l.capture,l.seq
+        """SELECT DISTINCT p.pack,e.id,e.kind,e.name,e.detail,l.capture,l.seq
            FROM pack_members p JOIN knowledge_revisions k ON k.rev=p.rev
+           JOIN json_each(?) allowed ON allowed.value=p.pack
            JOIN capture_entity_events l ON l.capture=k.source
            JOIN entities e ON e.id=l.entity
-           WHERE p.pack=? AND l.action<>'unlink' AND l.seq=(
+           WHERE (? IS NULL OR e.id=?) AND l.action<>'unlink' AND l.seq=(
                SELECT MAX(h.seq) FROM capture_entity_events h
                WHERE h.capture=l.capture AND h.entity=l.entity)
-           ORDER BY e.name_key,e.kind,e.detail_key,e.id,l.seq""",
-        (pack_id,),
+           ORDER BY e.name_key,e.kind,e.detail_key,e.id,p.pack,l.seq""",
+        (json.dumps(list(pack_ids)), entity, entity),
     ).fetchall()
 
 
