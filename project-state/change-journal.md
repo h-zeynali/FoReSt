@@ -162,6 +162,11 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 06173a1 adds the dashboard UI, shared scope navigation and browser tests for mixed-script review, evidence updates and session isolation.
 - The [walkthrough](../docs/dashboard.md), roadmap, requirements and shared checkpoint describe the two-project and source-gap scenarios. The browser workflow and regressions exceed the usual line target. Review the API, UI and documentation commits individually.
 
+## P5 integration and agent transition
+
+- Merged approved [#32](https://github.com/h-zeynali/FoReSt/pull/32) at 2e83d7b and verified local main, origin/main and the approved ae9bf7b tree.
+- The P5 handoff proposed a scoped P6 preview. The later P6 reviews implement that proposal. Historical local worktrees were clean and already in the merged history.
+
 ## P6 | Dashboard handoff preview
 
 - 0772f7c adds the read-only preview and reusable handoff draft assembly with scoped P3 and P4 input checks.

@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 77b92fd after [PR #39](https://github.com/h-zeynali/FoReSt/pull/39). The tree matches the approved head bfd548e. See [CI on the merged commit](https://github.com/h-zeynali/FoReSt/actions/runs/53267269149) and the [handoff checkpoint](project.json).
+Verified main at e3d6186 after the documentation-only [PR #33](https://github.com/h-zeynali/FoReSt/pull/33). The last application baseline is [PR #39](https://github.com/h-zeynali/FoReSt/pull/39). See [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53268427324) and the [checkpoint](project.json).
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
