@@ -1,16 +1,17 @@
 """Store attributed worker returns and compare them without applying changes."""
 
+import hashlib
 import json
 from contextlib import closing
 from datetime import UTC, datetime
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from handoff_core.models import Evidence, Scope, Target
-from handoff_core.returns import Change, ReturnReport, preview_returns
+from handoff_core.returns import Change, Receipt, ReturnReport, preview_returns
 from handoff_core.returns import Field as ReviewField
 from handoff_delivery import previous
 from handoff_preview import review_inputs
@@ -33,6 +34,29 @@ class ReturnInput(BaseModel):
     evidence: list[Annotated[str, Field(pattern=r"^(link|check)-[0-9]+$")]] = Field(
         default_factory=list, max_length=50
     )
+
+
+class DecisionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: UUID
+    field: Literal["next_step", "blocker"]
+    decision: Literal["approve", "reject", "postpone"]
+    confirmed: StrictBool
+    reason: Proposal
+    stamp: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+def decision_history(db, project, task):
+    history = {}
+    if exists(db, "handoff_return_decisions"):
+        for row in db.execute(
+            """SELECT d.id,d.submission,d.field,d.decision,d.reason,d.revision,d.recorded
+               FROM handoff_return_decisions d JOIN handoff_returns r ON r.id=d.submission
+               WHERE r.project=? AND r.task=? ORDER BY d.seq""",
+            (str(project), task),
+        ):
+            history.setdefault((row["submission"], row["field"]), []).append(dict(row))
+    return history
 
 
 def packet_refs(packet, available):
@@ -127,29 +151,61 @@ def compare(db, project, task, item, available):
                 }
             )
 
+    decisions = decision_history(db, project, task)
+    receipts = [
+        Receipt(report, change.field, history[-1]["decision"])
+        for report in core_reports
+        for change in report.changes
+        if (history := decisions.get((report.submission, change.field.key)))
+        and history[-1]["decision"] != "postpone"
+    ]
     review = preview_returns(
         Scope(target, tuple(evidence)),
         current,
         core_reports,
         (ref for ref in evidence.values() if ref is not None),
+        receipts=receipts,
     )
+    approved_fields = {
+        event["field"]
+        for history in decisions.values()
+        for event in history
+        if event["revision"] == target.revision and event["decision"] == "approve"
+    }
+    differences = []
+    for row in review.execution:
+        field = row.change.field.key
+        history = decisions.get((row.report.submission, field), [])
+        approval_blockers = []
+        if row.competing:
+            approval_blockers.append("unresolved_conflict")
+        if field in approved_fields and row.previous is None:
+            approval_blockers.append("approval_exists")
+        difference = {
+            "report": row.report.submission,
+            "field": field,
+            "before": row.change.before,
+            "current": row.current,
+            "proposed": row.change.proposed,
+            "blockers": row.blockers,
+            "competing": row.competing,
+            "matching": row.matching,
+            "approval_blockers": approval_blockers,
+            "decision_history": history,
+            "finalized": row.previous is not None,
+        }
+        stamp = hashlib.sha256(
+            json.dumps(
+                [str(project), task, target.revision, row.missing, difference],
+                sort_keys=True,
+            ).encode()
+        ).hexdigest()
+        differences.append(dict(difference, stamp=stamp))
     return {
         "revision": target.revision,
         "packets": packets,
         "reports": reports,
-        "differences": [
-            {
-                "report": row.report.submission,
-                "field": row.change.field.key,
-                "before": row.change.before,
-                "current": row.current,
-                "proposed": row.change.proposed,
-                "blockers": row.blockers,
-                "competing": row.competing,
-                "matching": row.matching,
-            }
-            for row in review.execution
-        ],
+        "differences": differences,
     }
 
 
@@ -226,5 +282,79 @@ def router(connect):
                 ),
             )
             return {"id": str(item.id), "received_at": received}
+
+    @api.post(BASE + "/{submission}/decisions")
+    def decide(project: UUID, task: str, submission: UUID, item: DecisionInput):
+        if not item.confirmed:
+            raise HTTPException(422, "confirmation_required")
+        payload = item.model_dump_json()
+        with closing(connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            if exists(db, "handoff_return_decisions"):
+                saved_decision = db.execute(
+                    "SELECT * FROM handoff_return_decisions WHERE id=?",
+                    (str(item.id),),
+                ).fetchone()
+                if saved_decision:
+                    if (
+                        saved_decision["project"],
+                        saved_decision["task"],
+                        saved_decision["submission"],
+                        saved_decision["payload"],
+                    ) != (
+                        str(project),
+                        task,
+                        str(submission),
+                        payload,
+                    ):
+                        raise HTTPException(409, "decision_conflict")
+                    return {
+                        "id": saved_decision["id"],
+                        "recorded": saved_decision["recorded"],
+                    }
+            _, current, _, available, _, _ = review_inputs(
+                db, project, task, allow_changed_task=True
+            )
+            review = compare(db, project, task, current, available)
+            row = next(
+                (
+                    r
+                    for r in review["differences"]
+                    if r["report"] == str(submission) and r["field"] == item.field
+                ),
+                None,
+            )
+            if row is None:
+                raise HTTPException(404, "proposal_missing")
+            if row["stamp"] != item.stamp or row["finalized"]:
+                raise HTTPException(409, "review_again")
+            if item.decision == "approve" and (
+                row["blockers"] or row["approval_blockers"]
+            ):
+                raise HTTPException(409, "approval_blocked")
+            recorded = datetime.now(UTC).isoformat()
+            db.execute("""CREATE TABLE IF NOT EXISTS handoff_return_decisions(
+                seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, project TEXT NOT NULL,
+                task TEXT NOT NULL, submission TEXT NOT NULL REFERENCES handoff_returns(id),
+                field TEXT NOT NULL, decision TEXT NOT NULL, reason TEXT NOT NULL,
+                revision TEXT NOT NULL, recorded TEXT NOT NULL, payload TEXT NOT NULL)""")
+            db.execute(
+                """INSERT INTO handoff_return_decisions(
+                    id,project,task,submission,field,decision,reason,revision,recorded,payload)
+                    VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    str(item.id),
+                    str(project),
+                    task,
+                    str(submission),
+                    item.field,
+                    item.decision,
+                    item.reason,
+                    review["revision"],
+                    recorded,
+                    payload,
+                ),
+            )
+            return {"id": str(item.id), "recorded": recorded}
 
     return api

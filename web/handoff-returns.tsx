@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { ReturnDecision, type DecisionReview } from "./handoff-return-decision";
 import { local } from "./desk-api";
 
 type Package = {
@@ -17,7 +18,7 @@ type Report = {
   stale: boolean;
   missing: string[];
 };
-type Difference = {
+type Difference = DecisionReview & {
   report: string;
   field: "next_step" | "blocker";
   before: string | null;
@@ -72,6 +73,7 @@ const t = {
     changed_value: "Current value changed",
     already_current: "Already current",
     missing_evidence: "Missing evidence",
+    finalized: "Review recorded",
   },
 };
 
@@ -320,6 +322,15 @@ export function HandoffReturns({
                         {t.matching} · {d.matching.length}
                       </p>
                     )}
+                    <ReturnDecision
+                      key={d.stamp}
+                      path={path + "/" + r.id + "/decisions"}
+                      field={d.field}
+                      review={d}
+                      format={format}
+                      refresh={refresh}
+                      refreshing={busy}
+                    />
                   </section>
                 ))}
             </details>
