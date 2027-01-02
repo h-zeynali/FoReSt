@@ -40,6 +40,8 @@ These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [propos
 | AC-25 | Cancel, edit the prompt, simulate denied evidence before approval, lose a successful save response and retry. Restart with newer knowledge, then reopen a pre-selection request. | Cancellation leaves no record. Changed or denied material needs review. Retry saves once. Each history entry reproduces its original material. Only explicit copy writes the clipboard. No app transmission or knowledge edits. |
 | AC-26 | Select part of one earlier response and simulate changing accounts using a different provider label. | Only the chosen excerpt appears with provenance and an unverified label. The original request retains its responses. |
 
+The [local document benchmark](../local-document-retrieval-evaluation.md) exercises post-import coverage, mistaken matches, scope and quote provenance for the retrieval and source-boundary aspects of AC-07, AC-16 and AC-20. Direct document discovery remains outside this evaluation.
+
 ## Proposed project continuity checks
 
 Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects. Apply AC-17 above to FoReSt development separately. [P1](../projects.md) exercises AC-27 for navigation and tasks and keeps legacy labels unassigned. [P2](../projects.md#activity-scope) extends selection and tests AC-28. [P3](../linked-knowledge.md) exercises AC-29. [P4](../execution-state.md) exercises AC-30 and the evidence portion of AC-31. [P7](../readiness-assessment.md) exercises the manual review and reconciliation paths for AC-34 and AC-35. [P5](../dashboard.md) exercises the AC-30 and AC-31 portfolio and dashboard paths. Integrated handoff delivery remains planned.

@@ -38,6 +38,8 @@ The directory check lists Facilities and Hardware as candidates and zero confirm
 
 The same-name extra hit remains visible in ordinary text selection. Selecting a confirmed identity narrows the preview to its linked evidence. Use the same cases to compare future retrieval rules. Add labeled cases before claiming wider coverage.
 
+The [local document benchmark](local-document-retrieval-evaluation.md) extends the same measurements to approved Markdown and Obsidian imports, quote provenance, revocation and frozen statements.
+
 ## Repeat the same-name case in the app
 
 Follow the [isolated workspace setup](handoff-delivery.md#set-up-an-isolated-trial). Save “Alex Morgan Facilities review noted the elevator inspection” and “Alex Morgan Hardware review noted the bench calibration” as two separate captures. Add both as observations to the same activity in [Knowledge & context](knowledge-context.md) and approve a pack. Use [AI Request Desk selection](context-selection.md#compare-two-questions-over-one-version) with Minimal coverage and `Alex Morgan` as Search terms. Expect both observations. Try `Alex Morgan Hardware`, then pin Hardware and exclude Facilities. Confirm that the last preview contains just the intended statement. Cancel the review when done.

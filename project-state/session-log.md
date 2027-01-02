@@ -163,3 +163,7 @@ Merged approved #42 and verified main and its CI at cdb1032. Added explicit addi
 ## Pack discovery by confirmed links
 
 Merged approved #43 and verified main and its CI at 513ed4d. Added scoped metadata lookup and a desk entry point that opens the chosen version in normal filtered review. Build, Ruff, Prettier, documentation checks and eight focused tests passed on Windows with Chrome. The existing Starlette transport warning appeared. Review the [manual scenarios](../docs/context-selection.md#find-packs-by-confirmed-link), PR checks and the [journal](change-journal.md#discovery-by-confirmed-links).
+
+## 2027-01-02 | Codex | Local document retrieval evaluation
+
+Verified merged #44 and main at 79dda46. The approved scope covers evaluation only. The disposable benchmark reproduced one wrong-person match for a bare name, no wrong-person result after explicit review, successful mixed-script retrieval and the expected synonym miss. Cross-project previews returned 404 and the revoked quote returned 409. The frozen statement remained visible. Sixteen focused tests, Ruff and the text and JSON commands passed. The existing Starlette TestClient deprecation warning remains. Review the [user walkthrough](../docs/local-document-retrieval-evaluation.md#reproduce-the-result-in-the-web-app) and seek separate merge approval.
