@@ -1,3 +1,5 @@
-# P6 | Decisions on individual return proposals
+# Agent handoff after PR #37
 
-Codex owns feat/handoff-return-decisions from 17d75a1. The owner approved #36 and assigned recording approval, rejection and postponement independently per proposal. Review [the walkthrough](../docs/handoff-return-decisions.md#manual-check), including replay and stale comparison. The owner explicitly deferred applying proposed changes. [Draft #33](https://github.com/h-zeynali/FoReSt/pull/33) remains separate. This PR requires explicit owner approval before merge.
+The owner approved PR #37. Its decision-recording work is integrated in main at 77c6238. The previous implementation assignment is closed.
+
+No application work is assigned. Start with [AGENTS.md](../AGENTS.md), the [checkpoint](project.json) and [next steps](next-steps.md). Reconcile newer Git and GitHub state before making edits. The owner previously deferred applying proposals. A recorded approval has no application effect.

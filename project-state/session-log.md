@@ -127,3 +127,7 @@ Merged approved #35 as 766c01f and verified local and remote main, the approved 
 ## 2027-01-02 | Codex | P6 per-proposal decisions
 
 Merged approved #36 at 17d75a1 and verified local and remote main, the approved tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53224906382). See the [journal](change-journal.md) for branch commits. All 104 tests passed on Windows with Chrome, along with build, Prettier and Ruff. Starlette's transport warning and intermittent Pydantic alias warnings appeared in the concurrent API tests. This slice records independent receipts without applying changes. Review the branch and await separate merge approval.
+
+## 2027-01-02 | Codex | Agent transition
+
+Merged approved #37, verified the tree and local and remote main at 77c6238, and checked [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53226666669). Local production build, focused Ruff and eight Windows Chrome intake and decision tests passed. The existing Starlette TestClient deprecation warning remains. No local branch was outside main history. The only fetched remote branch outside main was docs/p5-handoff (#33). Left user data, branch refs and the draft intact. Publish the handoff separately for review. The incoming agent starts from main and the [next steps](next-steps.md) while awaiting the owner's scope.

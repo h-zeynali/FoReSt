@@ -30,6 +30,6 @@ Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommenda
 - Follow [controlled operations](docs/workflows/context-refresh-workflow.md) and [AI requests](docs/workflows/ai-request-workflow.md).
 - Check [current state](project-state/current-state.md), [web delivery decision](docs/architecture/decisions/ADR-005-web-delivery.md) and [roadmap](docs/plans/roadmap.md). The [PR-000 plan](docs/plans/pr-000-proposal.md) is historical.
 
-Coding agents must start with [AGENTS.md](AGENTS.md).
+Coding agents must start with [AGENTS.md](AGENTS.md) and the [current handoff](project-state/next-steps.md).
 
 The [technical baseline](docs/plans/technical-baseline.md) records the first web workflow and its approved stack.
