@@ -185,3 +185,8 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 714e4d8 persists one explicit review decision per action with scoped retry and conflict checks. The receipt is separate from task state.
 - bbe535b adds per-proposal Dashboard controls and history. Tests cover independent fields, replay, stale and competing approvals, concurrent writes and RTL.
 - Guides and state describe the manual trials and pending application work. Server and UI commits are separate to keep the larger integration reviewable.
+
+## Agent handoff after PR #37
+
+- Merged approved [#37](https://github.com/h-zeynali/FoReSt/pull/37) as 77c6238. The merged tree matches 70403e2. Local main and origin/main matched after fast-forward.
+- Refreshed the checkpoint and startup pointers. The source code for P6 decision review is already integrated. Applying decisions remains unassigned. Historical branches and [draft #33](https://github.com/h-zeynali/FoReSt/pull/33) are preserved.

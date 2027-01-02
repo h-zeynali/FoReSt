@@ -8,19 +8,19 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "17d75a1c72fd4ad4fe9d2dd6673e3b4ee9313330",
+    "commit": "77c62381f634d73ddac7e3684b08c245cff13126",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 36,
-    "approvedHead": "7a37059861f5f29f06d919d487454a7be438a8e4",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53224906382",
-    "lastIntegrated": "AC-33 worker return intake and comparison"
+    "mergedReview": 37,
+    "approvedHead": "70403e2e18b31bbb50671400a8ec3374ffe147e8",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53226666669",
+    "lastIntegrated": "AC-33 per-proposal decisions"
   },
   "assignment": {
     "id": "AC-33 per-proposal decisions",
     "branch": "feat/handoff-return-decisions",
     "owner": "Project owner",
     "worker": "Codex",
-    "status": "prepared_for_review",
+    "status": "merged",
     "scope": "Record independent approval, rejection and postponement receipts without applying changes.",
     "dependencies": [
       "AC-33 return intake and comparison",
@@ -31,13 +31,11 @@
       "Block stale, unsupported or competing approval while preserving task and knowledge state."
     ],
     "blockers": [],
-    "pending": [
-      "Check the branch review and exact head. Obtain explicit owner approval before any merge."
-    ]
+    "pending": []
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review this PR and verify CI. Obtain explicit owner approval for merge and for the next implementation separately.",
+    "action": "The incoming agent verifies current main and reads next-steps.md. Wait for the owner's scope before implementing approved-change application.",
     "candidate": "AC-33 separately authorized application of approved changes",
     "implementationAuthorized": false,
     "openQuestions": [
