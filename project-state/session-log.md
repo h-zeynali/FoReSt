@@ -187,3 +187,7 @@ Both checks passed on #48. Local main and origin/main matched 01b35bc, whose tre
 ## 2027-01-02 | Codex | Stage 4B
 
 Verified #49 at 04d9f9a and matched the reviewed tree bcfd5d4. Nine targeted tests and Ruff passed. Three local runs covered RAM, a new disk cache and reuse in a fresh process. Both paths met the top-three gate. The fresh process rebuilt zero passage vectors. The existing Starlette TestClient deprecation warning remains. Review the [report](../docs/semantic-retrieval-evaluation.md) before assigning stage 5.
+
+## 2027-01-02 | Codex | Stage 5 assignment
+
+Merged approved #50 at 3f97741 after both CI checks passed. Fast-forwarded main and verified the reviewed tree. Prepared the [Agent 1 brief](../docs/plans/stage-5-hybrid-handoff.md) for independent RRF evaluation of both paths. No runtime changes or Stage 5 implementation were made. Review this documentation branch before the next checkpoint.

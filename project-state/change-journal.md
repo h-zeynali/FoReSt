@@ -261,3 +261,7 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 ## Stage 4B offline semantic evaluation
 
 2027-01-02 | Verified the merge of [#49](https://github.com/h-zeynali/FoReSt/pull/49) at 04d9f9a. Ran pinned E5 Small on CPU in a separate environment. [Results and reproduction](../docs/semantic-retrieval-evaluation.md) show four recovered cases in each path and additional false positives.
+
+## Stage 5 hybrid handoff
+
+2027-01-02 | Verified #50 on main at 3f97741. Added the Agent 1 assignment, updated the roadmap and project checkpoint, and recorded the separate evaluation and review boundaries. The brief covers both Sources and Context Pack and retains PDF as last priority.

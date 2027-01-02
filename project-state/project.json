@@ -8,39 +8,39 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "04d9f9a9ddb98ffda4e23c1bad70ecd3d6458379",
+    "commit": "3f9774141ce2aaa6dcb05482059cde0345a57509",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 49,
-    "approvedHead": "bcfd5d41ca4e120ad919b6e140995ba7c600dc4e",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53307652695",
-    "lastIntegrated": "Bilingual lexical retrieval baseline"
+    "mergedReview": 50,
+    "approvedHead": "f6839cc1766de2246a7ab66b8de61f93001e6846",
+    "checks": "https://github.com/h-zeynali/FoReSt/pull/50",
+    "lastIntegrated": "Offline E5 Small semantic evaluation"
   },
   "assignment": {
-    "id": "Stage 4B offline semantic evaluation",
-    "branch": "feat/local-semantic-evaluation",
+    "id": "Stage 5 hybrid RRF evaluation",
+    "branch": "feat/hybrid-rrf-evaluation",
     "owner": "Project owner",
-    "worker": "Codex",
-    "status": "prepared_for_review",
-    "scope": "Compare offline E5 Small with lexical ranking on the stage 4A fixtures.",
+    "worker": "Agent 1",
+    "status": "authorized_for_implementation",
+    "scope": "Evaluate offline reciprocal rank fusion independently for Sources and Context Pack.",
     "dependencies": [
-      "Approved source scan and search",
-      "Saved pack preview",
-      "Local retrieval evaluation plan"
+      "Stage 4A lexical baseline",
+      "Stage 4B pinned offline E5 Small"
     ],
     "acceptance": [
-      "Produce repeatable rankings and evidence references for both routes.",
-      "Record bilingual misses, false positives and access checks."
+      "Compare lexical, semantic and hybrid top-three results on the same fixtures for each path.",
+      "Report recovered and lost witnesses, exact-term ranks, false positives and access checks.",
+      "Keep runtime integration outside scope and document reproduction."
     ],
     "blockers": [],
     "pending": [
-      "Review the E5 Small findings and obtain separate merge approval."
+      "Agent 1 to create an independent worktree or checkout and submit a PR for review."
     ]
   },
   "next": {
-    "owner": "Project owner",
-    "action": "Review the offline semantic results and scope stage 5 independently per path.",
-    "candidate": "Compare hybrid ranking in a separately approved evaluation.",
-    "implementationAuthorized": false,
+    "owner": "Agent 1",
+    "action": "Implement Stage 5 offline RRF evaluation from verified main.",
+    "candidate": "Review per-path results before any runtime integration decision.",
+    "implementationAuthorized": true,
     "openQuestions": [
       "OQ-12",
       "OQ-13"
@@ -75,6 +75,8 @@
     "productDemo": "docs/product/forest-in-practice.md",
     "localDocumentEvaluation": "docs/local-document-retrieval-evaluation.md",
     "localDocumentSearch": "docs/local-document-search.md",
-    "lexicalBaseline": "docs/lexical-retrieval-baseline.md"
+    "lexicalBaseline": "docs/lexical-retrieval-baseline.md",
+    "semanticEvaluation": "docs/semantic-retrieval-evaluation.md",
+    "hybridHandoff": "docs/plans/stage-5-hybrid-handoff.md"
   }
 }
