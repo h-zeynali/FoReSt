@@ -1,6 +1,7 @@
 """Local approvals and pasted replies. Pack members stay in the context store."""
 
 import json
+from collections import Counter
 from contextlib import closing
 from datetime import UTC, datetime
 from typing import Annotated, Literal
@@ -16,6 +17,7 @@ from assembly import (
     assemble,
     extra_pack_dependencies,
     has_table,
+    linked_pack_rows,
     pack_entity_links,
     pack_group,
 )
@@ -61,6 +63,50 @@ class Decision(BaseModel):
 
 def router(connect):
     api = APIRouter(prefix="/api/ai-desk")
+
+    @api.get("/discovery/entities")
+    def discovery_entities(project: Project = None):
+        with closing(connect()) as db:
+            db.execute("BEGIN")
+            return list(
+                {
+                    row["id"]: {
+                        key: row[key] for key in ("id", "kind", "name", "detail")
+                    }
+                    for row in linked_pack_rows(db, Scope(db, project).packs())
+                }.values()
+            )
+
+    @api.get("/discovery/packs")
+    def discover(entity: UUID, project: Project = None):
+        with closing(connect()) as db:
+            db.execute("BEGIN")
+            scope = Scope(db, project)
+            counts = Counter(
+                row["pack"] for row in linked_pack_rows(db, scope.packs(), str(entity))
+            )
+            if not counts:
+                return []
+            packs = [
+                dict(
+                    row,
+                    activity=scope.display(row["activity"]),
+                    linked_captures=counts[row["id"]],
+                )
+                for row in db.execute(
+                    """SELECT p.id,p.activity,p.version,p.created_at FROM context_packs p
+                       JOIN json_each(?) matches ON matches.value=p.id""",
+                    (json.dumps(list(counts)),),
+                )
+            ]
+            return sorted(
+                packs,
+                key=lambda row: (
+                    row["activity"].casefold(),
+                    -row["version"],
+                    row["id"],
+                ),
+            )
 
     @api.get("/packs/{pack_id}/entities")
     def entities(

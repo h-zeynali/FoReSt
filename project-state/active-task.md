@@ -1,3 +1,3 @@
-# Retrieve evidence across activity packs
+# Discover packs by confirmed links
 
-The owner approved #42 and assigned confirmed-link retrieval across selected authorized activities. Codex owns feat/cross-activity-entity-retrieval from cdb1032. Verify evidence attribution, exclusion of other scopes, and access rechecks for saved multi-pack history. The new PR requires separate merge approval.
+The owner approved #43 and assigned pack discovery by confirmed person or topic. Codex owns feat/entity-pack-discovery from 513ed4d. Find matching saved versions in the active scope and start a filtered draft with a user-selected pack. The new PR requires separate merge approval.

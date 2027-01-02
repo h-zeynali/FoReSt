@@ -164,3 +164,7 @@ The owner assigned retrieval by confirmed person or topic links. Use one explici
 ## Confirmed-link retrieval across activities
 
 The owner assigned retrieval across authorized activity packs. Allow one explicitly chosen saved version per activity within the current scope. Applying this check to both preview and approval prevents a pack ID from bypassing the boundary. Persist pack dependencies in the existing snapshot and recheck all of them before reading history or accepting a reply. This preserves issued snapshots without showing a partial request after a pack moves. Reusing these replies as knowledge or prior exchanges requires a separate design that preserves every pack dependency.
+
+## Pack discovery by confirmed links
+
+The owner assigned discovery by confirmed person or topic. Derive results from saved versions in the current scope and reuse current capture link resolution. Separate people by stable ID, count each linked capture once per pack, and list historical matches newest first within each activity. Return metadata and let the user open a filtered draft. Choosing a discovery result neither approves a request nor replaces the previous draft.

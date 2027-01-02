@@ -127,6 +127,7 @@ type Props = {
   history: Entry[];
   items: Map<number, Item>;
   initial: Draft;
+  initialEntity?: string;
   previous?: Review;
   format: Intl.DateTimeFormat;
   cancel: () => void;
@@ -165,6 +166,7 @@ export function ContextReview({
   history,
   items,
   initial,
+  initialEntity,
   previous,
   format,
   cancel,
@@ -176,6 +178,7 @@ export function ContextReview({
   }));
   const [options, setOptions] = useState<Options>(() => ({
     ...(previous?.manifest.options ?? defaults),
+    ...(initialEntity ? { entity: initialEntity } : {}),
     exchanges: [],
   }));
   const [sources, setSources] = useState(new Map<string, Capture>());

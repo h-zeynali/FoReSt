@@ -225,3 +225,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Merged approved [#42](https://github.com/h-zeynali/FoReSt/pull/42) at cdb1032 and verified its tree against 033918e.
 - Extended the picker and assembly to explicit authorized pack selections, with per-statement pack attribution and dependency-based checks for saved history. Added browser and API regressions for a second activity and scope changes.
 - Updated the [cross-activity walkthrough](../docs/context-selection.md#retrieve-across-activities) and documented the boundaries on reply reuse.
+
+## Discovery by confirmed links
+
+- Merged approved [#43](https://github.com/h-zeynali/FoReSt/pull/43) at 513ed4d and verified its tree against 0409b43.
+- Added read-only discovery endpoints, a desk picker and direct entry into filtered review. Tests cover same-name identities, current links, version ordering, capture counts and project isolation.
+- Updated the [discovery walkthrough](../docs/context-selection.md#find-packs-by-confirmed-link), acceptance criteria and roadmap.
