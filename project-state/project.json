@@ -8,29 +8,28 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "f5017aa239a42852d1125ea9695d281514938a1f",
+    "commit": "77b92fd6d7227e79cac19477d258d3c751ff0ea5",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 38,
-    "approvedHead": "a8838204920b2dff754ab22c5b33b76e4c40a354",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53265010560",
-    "lastIntegrated": "Repository handoff after AC-33 per-proposal decisions"
+    "mergedReview": 39,
+    "approvedHead": "bfd548ecef7c182853ca4001beaa3850c0bddc58",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53267269149",
+    "lastIntegrated": "AC-33 approved execution proposal application"
   },
   "assignment": {
-    "id": "AC-33 approved execution proposal application",
-    "branch": "feat/handoff-return-application",
+    "id": "Local person and topic matching",
+    "branch": "feat/local-entity-matching",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Confirm and apply a current approved Next step or Blocker with a durable application event.",
+    "scope": "Review existing local person or topic candidates and explicitly create, link or unlink records from the original capture.",
     "dependencies": [
-      "P4 execution history",
-      "AC-33 individual approval receipts",
-      "Current scoped citations"
+      "Quick Capture Inbox",
+      "Local SQLite storage"
     ],
     "acceptance": [
-      "Recheck the comparison, approval receipt, scope and evidence before application.",
-      "Append one execution revision per receipt and replay its result on retry.",
-      "Preserve the reporting stage, outcome review, knowledge and other scopes."
+      "Keep same-name records distinct and match mixed Unicode text.",
+      "Persist a link only after approval and guard retries and stale reviews.",
+      "Retain the original capture and append a link history."
     ],
     "blockers": [],
     "pending": [
@@ -39,8 +38,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the new AC-33 PR and its checks before any approved merge.",
-    "candidate": "Local entity matching with explicit review",
+    "action": "Review the entity matching PR and manual walkthrough before approving any merge.",
+    "candidate": "Retrieval evaluation with known evidence and ambiguous names",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -70,6 +69,7 @@
     "preview": "docs/handoff-preview.md",
     "delivery": "docs/handoff-delivery.md",
     "returns": "docs/handoff-return-review.md",
-    "decisionsGuide": "docs/handoff-return-decisions.md"
+    "decisionsGuide": "docs/handoff-return-decisions.md",
+    "entityMatching": "docs/entity-matching.md"
   }
 }

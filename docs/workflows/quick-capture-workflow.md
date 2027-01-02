@@ -20,6 +20,8 @@ GET /api/interpretations returns saved decisions newest first. POST /api/interpr
 
 **Planned project selection** — Keep UC-08 frictionless. At review, resolve a suggestion through the [shared project list](../product/project-knowledge.md) or explicitly create a project inline. Cancel leaves the draft intact. Selecting a project grants no permission to assign, share, accept or switch work.
 
+[Person and topic review](../entity-matching.md) is available on an original capture independently of classification. Confirm a link only after identifying the intended local record. Ambiguous names can stay unresolved.
+
 ## PROPOSED — delivery and failure handling
 
 Start with dashboard entry. Later expose approved Obsidian note and daily journal imports and Azure DevOps synchronization as [source channels](../architecture/source-integration.md). Do not duplicate external records on repeat sync. Creating an external note needs its own permission. No automatic work-item writes.

@@ -137,3 +137,7 @@ Merged approved #37, verified the tree and local and remote main at 77c6238, and
 Merged approved #38 at f5017aa. Local main and origin/main matched and the merged tree matched the approved head. [Main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53265010560) passed. Draft #33 has historical state conflicts and remains open.
 
 8131525 adds separate application and replay with execution history. Local production build, Prettier, Ruff and all 107 tests passed on Windows with Chrome. The existing Starlette transport and Pydantic alias warnings appeared. See the [journal](change-journal.md#p6--apply-one-approved-return-proposal) for the changed surfaces. Review the [application walkthrough](../docs/handoff-return-decisions.md#apply-an-approved-proposal) and the [next steps](next-steps.md) before approving the new PR.
+
+## 2027-01-02 | Codex | Local person and topic matching
+
+Merged approved #39 at 77b92fd and verified its tree against bfd548e and its [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53267269149). Commit 2fc6dad adds the scoped Inbox review and tests. The production build, Prettier, Ruff, local Markdown link checks and 110 tests passed on Windows with Chrome. The existing Starlette transport and Pydantic alias warnings appeared. Review the [manual scenarios](../docs/entity-matching.md#manual-check) before merge. The next candidate is retrieval evaluation with known evidence and ambiguous names.

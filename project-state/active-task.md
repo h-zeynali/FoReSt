@@ -1,3 +1,3 @@
-# AC-33 | Apply an approved execution proposal
+# Local person and topic matching
 
-The owner approved continuing with AC-33 after the pending handoff review. Codex owns feat/handoff-return-application from f5017aa. This slice covers the Dashboard confirmation, application to one current execution field per receipt and durable replay. Review the [application contract and manual checks](../docs/handoff-return-decisions.md#apply-an-approved-proposal). Merge requires owner approval for the new PR.
+The owner approved PR #39 and assigned local matching with explicit confirmation. Codex owns feat/local-entity-matching from 77b92fd. The slice covers the shared Quick Capture Inbox, a local directory, suggestions, approved links and reversible link history. See the [walkthrough](../docs/entity-matching.md#manual-check) for tests of same-name choices, mixed text, stale reviews and restarts. The new PR requires separate merge approval.

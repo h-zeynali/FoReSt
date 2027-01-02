@@ -25,6 +25,8 @@
 | AC-19 | Disable Internet access and launch the browser UI with its local server. Simulate a save failure. | UI assets load locally. No outbound traffic. Unsaved input remains available, no false success appears and explicit retry saves once. |
 | AC-20 | Request person or strategy context with a conflicting observation and a same-name candidate. | Evidence, assumptions and unresolved identity remain distinct. No automatic judgment, profile merge or destructive replacement. |
 
+[Local person and topic review](../entity-matching.md#manual-check) covers AC-20's same-name ambiguity at capture time. Broader person and strategy context retrieval remains open.
+
 ## Proposed Context Selection and Assembly
 
 These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [proposed design](../plans/context-selection-assembly.md). [Selection tests](../context-selection.md#api-and-verification) cover A–D, including the [history walkthrough](../context-selection.md#quote-an-earlier-exchange). Use synthetic data and a recording clipboard.
