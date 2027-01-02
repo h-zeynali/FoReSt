@@ -123,3 +123,7 @@ Merged approved #34 as 91081f8 and verified local and remote main, the approved 
 ## 2027-01-02 | Codex | P6 worker returns
 
 Merged approved #35 as 766c01f and verified local and remote main, the approved tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53223362849). A Git merge simulation of draft #33 found content conflicts in active-task, current-state, next-steps, project.json, change-journal and session-log. The draft branch was preserved. See [journal](change-journal.md) for commits. The Windows and Chrome suite passed all 100 tests. Build, Prettier and Ruff passed. Starlette's transport warning and a Pydantic alias warning in the existing concurrent project test appeared in the local run. Review this slice before merge. No decisions or task updates are performed by intake.
+
+## 2027-01-02 | Codex | P6 per-proposal decisions
+
+Merged approved #36 at 17d75a1 and verified local and remote main, the approved tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53224906382). See the [journal](change-journal.md) for branch commits. All 104 tests passed on Windows with Chrome, along with build, Prettier and Ruff. Starlette's transport warning and intermittent Pydantic alias warnings appeared in the concurrent API tests. This slice records independent receipts without applying changes. Review the branch and await separate merge approval.

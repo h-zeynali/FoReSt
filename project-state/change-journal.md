@@ -179,3 +179,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 0ecd964 adds package-bound storage and a query-only comparison using the offline return core.
 - a592640 adds Dashboard intake, return history and API and RTL browser tests. Tests cover identity, replay, stale and competing reports and missing references.
 - Guides and state describe proposed next decisions and how to repeat the verification. Separate server and UI review to cover both data scope and task workflow.
+
+## P6 | Per-proposal decisions
+
+- 714e4d8 persists one explicit review decision per action with scoped retry and conflict checks. The receipt is separate from task state.
+- bbe535b adds per-proposal Dashboard controls and history. Tests cover independent fields, replay, stale and competing approvals, concurrent writes and RTL.
+- Guides and state describe the manual trials and pending application work. Server and UI commits are separate to keep the larger integration reviewable.

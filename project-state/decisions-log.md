@@ -140,3 +140,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## P6 worker return intake
 
 2027-01-02 | The owner approved merging #35 and assigned durable return intake and read-only comparison. Store the original pasted report and its attributed author against the exact approved package. Keep the handoff's task and execution revisions and derive the base fields from its P4 event. Use explicit Next step and Blocker proposals and approved package citations. Allow delayed reports on a still-scoped task. Display stale, missing and competing results independently of task or knowledge writes. Receiving a report conveys no verification or acceptance.
+
+## P6 individual review receipts
+
+2027-01-02 | The owner approved merging #36 and assigned recording a decision for each return proposal. Append receipts with choice, reason, local client approval ID, time and reviewed revision. Approve and Reject finalize the review of that proposal. Postpone leaves it open. Require a current proposal stamp and reject approval of stale, unsupported or competing proposals. Keep one approval per field at the same task and execution revision. A receipt authorizes no assignment, knowledge, acceptance or application write in this slice.
