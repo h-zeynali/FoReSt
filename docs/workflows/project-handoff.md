@@ -27,7 +27,7 @@ The [dashboard handoff](../handoff-delivery.md) supports AC-32 with preview, sep
 
 ## Return or interrupt work
 
-[Worker returns](../handoff-return-review.md) saves the original report against its approved package and compares proposed execution fields. [Per-proposal review](../handoff-return-decisions.md) records independent decisions and preserves current state. Application remains a separate workflow.
+[Worker returns](../handoff-return-review.md) saves the original report against its approved package and compares proposed execution fields. [Per-proposal review](../handoff-return-decisions.md) records independent decisions. [Separate application](../handoff-return-decisions.md#apply-an-approved-proposal) rechecks evidence and commits a current approved execution change once.
 
 Return an attributable report even if blocked. Include project, task, worker, base and resulting revisions, completed work, changed files or other artifacts, checks and outcomes including untested cases, decisions and reasons, assumptions, documentation status, pending work, blockers and exact next action with owner. Link evidence and distinguish local drafts from published or accepted results.
 

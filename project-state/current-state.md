@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 77c6238 after [PR #37](https://github.com/h-zeynali/FoReSt/pull/37). Its tree matches the approved head 70403e2. See [CI on the merged commit](https://github.com/h-zeynali/FoReSt/actions/runs/53226666669) and the [handoff checkpoint](project.json). Main includes P1 through P5, P7 readiness, P6 delivery, durable return comparison and individual proposal decisions.
+Verified main at f5017aa after [PR #38](https://github.com/h-zeynali/FoReSt/pull/38). See [CI on the merged commit](https://github.com/h-zeynali/FoReSt/actions/runs/53265010560) and the [handoff checkpoint](project.json). Main includes P1 through P5, P7 readiness, P6 delivery, durable return comparison and individual proposal decisions.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-[AC-33 per-proposal decisions](../docs/handoff-return-decisions.md) are integrated. They record approval, rejection or postponement with reasons and history. Applying approved proposals remains separate. No runtime implementation is assigned for the handoff.
+[AC-33 per-proposal decisions](../docs/handoff-return-decisions.md) are integrated. They record approval, rejection or postponement with reasons and history. The application feature branch adds [separate confirmation](../docs/handoff-return-decisions.md#apply-an-approved-proposal) for supported execution proposals. It is awaiting review.

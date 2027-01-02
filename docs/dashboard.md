@@ -43,3 +43,5 @@ Open [Handoff preview](handoff-preview.md) in an assigned task's details to insp
 After reviewing the text, approve a [local package](handoff-delivery.md) and open it to copy the saved version.
 
 Open [Worker returns](handoff-return-review.md) to record a report against an approved package and compare proposed next steps or blockers with current state.
+
+Record a decision on each proposal and [confirm application](handoff-return-decisions.md#apply-an-approved-proposal) separately to update the task direction.

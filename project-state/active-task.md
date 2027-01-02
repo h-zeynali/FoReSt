@@ -1,5 +1,3 @@
-# Agent handoff after PR #37
+# AC-33 | Apply an approved execution proposal
 
-The owner approved PR #37. Its decision-recording work is integrated in main at 77c6238. The previous implementation assignment is closed.
-
-No application work is assigned. Start with [AGENTS.md](../AGENTS.md), the [checkpoint](project.json) and [next steps](next-steps.md). Reconcile newer Git and GitHub state before making edits. The owner previously deferred applying proposals. A recorded approval has no application effect.
+The owner approved continuing with AC-33 after the pending handoff review. Codex owns feat/handoff-return-application from f5017aa. This slice covers the Dashboard confirmation, application to one current execution field per receipt and durable replay. Review the [application contract and manual checks](../docs/handoff-return-decisions.md#apply-an-approved-proposal). Merge requires owner approval for the new PR.

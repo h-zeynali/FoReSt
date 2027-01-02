@@ -8,35 +8,39 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "77c62381f634d73ddac7e3684b08c245cff13126",
+    "commit": "f5017aa239a42852d1125ea9695d281514938a1f",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 37,
-    "approvedHead": "70403e2e18b31bbb50671400a8ec3374ffe147e8",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53226666669",
-    "lastIntegrated": "AC-33 per-proposal decisions"
+    "mergedReview": 38,
+    "approvedHead": "a8838204920b2dff754ab22c5b33b76e4c40a354",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53265010560",
+    "lastIntegrated": "Repository handoff after AC-33 per-proposal decisions"
   },
   "assignment": {
-    "id": "AC-33 per-proposal decisions",
-    "branch": "feat/handoff-return-decisions",
+    "id": "AC-33 approved execution proposal application",
+    "branch": "feat/handoff-return-application",
     "owner": "Project owner",
     "worker": "Codex",
-    "status": "merged",
-    "scope": "Record independent approval, rejection and postponement receipts without applying changes.",
+    "status": "prepared_for_review",
+    "scope": "Confirm and apply a current approved Next step or Blocker with a durable application event.",
     "dependencies": [
-      "AC-33 return intake and comparison",
-      "Offline return comparison"
+      "P4 execution history",
+      "AC-33 individual approval receipts",
+      "Current scoped citations"
     ],
     "acceptance": [
-      "Review and persist each proposal independently with attribution, reason, time and revision.",
-      "Block stale, unsupported or competing approval while preserving task and knowledge state."
+      "Recheck the comparison, approval receipt, scope and evidence before application.",
+      "Append one execution revision per receipt and replay its result on retry.",
+      "Preserve the reporting stage, outcome review, knowledge and other scopes."
     ],
     "blockers": [],
-    "pending": []
+    "pending": [
+      "Owner review and explicit merge approval."
+    ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "The incoming agent verifies current main and reads next-steps.md. Wait for the owner's scope before implementing approved-change application.",
-    "candidate": "AC-33 separately authorized application of approved changes",
+    "action": "Review the new AC-33 PR and its checks before any approved merge.",
+    "candidate": "Local entity matching with explicit review",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

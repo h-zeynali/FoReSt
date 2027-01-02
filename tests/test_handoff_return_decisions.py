@@ -180,7 +180,7 @@ def test_stale_base_and_missing_evidence_block_approval(tmp_path):
 
 
 def test_decide_from_dashboard_and_reopen(tmp_path):
-    _, home, _, _, _, _, _, _, _, _ = scenario(tmp_path / "inbox.sqlite3")
+    _, home, _, task, _, _, _, _, _, _ = scenario(tmp_path / "inbox.sqlite3")
     before = state(home)
     with server(tmp_path) as url, sync_playwright() as pw:
         browser = pw.chromium.launch(channel=os.getenv("FOREST_BROWSER") or None)
@@ -228,4 +228,15 @@ def test_decide_from_dashboard_and_reopen(tmp_path):
         expect(diffs.get_by_text("Postponed", exact=True)).to_be_visible()
         assert desk.evaluate("el=>el.scrollWidth<=el.clientWidth")
         assert before == state(home)
+        next_step = diffs.filter(has_text="Proposed next step")
+        next_step.get_by_role("button", name="Apply approved change").click()
+        next_step.get_by_role("button", name="Cancel application").click()
+        assert before == state(home)
+        next_step.get_by_role("button", name="Apply approved change").click()
+        next_step.get_by_role("button", name="Confirm application").click()
+        expect(next_step.get_by_text("Applied", exact=True)).to_be_visible()
+        page.reload()
+        _, diffs = open_differences()
+        expect(diffs.get_by_text("Applied", exact=True)).to_be_visible()
+        assert state(home)["tasks"][task]["current"]["handoff_application"]
         browser.close()

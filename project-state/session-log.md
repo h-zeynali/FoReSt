@@ -131,3 +131,9 @@ Merged approved #36 at 17d75a1 and verified local and remote main, the approved 
 ## 2027-01-02 | Codex | Agent transition
 
 Merged approved #37, verified the tree and local and remote main at 77c6238, and checked [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53226666669). Local production build, focused Ruff and eight Windows Chrome intake and decision tests passed. The existing Starlette TestClient deprecation warning remains. No local branch was outside main history. The only fetched remote branch outside main was docs/p5-handoff (#33). Left user data, branch refs and the draft intact. Publish the handoff separately for review. The incoming agent starts from main and the [next steps](next-steps.md) while awaiting the owner's scope.
+
+## 2027-01-02 | Codex | P6 application of execution proposals
+
+Merged approved #38 at f5017aa. Local main and origin/main matched and the merged tree matched the approved head. [Main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53265010560) passed. Draft #33 has historical state conflicts and remains open.
+
+8131525 adds separate application and replay with execution history. Local production build, Prettier, Ruff and all 107 tests passed on Windows with Chrome. The existing Starlette transport and Pydantic alias warnings appeared. See the [journal](change-journal.md#p6--apply-one-approved-return-proposal) for the changed surfaces. Review the [application walkthrough](../docs/handoff-return-decisions.md#apply-an-approved-proposal) and the [next steps](next-steps.md) before approving the new PR.
