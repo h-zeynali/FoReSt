@@ -148,3 +148,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## P6 application of approved execution proposals
 
 2027-01-02 | Owner assigned the next AC-33 slice. Record application in the existing append-only execution history under the original decision ID. A separate application table would require keeping a receipt and its execution effect synchronized. A confirmed call rechecks the proposal, task revision, citations and unresolved competitors in the same writer transaction. It changes one direction field and preserves the reporting state. Each later application needs approval against the new revision. For verified or accepted outcomes, use the execution review workflow to reopen the task and prepare a fresh handoff. This conservative boundary preserves acceptance and dependency evidence. Wider knowledge changes remain a separate scope.
+
+## Local people and topics
+
+2027-01-02 | Owner assigned local person and topic matching with explicit confirmation. Use stable IDs in one directory for the shared Quick Capture Inbox. Check normalized name phrases in the current capture and support manual search. Same-name records can differ by kind or distinguishing detail. Exact name rules keep suggestions explainable. Automatic extraction and fuzzy matching need evaluation against false matches before adoption. Keep confirmed relationships in an append-only link history and allow removal without rewriting the capture. The directory grants no project membership, access or work assignment.

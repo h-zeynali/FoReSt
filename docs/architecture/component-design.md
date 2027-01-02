@@ -13,6 +13,7 @@ All components respect [operation approvals](../workflows/context-refresh-workfl
 | Project registry and selector | Unique name and permanent ID to one searchable list for every project field | No guessed mappings or mandatory capture metadata |
 | Project knowledge and state | Versioned records, assignments, evidence and typed links to four project views and portfolio | Show conflicts and freshness. A reported result is not acceptance |
 | Handoff and health review | Scoped state and criteria to pack, separate prompt, findings and proposed changes | No automatic dispatch, refresh or application of results |
+| [Entity review](../entity-matching.md) | Original inbox capture and local names to candidate people or topics and reviewed links | Candidate matching is read-only. Link changes require approval. |
 | Activity and task management | Goals, confirmed tasks and session progress to resume options | Require a distinct decision to switch |
 | History and audit | Events, approvals and revisions to timelines and deltas | Preserve superseded evidence |
 | Settings | User locations, locale and preferences to scoped configuration | No implied processing consent |

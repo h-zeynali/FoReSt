@@ -10,6 +10,7 @@ import { ContextDesk, labels } from "./context";
 import { Sources, words } from "./sources";
 import { Sessions, sessionTitle } from "./sessions";
 import { Interpretation, useInterpretations } from "./interpretation";
+import { EntityLinks } from "./entities";
 import { useTasks } from "./tasks";
 import "./style.css";
 
@@ -330,6 +331,9 @@ function App() {
                   />
                 )}
                 {tasks.controls(item, interpretations.history?.[item.id]?.[0])}
+                {item.origin === "quick_capture" && (
+                  <EntityLinks capture={item.id} format={format} />
+                )}
                 <button
                   className="link"
                   onClick={() => {

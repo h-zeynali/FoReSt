@@ -1,5 +1,3 @@
-# Agent coordination checkpoint
+# Local person and topic matching
 
-P5 and the reviewed P6 slices are integrated. [PR #39](https://github.com/h-zeynali/FoReSt/pull/39) adds [separate confirmation to apply a supported execution proposal](../docs/handoff-return-decisions.md#apply-an-approved-proposal). The owner asked to synchronize the checkout and wait for a coordinated assignment.
-
-Review the [verified baseline](project.json) and [next steps](next-steps.md) when the owner assigns new work.
+The owner approved PR #39 and assigned local matching with explicit confirmation. Codex owns feat/local-entity-matching from 77b92fd. The slice covers the shared Quick Capture Inbox, a local directory, suggestions, approved links and reversible link history. See the [walkthrough](../docs/entity-matching.md#manual-check) for tests of same-name choices, mixed text, stale reviews and restarts. The owner approved PR #40. The merge reconciliation with main at e3d6186 affects project-state files only.

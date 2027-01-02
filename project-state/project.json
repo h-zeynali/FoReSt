@@ -8,37 +8,38 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "77b92fd6d7227e79cac19477d258d3c751ff0ea5",
+    "commit": "e3d6186732564f7c40bdf6263f43c8004b804317",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 39,
-    "approvedHead": "bfd548ecef7c182853ca4001beaa3850c0bddc58",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53267269149",
-    "lastIntegrated": "AC-33 approved execution proposal application"
+    "mergedReview": 33,
+    "approvedHead": "bbf920b0f38474152c6bc41ef9d23729a6aa2877",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53268427324",
+    "lastIntegrated": "P5 handoff reconciliation after AC-33 application"
   },
   "assignment": {
-    "id": "AC-33 approved execution proposal application",
-    "branch": "feat/handoff-return-application",
+    "id": "Local person and topic matching",
+    "branch": "feat/local-entity-matching",
     "owner": "Project owner",
     "worker": "Codex",
-    "status": "merged",
-    "scope": "Confirm and apply a current approved Next step or Blocker with a durable application event.",
+    "status": "prepared_for_review",
+    "scope": "Review existing local person or topic candidates and explicitly create, link or unlink records from the original capture.",
     "dependencies": [
-      "P4 execution history",
-      "AC-33 individual approval receipts",
-      "Current scoped citations"
+      "Quick Capture Inbox",
+      "Local SQLite storage"
     ],
     "acceptance": [
-      "Recheck the comparison, approval receipt, scope and evidence before application.",
-      "Append one execution revision per receipt and replay its result on retry.",
-      "Preserve the reporting stage, outcome review, knowledge and other scopes."
+      "Keep same-name records distinct and match mixed Unicode text.",
+      "Persist a link only after approval and guard retries and stale reviews.",
+      "Retain the original capture and append a link history."
     ],
     "blockers": [],
-    "pending": []
+    "pending": [
+      "Verify the documentation-only reconciliation with main before merging approved PR #40."
+    ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Wait for the owner to assign coordinated work. Inspect Git and agree on ownership before editing.",
-    "candidate": "Local entity matching with explicit review",
+    "action": "Verify the reconciliation, merge approved PR #40 and inspect current GitHub claims before editing shared paths.",
+    "candidate": "Retrieval evaluation with known evidence and ambiguous names",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -68,6 +69,7 @@
     "preview": "docs/handoff-preview.md",
     "delivery": "docs/handoff-delivery.md",
     "returns": "docs/handoff-return-review.md",
-    "decisionsGuide": "docs/handoff-return-decisions.md"
+    "decisionsGuide": "docs/handoff-return-decisions.md",
+    "entityMatching": "docs/entity-matching.md"
   }
 }

@@ -24,7 +24,9 @@ Separate original material, extracted statements, observations, assumptions, AI 
 
 For a historical query, distinguish information known at the requested time from later corrections. Represent new, changed, conflicting, superseded and unresolved items explicitly. A missing source does not prove a claim false.
 
-**OPEN** — Entity matching, long-term retention, historical evidence storage and conflict resolution. Preserve uncertainty when identity, timestamps or revisions are unavailable.
+[Local person and topic links](../entity-matching.md) give each directory record a stable ID and attach reviewed associations to original Quick Captures. Create, link and unlink events preserve decisions and provenance. The records express a user-confirmed association, with roles and claims left to separate evidence.
+
+**OPEN** — Alias reconciliation, matching across imported sources, long-term retention, historical evidence storage and conflict resolution. Preserve uncertainty when identity, timestamps or revisions are unavailable.
 
 ## Project records
 

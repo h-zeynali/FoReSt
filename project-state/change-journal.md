@@ -201,3 +201,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Merged [#38](https://github.com/h-zeynali/FoReSt/pull/38) at f5017aa and verified its tree against a883820. Draft #33 remains a historical record with unresolved documentation conflicts.
 - 8131525 adds separate confirmation in Dashboard and a transaction-bound application path in handoff_returns.py. Reuse execution_state.py to append an attributed revision. API and browser tests cover cancellation, replay, current evidence, conflicts and reviewed outcomes.
 - The application walkthrough, roadmap and checkpoint describe the current limits and the next proposed scope. The total review includes API, UI, replay tests and handoff updates, so it exceeds the normal size target.
+
+## Local people and topics
+
+- Merged [#39](https://github.com/h-zeynali/FoReSt/pull/39) at 77b92fd and verified its tree against bfd548e. Local main and origin/main matched.
+- 2fc6dad adds a local directory and capture link history in entities.py, the Inbox panel in web/entities.tsx and API and browser checks in tests/test_entities.py. The review spans UI, transactional persistence and tests for ambiguous names, stale writes and retry. This makes the patch larger than the normal size target.
+- The [manual guide](../docs/entity-matching.md), architecture and acceptance notes describe supported behavior and limits. Retrieval evaluation remains separate.
