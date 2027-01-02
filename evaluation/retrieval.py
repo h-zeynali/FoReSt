@@ -162,7 +162,7 @@ def score(case, selected):
     }
 
 
-def evaluate_case(api, scope, case, pack, evidence):
+def evaluate_case(api, scope, case, pack, evidence, entity=None):
     selection = {
         "terms": case.terms,
         "purpose": case.purpose,
@@ -170,6 +170,8 @@ def evaluate_case(api, scope, case, pack, evidence):
         "pin": [evidence[label]["rev"] for label in case.pin],
         "exclude": [evidence[label]["rev"] for label in case.exclude],
     }
+    if entity:
+        selection["entity"] = entity
     preview = post(
         api,
         PREVIEW,
@@ -217,9 +219,14 @@ def evaluate(path):
         }
         foreign, _ = seed_pack(api, archive, "Review", OTHER)
         person_rows = packs["people"][1]
-        for detail in ("Facilities", "Hardware"):
-            source = person_rows[detail]["source"]
-            post(
+        linked = {}
+        for label, kind, name, detail in (
+            ("Facilities", "person", "Alex Morgan", "Facilities"),
+            ("Hardware", "person", "Alex Morgan", "Hardware"),
+            ("Mixed", "topic", "10G", ""),
+        ):
+            source = person_rows[label]["source"]
+            linked[label] = post(
                 api,
                 f"/api/captures/{source}/entities",
                 {
@@ -227,16 +234,27 @@ def evaluate(path):
                     "id": new_id(),
                     "approved": True,
                     "previous": 0,
-                    "kind": "person",
-                    "name": "Alex Morgan",
+                    "kind": kind,
+                    "name": name,
                     "detail": detail,
                 },
-            )
+            )["entity"]
         probe = capture(api, "Alex Morgan shared notes.")
         probe_path = f"/api/captures/{probe}/entities"
         before = get(api, CONTEXT, lab), get(api, "/api/captures"), get(api, probe_path)
         candidates = before[-1]
         cases = [evaluate_case(api, lab, case, *packs[case.pack]) for case in CASES]
+        for case in (
+            Case(
+                "linked-name", "people", "Alex Morgan", ("Hardware",), ("Facilities",)
+            ),
+            Case("linked-topic", "people", "unmatched term", ("Mixed",)),
+        ):
+            cases.append(
+                evaluate_case(
+                    api, lab, case, *packs[case.pack], entity=linked[case.expected[0]]
+                )
+            )
         denied = api.post(
             PREVIEW,
             json={

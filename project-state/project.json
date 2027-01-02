@@ -8,29 +8,29 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "4151683b9c2c77781ec52fa6159ffb6138ade562",
+    "commit": "38a2815213d3387dd0f4db4f6312d3284500559c",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 40,
-    "approvedHead": "291e3a1bd2f4a64fb0079cab4f7c1a97541c1778",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53270701255",
-    "lastIntegrated": "Local person and topic matching after documentation reconciliation"
+    "mergedReview": 41,
+    "approvedHead": "d5291978e0067fdc4e02b9418d8225503e966b54",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53274889243",
+    "lastIntegrated": "Retrieval evaluation and product walkthrough"
   },
   "assignment": {
-    "id": "Retrieval evaluation and product walkthrough",
-    "branch": "feat/retrieval-evaluation",
+    "id": "Confirmed person and topic retrieval",
+    "branch": "feat/entity-linked-retrieval",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Evaluate production retrieval on labeled local cases and document current demonstrations and future outcomes.",
+    "scope": "Filter a selected Context Pack by current reviewed capture links.",
     "dependencies": [
-      "Context Pack preview",
-      "FPGA pilot",
-      "Local person and topic matching"
+      "Context Pack selection",
+      "Local person and topic links",
+      "Retrieval evaluation"
     ],
     "acceptance": [
-      "Return a reproducible scorecard with evidence coverage, provenance and wrong-person results.",
-      "Verify that preview stays inside the selected project and preserves fixture state.",
-      "Document current capabilities separately from planned improvements."
+      "Separate same-name identities and return only linked pack statements.",
+      "Recheck live links at approval and retain historical saved copies.",
+      "Verify project isolation and legacy text selection."
     ],
     "blockers": [],
     "pending": [
@@ -39,8 +39,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the benchmark and product demo guide before authorizing a merge.",
-    "candidate": "Entity-aware retrieval by reviewed links",
+    "action": "Review confirmed-link retrieval and evidence before authorizing a merge.",
+    "candidate": "Retrieval across authorized activity packs",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",

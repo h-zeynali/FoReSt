@@ -40,6 +40,9 @@ def test_same_name_gap_is_visible_even_when_relevant_evidence_is_found(tmp_path)
         assert case["unexpected"] == case["wrong_person"] == ["Facilities"]
     assert reviewed["selected"] == ["Hardware"]
     assert reviewed["wrong_person"] == []
+    assert cases["linked-name"]["selected"] == ["Hardware"]
+    assert cases["linked-name"]["wrong_person"] == []
+    assert cases["linked-topic"]["selected"] == ["Mixed"]
 
 
 def test_score_detects_missing_top_results_without_hiding_later_matches():

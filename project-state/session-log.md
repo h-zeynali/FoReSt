@@ -151,3 +151,7 @@ Merged approved #39 at 77b92fd and verified its tree against bfd548e and its [ma
 Merged approved #40 at 4151683 after documenting the conflict resolution with #33. The reviewed application files match d60ff57, the merged tree matches 291e3a1 and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53270701255) passed.
 
 09f5d31 adds the nine-case CLI and tests. The same-name cases expose an unrelated person in the current lexical preview, including after a qualified query. Explicit review removes that hit. The production build, Ruff, Prettier, JSON walkthrough and 113 tests passed on Windows with Chrome. Existing Starlette transport and Pydantic alias warnings appeared. Review the [demo and planned outcomes](../docs/product/forest-in-practice.md) and [benchmark](../docs/retrieval-evaluation.md). The next candidate is retrieval using confirmed entity links.
+
+## Confirmed-link retrieval
+
+Merged approved #41 and verified main and its CI at 38a2815. Added a scoped pack filter and linked name and topic comparisons. Build, Ruff, Prettier, documentation links and the five focused tests passed on Windows with Chrome. The existing Starlette transport warning appeared. See the [journal](change-journal.md#confirmed-link-retrieval) and Git history for changes and commits. Review the [manual examples](../docs/context-selection.md#retrieve-by-confirmed-person-or-topic) and PR checks before merge.

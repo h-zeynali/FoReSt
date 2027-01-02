@@ -156,3 +156,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## Retrieval evaluation baseline
 
 2027-01-02 | Owner assigned an evaluation of known evidence and same-name people. Run the production preview against a disposable database so scope, ranking, budget and provenance checks stay in the exercise. A unit-only ranking example would miss API behavior. Keep the selection strategy unchanged while measuring it. Record relevant and wrong-person results separately, since evidence recall can look complete while the same preview includes an unrelated person. Use the existing FPGA account and labeled synthetic people. A later entity-aware change can use the same cases for comparison.
+
+## Confirmed-link retrieval
+
+The owner assigned retrieval by confirmed person or topic links. Use one explicit entity ID within an authorized pack. Current link events define eligible captures. Search terms order their statements, and explicit exclusions and the existing character budget still apply. Text relevance alone would keep same-name false positives eligible. Keep checkpoints, comparisons and earlier exchanges in the ordinary selection workflow because their evidence has separate provenance. Include link event IDs in the approval stamp so a removed and recreated link requires fresh review.

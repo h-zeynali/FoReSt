@@ -20,11 +20,11 @@ For a short demo, start with the interruption, reopen the saved next action, the
 
 ## What is planned and why
 
-These are roadmap items. The current retrieval baseline searches within one chosen Context Pack and the Inbox lets you review person and topic links. The examples below describe outcomes to validate before release.
+These are roadmap items. Current retrieval searches within one chosen Context Pack, including a [confirmed person or topic filter](../context-selection.md#retrieve-by-confirmed-person-or-topic). The examples below describe outcomes to validate before release.
 
 | Planned improvement | Problem it addresses |
 | --- | --- |
-| Search across linked people, topics and related evidence, starting with the retrieval evaluation. | You remember who mentioned a decision or what it concerned, but cannot remember which activity or pack holds it. |
+| Search across multiple activities and packs by linked people, topics and related evidence. | You remember who mentioned a decision or what it concerned, but cannot remember which activity or pack holds it. |
 | Broader local document retrieval. Evaluate optional Everything integration, additional formats and local semantic or hybrid search separately. | The useful wording is buried in a local document, or your query uses a different phrase. The evaluation should expose false matches before adding an index. |
 | Read-only Azure DevOps Server connection. | Work item status and evidence live in the company tracker and have to be checked or copied by hand. |
 | Recovery after time away and a view of what needs attention. | Several projects changed while you were away. You need to see what moved, what is overdue, and why a next action deserves attention. |

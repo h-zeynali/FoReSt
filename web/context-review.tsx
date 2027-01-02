@@ -9,6 +9,7 @@ import {
   type Options,
   type Review,
   type Quote,
+  type PackEntity,
 } from "./desk-api";
 import { PriorExchanges } from "./prior-exchanges";
 import "./context-review.css";
@@ -101,6 +102,7 @@ const reasons: Record<string, string> = {
   related: "Shared capture",
   resume: "Unfiltered resume",
   coverage: "Comprehensive coverage",
+  entity_link: "Confirmed entity link",
 };
 const fields = {
   objective: "Objective",
@@ -167,6 +169,8 @@ export function ContextReview({
   }));
   const [sources, setSources] = useState(new Map<string, Capture>());
   const [sessions, setSessions] = useState<Checkpoint[]>([]);
+  const [entities, setEntities] = useState<PackEntity[]>([]);
+  const [entityError, setEntityError] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -184,6 +188,21 @@ export function ContextReview({
       })
       .catch(() => setLoadError(true));
   }, [pack.activity]);
+  useEffect(() => {
+    let active = true;
+    local("/api/ai-desk/packs/" + pack.id + "/entities")
+      .then((rows) => {
+        if (active) setEntities(rows);
+      })
+      .catch(() => {
+        if (active) setEntityError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pack.id]);
+  const missingEntity =
+    !!options.entity && !entities.some((e) => e.id === options.entity);
   const checkpoint = sessions.find((s) => s.seq === options.checkpoint);
   const date = (value: string) => format.format(new Date(value));
   const manifest = review?.manifest;
@@ -195,7 +214,8 @@ export function ContextReview({
   );
   const tooLong = Array.from(draft.prompt).length > 50000;
   const needsField = !!(options.checkpoint && !options.fields.length);
-  const invalid = !draft.prompt.trim() || tooLong || needsField;
+  const invalid =
+    !draft.prompt.trim() || tooLong || needsField || missingEntity;
   function change(values: Partial<Options>, edits: Partial<Draft> = {}) {
     setOptions({ ...options, ...values });
     setDraft({ ...draft, ...edits, id: crypto.randomUUID() });
@@ -281,6 +301,53 @@ export function ContextReview({
         <button onClick={() => change({ terms: null })}>{t.reset}</button>
       )}
       <label>
+        Linked person or topic
+        <select
+          dir="auto"
+          value={options.entity ?? ""}
+          onChange={(e) => {
+            setReview(undefined);
+            setPrior(undefined);
+            change({
+              entity: e.target.value || null,
+              include: [],
+              pin: [],
+              exclude: [],
+              competing: [],
+              quotes: [],
+              checkpoint: null,
+              fields: [],
+              compare: null,
+              exchanges: [],
+            });
+          }}
+        >
+          <option value="">All pack statements</option>
+          {missingEntity && (
+            <option value={options.entity!} disabled>
+              Earlier link unavailable
+            </option>
+          )}
+          {entities.map((entity) => (
+            <option key={entity.id} value={entity.id}>
+              {entity.kind === "person" ? "Person" : "Topic"} · {entity.name}
+              {entity.detail ? " · " + entity.detail : ""}
+            </option>
+          ))}
+        </select>
+      </label>
+      {entityError && (
+        <p role="alert">
+          Could not load pack links. Reopen selection to retry.
+        </p>
+      )}
+      {options.entity && (
+        <p>
+          Only confirmed links in this pack qualify. Search terms order the
+          results.
+        </p>
+      )}
+      <label>
         {t.output}
         <input
           dir="auto"
@@ -319,84 +386,93 @@ export function ContextReview({
           />
         </label>
       </div>
-      <details
-        open={
-          !!previous?.manifest.options.checkpoint ||
-          !!previous?.manifest.options.compare
-        }
-      >
-        <summary>{t.sources}</summary>
-        {loadError && <p role="alert">{t.loadError}</p>}
-        <label>
-          {t.session}
-          <select
-            disabled={!sessions.length}
-            value={options.checkpoint ?? ""}
-            onChange={(e) =>
-              change({ checkpoint: Number(e.target.value) || null, fields: [] })
+      {!options.entity && (
+        <>
+          <details
+            open={
+              !!previous?.manifest.options.checkpoint ||
+              !!previous?.manifest.options.compare
             }
           >
-            <option value="">{t.none}</option>
-            {sessions.map((s) => (
-              <option key={s.seq} value={s.seq}>
-                #{s.seq} · {s.action} · {date(s.recorded)}{" "}
-                {s.packet.version && " · v" + s.packet.version}
-              </option>
-            ))}
-          </select>
-        </label>
-        {checkpoint && (
-          <>
-            {checkpoint.recorded > pack.created_at && <p>{t.later}</p>}
-            {checkpoint.packet.version &&
-              checkpoint.packet.version !== pack.version && <p>{t.mismatch}</p>}
-            {Object.entries(fields).map(([key, label]) => (
-              <label key={key} className="tick">
-                <input
-                  type="checkbox"
-                  checked={options.fields.includes(key)}
-                  onChange={(e) =>
-                    change({
-                      fields: e.target.checked
-                        ? [...options.fields, key]
-                        : options.fields.filter((f) => f !== key),
-                    })
-                  }
-                />
-                <span>
-                  {label} · <bdi>{checkpoint.packet[key] || t.missing}</bdi>
-                </span>
-              </label>
-            ))}
-          </>
-        )}
-        <label>
-          {t.compare}
-          <select
-            disabled={!variants.length}
-            value={options.compare ?? ""}
-            onChange={(e) =>
-              change({ compare: Number(e.target.value) || null })
-            }
-          >
-            <option value="">{t.none}</option>
-            {variants.map((v) => (
-              <option key={v.id} value={v.id}>
-                v{v.version} · {date(v.created_at)}
-              </option>
-            ))}
-          </select>
-        </label>
-        {options.compare && <p>{t.compareHint}</p>}
-      </details>
-      <PriorExchanges
-        history={history}
-        versions={versions}
-        date={date}
-        reset={!!previous?.manifest.options.exchanges?.length}
-        selected={options.exchanges ?? []}
-        onChange={(exchanges) => change({ exchanges })}
-      />
+            <summary>{t.sources}</summary>
+            {loadError && <p role="alert">{t.loadError}</p>}
+            <label>
+              {t.session}
+              <select
+                disabled={!sessions.length}
+                value={options.checkpoint ?? ""}
+                onChange={(e) =>
+                  change({
+                    checkpoint: Number(e.target.value) || null,
+                    fields: [],
+                  })
+                }
+              >
+                <option value="">{t.none}</option>
+                {sessions.map((s) => (
+                  <option key={s.seq} value={s.seq}>
+                    #{s.seq} · {s.action} · {date(s.recorded)}{" "}
+                    {s.packet.version && " · v" + s.packet.version}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {checkpoint && (
+              <>
+                {checkpoint.recorded > pack.created_at && <p>{t.later}</p>}
+                {checkpoint.packet.version &&
+                  checkpoint.packet.version !== pack.version && (
+                    <p>{t.mismatch}</p>
+                  )}
+                {Object.entries(fields).map(([key, label]) => (
+                  <label key={key} className="tick">
+                    <input
+                      type="checkbox"
+                      checked={options.fields.includes(key)}
+                      onChange={(e) =>
+                        change({
+                          fields: e.target.checked
+                            ? [...options.fields, key]
+                            : options.fields.filter((f) => f !== key),
+                        })
+                      }
+                    />
+                    <span>
+                      {label} · <bdi>{checkpoint.packet[key] || t.missing}</bdi>
+                    </span>
+                  </label>
+                ))}
+              </>
+            )}
+            <label>
+              {t.compare}
+              <select
+                disabled={!variants.length}
+                value={options.compare ?? ""}
+                onChange={(e) =>
+                  change({ compare: Number(e.target.value) || null })
+                }
+              >
+                <option value="">{t.none}</option>
+                {variants.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    v{v.version} · {date(v.created_at)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {options.compare && <p>{t.compareHint}</p>}
+          </details>
+          <PriorExchanges
+            history={history}
+            versions={versions}
+            date={date}
+            reset={!!previous?.manifest.options.exchanges?.length}
+            selected={options.exchanges ?? []}
+            onChange={(exchanges) => change({ exchanges })}
+          />
+        </>
+      )}
       <div className="selectors">
         {(["provider", "model"] as const).map((key) => (
           <label key={key}>
