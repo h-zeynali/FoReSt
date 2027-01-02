@@ -1,5 +1,5 @@
 # Next steps
 
-1. Review the [direct search walkthrough](../docs/local-document-search.md) on feat/local-document-search. Verify exact line review, stale source handling and manual Everything use. Verify the review head and checks before separate merge approval.
-2. After integration compare the direct Markdown workflow with the [local document baseline](../docs/local-document-retrieval-evaluation.md). Consider actual document formats and the remaining synonym gap before assigning another slice. Evaluate additional formats, semantics and hybrid ranking separately.
-3. Everything remains a manual handoff. Any automatic connector, index or broader source reading requires a separately approved scope.
+1. Review the [plain-text walkthrough](../docs/local-document-search.md#search-a-plain-text-folder) on feat/local-text-search. Verify format changes require a fresh scan, old captures remain intact and selecting both formats finds both files.
+2. Review exact head and checks and obtain owner approval before any merge.
+3. Consider PDF and DOCX separately using the [reader boundary](../docs/architecture/source-integration.md#local-document-readers). Choose identifier and citation behavior for each before implementation. Evaluate local semantic matching and hybrid ranking separately.

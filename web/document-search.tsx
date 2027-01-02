@@ -17,9 +17,9 @@ export type DocumentResults = {
 const t = {
   title: "Search source text",
   terms: "Search words",
-  file: "Exact relative Markdown path (optional)",
+  file: "Exact relative file path (optional)",
   permission:
-    "Search reads up to 24 Markdown files recorded in the approved scan. Each matching line must contain all search words. Files changed since the scan are skipped.",
+    "Search reads up to 24 files in the selected formats recorded in the approved scan. Each matching line must contain all search words. Files changed since the scan are skipped.",
   submit: "Approve search",
   checked: "Files checked",
   skipped: "Skipped during read",
@@ -34,20 +34,23 @@ const t = {
     "Paste this in Everything on Windows with regex mode off. Add a filename fragment if needed. To use a result in FoReSt, enter its path relative to this source in the exact path field. Review a new scan first if the file is absent from the approved list.",
 };
 
-function everythingQuery(root: string, recursive: boolean) {
+function everythingQuery(root: string, recursive: boolean, formats: string[]) {
   const path = root.replaceAll("/", "\\").replace(/\\+$/, "");
   if (!/^[A-Za-z]:\\.+/.test(path) || /["\r\n]/.test(path)) return "";
-  return recursive ? '"' + path + '\\" ext:md' : 'parent:"' + path + '" ext:md';
+  const folder = recursive ? '"' + path + '\\"' : 'parent:"' + path + '"';
+  return folder + " ext:" + formats.join(";");
 }
 
 export function DocumentSearch({
   root,
   recursive,
+  formats,
   find,
   open,
 }: {
   root: string;
   recursive: boolean;
+  formats: string[];
   find: (
     query: string,
     path: string | null,
@@ -55,7 +58,7 @@ export function DocumentSearch({
   open: (hit: Hit) => void;
 }) {
   const [results, setResults] = useState<DocumentResults>();
-  const template = everythingQuery(root, recursive);
+  const template = everythingQuery(root, recursive, formats);
   return (
     <details className="document-search">
       <summary>{t.title}</summary>

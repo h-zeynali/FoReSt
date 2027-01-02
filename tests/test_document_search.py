@@ -165,7 +165,7 @@ def test_search_preview_and_everything_template_through_browser(tmp_path):
         expect(page.get_by_label("Copyable Everything query")).to_have_value(
             'parent:"C:\\Lab Notes" ext:md'
         )
-        page.get_by_label("Exact relative Markdown path (optional)").fill("bench.md")
+        page.get_by_label("Exact relative file path (optional)").fill("bench.md")
         page.get_by_role("button", name="Approve search").click()
         expect(page.get_by_text("Line 2", exact=False)).to_be_visible()
         assert api.get("/api/captures").json() == []

@@ -1,11 +1,11 @@
-"""Bounded lexical search of approved Markdown checkpoints."""
+"""Bounded lexical search of approved document checkpoints."""
 
-from pathlib import PurePosixPath
 from typing import Annotated
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
+from document_formats import selected
 from selection import tokens
 
 FILES_PER_SEARCH = 24
@@ -40,7 +40,7 @@ def search(source, item, read):
         (path, file)
         for path, file in sorted(source["files"].items())
         if (item.path is None or item.path == path)
-        and PurePosixPath(path).suffix.lower() == ".md"
+        and selected(source, path)
         and file.get("digest")
         and file["status"] not in ("missing", "unavailable")
     ]

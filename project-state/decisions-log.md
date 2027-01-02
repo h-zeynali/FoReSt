@@ -176,3 +176,9 @@ The owner assigned discovery by confirmed person or topic. Derive results from s
 ## Direct local Markdown search
 
 2027-01-02 | The owner approved direct lexical Markdown and Obsidian search and limited Everything to a copyable template. Reuse the approved source checkpoint and normal fingerprint checks. Reading a selected checkpoint on demand avoids introducing another index with separate invalidation rules. Search results are temporary. Log the operation and file count without query or content. Review and import still need their own actions. Everything results can narrow a search only through the existing relative path boundary.
+
+## Selectable local Markdown and TXT
+
+2027-01-02 | The owner approved Markdown and TXT support with selectable formats and a reader boundary for future PDF and DOCX. New and legacy folder registrations default to Markdown. Obsidian uses Markdown. A changed format selection suspends reads until a fresh scan. Preserve prior locators for deduplication if access is restored. Only offer confirmed moves within the same format so identical bytes do not imply interchangeable evidence locators.
+
+A small reader catalog avoids separate source and UI workflows per extension. UTF-8 readers preserve line endings and apply the existing line citation contract. Future paginated or structured formats need their own locator design and extraction limits before they are exposed in Sources.

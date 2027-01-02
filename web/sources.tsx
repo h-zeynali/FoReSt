@@ -11,7 +11,7 @@ const actions = {
   move: "Confirm move",
 };
 const impact = {
-  edit: "Changing the folder or subfolder scope clears this file list and checkpoint. The new scope needs a separate scan.",
+  edit: "Changing the folder, subfolder scope or selected formats requires a fresh approved scan.",
   disable: "Block scans, previews and imports. Keep the last checkpoint.",
   enable:
     "Allow scan proposals again. Approve a fresh scan before reading files.",
@@ -41,7 +41,9 @@ export const words = {
   name: "Source name",
   root: "Absolute folder path",
   kind: "Source type",
-  folder: "Markdown folder",
+  folder: "Local folder",
+  formats: "File formats",
+  formatsRequired: "Select at least one file format.",
   obsidian: "Obsidian vault",
   recursive: "Include subfolders",
   register: "Register folder",
@@ -52,7 +54,7 @@ export const words = {
   scope: "This folder only",
   tree: "Includes subfolders",
   proposal:
-    "Detect changes by reading and hashing visible .md files up to 512 KiB each. Store paths, sizes, timestamps and fingerprints locally. No text imports, knowledge edits or external calls. Large folders may take time.",
+    "Detect changes by reading and hashing visible files in the selected formats up to 512 KiB each. Store paths, sizes, timestamps and fingerprints locally. No text imports, knowledge edits or external calls. Large folders may take time.",
   manual:
     "Check the listed folder in your file manager. No checkpoint is updated. Review a new scan when ready.",
   approve: "Approve scan",
@@ -89,7 +91,7 @@ export const words = {
   previous: "Last scan with results",
   lastCheck: "Last successful file check",
   busy: "Working…",
-  empty: "No Markdown files found.",
+  empty: "No files found in the selected formats.",
   close: "Close preview",
 };
 const t = words;
@@ -127,6 +129,7 @@ type Registry = {
   root: string;
   recursive: boolean;
   kind: "folder" | "obsidian";
+  formats: string[];
   generation: number;
   scanned?: string;
   blocked: string[];
@@ -142,6 +145,31 @@ async function request(path: string, body?: object) {
   if (!response.ok) throw response.status;
   return response.json();
 }
+function FormatChoices({
+  catalog,
+  initial,
+}: {
+  catalog: Record<string, string>;
+  initial: string[];
+}) {
+  return (
+    <fieldset>
+      <legend>{t.formats}</legend>
+      {Object.entries(catalog).map(([key, label]) => (
+        <label className="toggle" key={key}>
+          <input
+            type="checkbox"
+            name="formats"
+            value={key}
+            defaultChecked={initial.includes(key)}
+          />
+          {label}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 export function Sources({
   format,
   refresh,
@@ -151,6 +179,8 @@ export function Sources({
   refresh: () => Promise<void>;
   captures: { origin: string }[];
 }) {
+  const [catalog, setCatalog] = useState<Record<string, string>>({});
+  const [kind, setKind] = useState<Registry["kind"]>("folder");
   const [list, setList] = useState<Registry[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -193,7 +223,10 @@ export function Sources({
     setList(await request(""));
   }
   useEffect(() => {
-    void run(load);
+    void run(async () => {
+      setCatalog(await request("/formats"));
+      await load();
+    });
   }, []);
   useEffect(() => {
     if (preview?.fromSearch) {
@@ -246,12 +279,19 @@ export function Sources({
           const form = e.currentTarget;
           const data = new FormData(form);
           clear();
+          const formats = kind === "obsidian" ? ["md"] : data.getAll("formats");
+          if (!formats.length) {
+            setError(t.formatsRequired);
+            return;
+          }
           void run(async () => {
             await request("", {
               ...Object.fromEntries(data),
+              formats,
               recursive: data.has("recursive"),
             });
             form.reset();
+            setKind("folder");
             await load();
           });
         }}
@@ -263,7 +303,13 @@ export function Sources({
           </label>
           <label>
             {t.kind}
-            <select name="kind">
+            <select
+              name="kind"
+              value={kind}
+              onChange={(event) =>
+                setKind(event.target.value as Registry["kind"])
+              }
+            >
               <option value="folder">{t.folder}</option>
               <option value="obsidian">{t.obsidian}</option>
             </select>
@@ -273,12 +319,21 @@ export function Sources({
           {t.root}
           <input name="root" required dir="ltr" maxLength={2048} />
         </label>
+        {kind === "folder" ? (
+          <FormatChoices catalog={catalog} initial={["md"]} />
+        ) : (
+          <p>
+            {t.formats} · {catalog.md}
+          </p>
+        )}
         <div className="actions">
           <label className="toggle">
             <input type="checkbox" name="recursive" />
             {t.recursive}
           </label>
-          <button className="save">{t.register}</button>
+          <button className="save" disabled={!Object.keys(catalog).length}>
+            {t.register}
+          </button>
         </div>
       </form>
       <div className="notice" dir="auto" role="status">
@@ -306,9 +361,17 @@ export function Sources({
                     ? {
                         ...Object.fromEntries(data),
                         kind: s.kind,
+                        formats:
+                          s.kind === "obsidian"
+                            ? ["md"]
+                            : data.getAll("formats"),
                         recursive: data.has("recursive"),
                       }
                     : undefined;
+                if (settings && !settings.formats.length) {
+                  setError(t.formatsRequired);
+                  return;
+                }
                 void run(async () => {
                   await request("/" + s.id + "/lifecycle", {
                     action,
@@ -354,6 +417,9 @@ export function Sources({
                     />
                     {t.recursive}
                   </label>
+                  {s.kind === "folder" && (
+                    <FormatChoices catalog={catalog} initial={s.formats} />
+                  )}
                 </>
               )}
               {target && (
@@ -374,15 +440,18 @@ export function Sources({
           );
         }
         const log = s.history.at(-1)!;
-        const entries = Object.entries(s.files).sort(([a], [b]) =>
-          a.localeCompare(b),
-        );
+        const entries = Object.entries(s.files)
+          .filter(([path]) =>
+            s.formats.some((key) => path.toLowerCase().endsWith("." + key)),
+          )
+          .sort(([a], [b]) => a.localeCompare(b));
         return (
           <article key={s.id}>
             <div>
               <b dir="auto">{s.name}</b>
               <span>
-                {t[s.kind]} · {s.recursive ? t.tree : t.scope}
+                {t[s.kind]} · {s.formats.map((key) => "." + key).join(", ")} ·{" "}
+                {s.recursive ? t.tree : t.scope}
               </span>
             </div>
             <code dir="ltr">{s.root}</code>
@@ -478,6 +547,7 @@ export function Sources({
                 key={s.id + ":" + s.generation}
                 root={s.root}
                 recursive={s.recursive}
+                formats={s.formats}
                 find={(query, path) => {
                   clear();
                   return run(async () => {
