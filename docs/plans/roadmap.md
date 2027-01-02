@@ -49,3 +49,11 @@ Build basic search, approval, history, privacy and multilingual checks alongside
 | P7. Health and readiness | P6 and approved criteria | PRJ-06. Prepare a read-only review and reconcile findings. AC-34 and AC-35. Exercise FoReSt itself and a personal project without Git. |
 
 **P1 implementation** — [Registry walkthrough](../projects.md) covers navigation and task review. Compare current names by normalized whitespace, Unicode NFC and case folding. Preserve originals. [P2](../projects.md#activity-scope) covers explicit activity mapping and isolation. [P3](../linked-knowledge.md) covers AC-29 with a local four-view graph. [P4](../execution-state.md) covers assignment and evidence checks in AC-30 and AC-31. [P7](../readiness-assessment.md) prepares and compares a manual review from P4. [P5](../dashboard.md) shows portfolio counts, focused activity and dated drill-downs. [P6 handoff delivery](../handoff-delivery.md) covers an approved snapshot and manual copying for a single task. [Worker returns](../handoff-return-review.md) records AC-33 reports and compares proposed execution fields. [Per-change decisions](../handoff-return-decisions.md) are recorded independently. A [separate confirmation](../handoff-return-decisions.md#apply-an-approved-proposal) applies a current, cited Next step or Blocker proposal once. Knowledge changes and stale-base reconciliation beyond a fresh handoff remain open. Keep existing task matching on the backlog. An [optional parallel brief](parallel-handoff-brief.md) isolates preparatory P6–P7 work from integration and grants no authorization by itself.
+
+## Last priority text PDF
+
+**DEFERRED** — Keep this item after all other future features, including new backlog entries. Revisit only when the owner changes its priority or the rest of the backlog is complete.
+
+1. Add an opt-in reader for PDFs with embedded text to the [format catalog](../architecture/source-integration.md#local-document-readers). Define extraction limits and page references first.
+2. Reuse the [approved source search and preview](../local-document-search.md). Show the page and matching passage. Verify access and the file fingerprint on preview.
+3. Test English and Persian text, page accuracy, changed files and revoked access. Identify image-only pages as unavailable for text search. OCR requires separate scope.

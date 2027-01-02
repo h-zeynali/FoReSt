@@ -182,3 +182,7 @@ The owner assigned discovery by confirmed person or topic. Derive results from s
 2027-01-02 | The owner approved Markdown and TXT support with selectable formats and a reader boundary for future PDF and DOCX. New and legacy folder registrations default to Markdown. Obsidian uses Markdown. A changed format selection suspends reads until a fresh scan. Preserve prior locators for deduplication if access is restored. Only offer confirmed moves within the same format so identical bytes do not imply interchangeable evidence locators.
 
 A small reader catalog avoids separate source and UI workflows per extension. UTF-8 readers preserve line endings and apply the existing line citation contract. Future paginated or structured formats need their own locator design and extraction limits before they are exposed in Sources.
+
+## Retrieval priority after PR #47
+
+2027-01-02 | The owner put text PDF search and preview after all other future features. Local semantic retrieval evaluation comes next, with hybrid evaluation conditional on recovering useful missed evidence.
