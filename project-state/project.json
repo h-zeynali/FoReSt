@@ -8,35 +8,38 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "97028fee07919bad646f5bad88b4821385fd6769",
+    "commit": "01b35bc81562272241b254d371a0418ebd9f3e54",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 47,
-    "approvedHead": "e05232ffc44045c8639234adae1582aec83a68e1",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53300817587",
-    "lastIntegrated": "Selectable Markdown and TXT sources"
+    "mergedReview": 48,
+    "approvedHead": "80c48daedfa45de87d6820da29345c85a318bf20",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53301752773",
+    "lastIntegrated": "Retrieval priorities and deferred text PDF"
   },
   "assignment": {
-    "id": "Retrieval priorities",
-    "branch": "docs/defer-text-pdf",
+    "id": "Stage 4A bilingual lexical retrieval baseline",
+    "branch": "feat/lexical-retrieval-benchmark",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Reconcile PR #47 and put text PDF last on the roadmap.",
+    "scope": "Measure current Sources search and Context Pack preview on labeled Persian and English fixtures.",
     "dependencies": [
-      "Selectable Markdown and TXT sources"
+      "Approved source scan and search",
+      "Saved pack preview",
+      "Local retrieval evaluation plan"
     ],
     "acceptance": [
-      "Record the verified merge and keep text PDF after all other future work."
+      "Produce repeatable rankings and evidence references for both routes.",
+      "Record bilingual misses, false positives and access checks."
     ],
     "blockers": [],
     "pending": [
-      "Review the roadmap update and agree on the retrieval evaluation plan."
+      "Review the baseline and obtain separate merge approval."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Plan local semantic retrieval evaluation on labeled cases.",
-    "candidate": "Compare hybrid retrieval if semantic matching recovers useful missed evidence.",
+    "action": "Review the bilingual lexical baseline for both routes.",
+    "candidate": "Stage 4B evaluates E5 Small offline against this baseline.",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -71,6 +74,7 @@
     "retrievalEvaluation": "docs/retrieval-evaluation.md",
     "productDemo": "docs/product/forest-in-practice.md",
     "localDocumentEvaluation": "docs/local-document-retrieval-evaluation.md",
-    "localDocumentSearch": "docs/local-document-search.md"
+    "localDocumentSearch": "docs/local-document-search.md",
+    "lexicalBaseline": "docs/lexical-retrieval-baseline.md"
   }
 }

@@ -253,3 +253,7 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 ## Retrieval priorities
 
 2027-01-02 | Reconciled [#47](https://github.com/h-zeynali/FoReSt/pull/47) and the project checkpoint. Added [text PDF](../docs/plans/roadmap.md#last-priority-text-pdf) at the end of the backlog.
+
+## Stage 4A bilingual lexical baseline
+
+2027-01-02 | Verified the merge of [#48](https://github.com/h-zeynali/FoReSt/pull/48) at 01b35bc and added the [repeatable lexical report](../docs/lexical-retrieval-baseline.md) for Sources and Context Pack. The synthetic cases expose same-language and cross-language misses, unrelated partial matches, and the difference between scanned text and saved evidence.

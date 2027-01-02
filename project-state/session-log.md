@@ -179,3 +179,7 @@ Verified main 2b640f4 after the approved merge of #46. The owner assigned select
 ## 2027-01-02 | Codex | PR #47 and roadmap order
 
 Both review checks passed. Merged the approved head e05232f, fast-forwarded local main to 97028fe and verified identical trees. The owner deferred text PDF to last place. Next, settle the local retrieval evaluation plan before implementation.
+
+## 2027-01-02 | Codex | Stage 4A
+
+Both checks passed on #48. Local main and origin/main matched 01b35bc, whose tree matches the reviewed head 80c48da. Measured 12 cases on each production lexical path in a disposable app. Ruff and 13 focused tests on Windows and Edge passed. The existing Starlette TestClient deprecation warning remains. Review the [baseline and reproduction steps](../docs/lexical-retrieval-baseline.md) before the separate stage 4B evaluation.

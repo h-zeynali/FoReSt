@@ -186,3 +186,7 @@ A small reader catalog avoids separate source and UI workflows per extension. UT
 ## Retrieval priority after PR #47
 
 2027-01-02 | The owner put text PDF search and preview after all other future features. Local semantic retrieval evaluation comes next, with hybrid evaluation conditional on recovering useful missed evidence.
+
+## Stage 4A lexical measurements
+
+2027-01-02 | The owner approved the staged evaluation plan and assigned 4A. Measure Sources and Context Pack through their existing API entry points with shared labeled synthetic documents. An unimported marker is eligible only in Sources. Use the existing lexical behavior as the control, including its false positives. Compare ranked evidence and scope checks without adding nondeterministic timings to the baseline. Stage 4B records model and resource measurements separately.
