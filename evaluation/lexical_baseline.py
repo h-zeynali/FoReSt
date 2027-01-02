@@ -5,6 +5,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter
 
 from fastapi.testclient import TestClient
 
@@ -141,7 +142,7 @@ def source_case(api, url, request, query):
     )
 
 
-def evaluate_lexical(root: Path):
+def evaluate_lexical(root: Path, *, timings=None):
     with TestClient(
         create_app(root / "evaluation.sqlite3"),
         base_url="http://127.0.0.1",
@@ -176,8 +177,14 @@ def evaluate_lexical(root: Path):
                 "direction": query.direction,
                 "similar": list(query.similar),
             }
+            start = perf_counter()
             sources.append({**source_case(api, url, request, query), **common})
+            if timings is not None:
+                timings["sources"].append(perf_counter() - start)
+            start = perf_counter()
             result = evaluate_case(api, lab, query.for_path(True), pack_id, evidence)
+            if timings is not None:
+                timings["context_pack"].append(perf_counter() - start)
             result["results"] = [
                 {"label": label, "version": version, "revision": evidence[label]["rev"]}
                 for label in result["selected"]

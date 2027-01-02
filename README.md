@@ -28,6 +28,7 @@ Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to
 - [Select context](docs/context-selection.md) ranks evidence for a question and lets you add reviewed quotations, checkpoint fields, version changes and [excerpts from earlier exchanges](docs/context-selection.md#quote-an-earlier-exchange) before manual copy.
 - [Search local documents](docs/local-document-search.md) finds lines in approved Markdown, plain-text and Obsidian sources and supplies a manual Everything query template.
 - [Evaluate local documents](docs/local-document-retrieval-evaluation.md) measures retrieval over authorized Markdown and Obsidian excerpts and distinguishes quote revocation from saved pack statements.
+- [Offline E5 Small evaluation](docs/semantic-retrieval-evaluation.md) compares bilingual semantic retrieval with the lexical baseline and measures CPU and cache costs.
 - [Bilingual lexical baseline](docs/lexical-retrieval-baseline.md) compares Sources and Context Pack on the same labeled English and Persian cases.
 - [Evaluate retrieval](docs/retrieval-evaluation.md) measures known evidence coverage and exposes wrong-person hits with a disposable local benchmark.
 

@@ -190,3 +190,7 @@ A small reader catalog avoids separate source and UI workflows per extension. UT
 ## Stage 4A lexical measurements
 
 2027-01-02 | The owner approved the staged evaluation plan and assigned 4A. Measure Sources and Context Pack through their existing API entry points with shared labeled synthetic documents. An unimported marker is eligible only in Sources. Use the existing lexical behavior as the control, including its false positives. Compare ranked evidence and scope checks without adding nondeterministic timings to the baseline. Stage 4B records model and resource measurements separately.
+
+## Stage 4B semantic evaluation
+
+2027-01-02 | Use the pinned full precision E5 Small ONNX model and one CPU thread in an isolated benchmark environment. Verify artifact hashes and use only already authorized synthetic evidence. Measure raw semantic rankings before tuning a cutoff or blending scores. Disk cache reuse in the experiment is explicit. Both paths meet the stage 5 gate despite technical distractors and higher false positives. A product rollout requires separate evidence and scope.
