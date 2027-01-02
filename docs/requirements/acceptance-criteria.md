@@ -25,7 +25,7 @@
 | AC-19 | Disable Internet access and launch the browser UI with its local server. Simulate a save failure. | UI assets load locally. No outbound traffic. Unsaved input remains available, no false success appears and explicit retry saves once. |
 | AC-20 | Request person or strategy context with a conflicting observation and a same-name candidate. | Evidence, assumptions and unresolved identity remain distinct. No automatic judgment, profile merge or destructive replacement. |
 
-[Local person and topic review](../entity-matching.md#manual-check) covers AC-20's same-name ambiguity at capture time. [Confirmed-link retrieval](../context-selection.md#retrieve-by-confirmed-person-or-topic) selects one identity within a pack. The [retrieval evaluation](../retrieval-evaluation.md) compares text matching and confirmed-link retrieval for AC-07, AC-16 and AC-20. Broader person and strategy context retrieval remains open.
+[Local person and topic review](../entity-matching.md#manual-check) covers AC-20's same-name ambiguity at capture time. [Confirmed-link retrieval](../context-selection.md#retrieve-across-activities) selects one identity across explicitly chosen activity packs with scope and provenance checks. The [retrieval evaluation](../retrieval-evaluation.md) compares text matching and confirmed-link retrieval for AC-07, AC-16 and AC-20. Broader person and strategy context retrieval remains open.
 
 ## Proposed Context Selection and Assembly
 

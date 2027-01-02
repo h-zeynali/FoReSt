@@ -155,3 +155,7 @@ Merged approved #40 at 4151683 after documenting the conflict resolution with #3
 ## Confirmed-link retrieval
 
 Merged approved #41 and verified main and its CI at 38a2815. Added a scoped pack filter and linked name and topic comparisons. Build, Ruff, Prettier, documentation links and the five focused tests passed on Windows with Chrome. The existing Starlette transport warning appeared. See the [journal](change-journal.md#confirmed-link-retrieval) and Git history for changes and commits. Review the [manual examples](../docs/context-selection.md#retrieve-by-confirmed-person-or-topic) and PR checks before merge.
+
+## Cross-activity confirmed-link retrieval
+
+Merged approved #42 and verified main and its CI at cdb1032. Added explicit additional pack selection, per-statement pack provenance and access rechecks for multi-pack history. Production build, Ruff, Prettier, documentation checks and nine focused tests passed on Windows with Chrome. The existing Starlette transport warning appeared. Review the [cross-activity walkthrough](../docs/context-selection.md#retrieve-across-activities), PR checks and the [journal](change-journal.md#confirmed-link-retrieval-across-activities).

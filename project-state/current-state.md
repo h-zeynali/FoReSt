@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 38a2815 after [PR #41](https://github.com/h-zeynali/FoReSt/pull/41). The tree matches d529197 and [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53274889243) passed.
+Verified main at cdb1032 after [PR #42](https://github.com/h-zeynali/FoReSt/pull/42). Its tree matches 033918e and [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53277691427) passed.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-P6 includes durable return comparison, individual decisions and [separately confirmed application](../docs/handoff-return-decisions.md#apply-an-approved-proposal) of approved execution fields. [Reviewed person and topic links](../docs/entity-matching.md) are integrated in the Inbox. The benchmark and [product demos](../docs/product/forest-in-practice.md) are integrated. The entity retrieval branch adds [confirmed-link filtering within a pack](../docs/context-selection.md#retrieve-by-confirmed-person-or-topic).
+P6 includes durable return comparison, individual decisions and [separately confirmed application](../docs/handoff-return-decisions.md#apply-an-approved-proposal) of approved execution fields. [Reviewed person and topic links](../docs/entity-matching.md) are integrated in the Inbox. The benchmark and [product demos](../docs/product/forest-in-practice.md) are integrated. Confirmed-link filtering within a pack is integrated. The cross-activity branch adds [selection across authorized activity packs](../docs/context-selection.md#retrieve-across-activities).
