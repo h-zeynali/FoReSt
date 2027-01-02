@@ -167,3 +167,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 0772f7c adds the read-only preview and reusable handoff draft assembly with scoped P3 and P4 input checks.
 - bfc0c9d adds the dashboard entry, text and scope review, and API and browser scenarios.
 - Guides and state describe the chosen contract and follow-on work. Review server and browser commits separately because the change tests both the scope boundary and the end-user path.
+
+## P6 | Local approval and manual delivery
+
+- 62a8277 adds immutable approval storage, retry protection and a scoped read with assignment and evidence checks.
+- 38d2e97 connects review confirmation, per-task package history and manual clipboard action, with API and RTL browser tests.
+- Guides and state describe the manual trials and the separate planned AC-33 work. The server and browser changes are separated for review because the approval and access rechecks span both.

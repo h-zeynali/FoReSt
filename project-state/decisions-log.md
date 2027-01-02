@@ -132,3 +132,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## P6 dashboard preview
 
 2027-01-01 | Owner assigned the AC-32 preview from #33. Use the dashboard project and task IDs with the current P3 and P4 read snapshot. Include base assignment fields and explicitly selected current direct links or check references. Keep missing or historical evidence out of the text. Require a matching stamp on generation. A preview has no delivery authority or durable approval. Use the separate P7 review contract until an approved snapshot exists.
+
+## P6 local approval and delivery
+
+2027-01-02 | The owner approved merging #34 and implementing local package approval with manual delivery. Freeze the exact reviewed text in SQLite and keep versions per task. Store recipient, underlying revisions and selected reference identities, and bind retries to the same approval ID and payload. On reopen and clipboard copy, require the same project, task revision and assignment with current access to the selected references. Reports may advance the execution revision while the prior text stays frozen. Show this age when reopening. The clipboard action does not attest that an external recipient received anything.

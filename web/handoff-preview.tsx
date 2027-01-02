@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HandoffSnapshots } from "./handoff-snapshots";
 import { local } from "./desk-api";
 import "./handoff-preview.css";
 
@@ -17,8 +18,12 @@ const t = {
   missing: "Unavailable or earlier revision",
   generate: "Generate preview",
   hint: "Select evidence to add to the task and assignment details. This preview stays local.",
-  boundary:
-    "Save or share a handoff in a later workflow. This screen only prepares the text.",
+  confirm: "I reviewed the exact text and recipient for a local copy.",
+  storage: "The approved text is stored in this device's database.",
+  approve: "Approve and save package",
+  saved: "Package saved. Open it under Approved handoffs to copy the text.",
+  saveFailed:
+    "Save unconfirmed. Retry approval without changing the preview or refresh Approved handoffs.",
   text: "Handoff text",
   excluded: "Available references omitted",
   unavailable: "Unavailable or earlier references",
@@ -41,24 +46,37 @@ type Options = {
     date?: string;
   }[];
 };
-type Preview = { text: string; excluded: number; unavailable: number };
+type Preview = {
+  review: string;
+  text: string;
+  excluded: number;
+  unavailable: number;
+};
 
 export function HandoffPreview({
   project,
   task,
+  format,
 }: {
   project: string;
   task: string;
+  format: Intl.DateTimeFormat;
 }) {
   const path = `/api/dashboard/${encodeURIComponent(project)}/tasks/${encodeURIComponent(task)}/handoff`;
   const [open, show] = useState(false);
   const [scope, setScope] = useState<Options>();
   const [selected, select] = useState<string[]>([]);
   const [preview, setPreview] = useState<Preview>();
+  const [approvalId, setApprovalId] = useState("");
+  const [confirmed, confirm] = useState(false);
+  const [refresh, setRefresh] = useState(0);
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, warn] = useState("");
   async function load() {
     show(true);
+    setNotice("");
+    confirm(false);
     setScope(undefined);
     setPreview(undefined);
     select([]);
@@ -74,14 +92,46 @@ export function HandoffPreview({
   }
   async function generate() {
     if (!scope) return;
+    setNotice("");
+    confirm(false);
     setPreview(undefined);
     warn("");
     setBusy(true);
     try {
       setPreview(await local(path, { stamp: scope.stamp, evidence: selected }));
+      setApprovalId(crypto.randomUUID());
     } catch (e) {
       setScope(undefined);
       warn(e instanceof Error && e.message === "409" ? t.stale : t.failed);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function approve() {
+    if (!scope || !preview || !confirmed) return;
+    setBusy(true);
+    warn("");
+    setNotice("");
+    try {
+      await local(path + "/snapshots", {
+        id: approvalId,
+        approved: true,
+        stamp: scope.stamp,
+        evidence: selected,
+        review: preview.review,
+      });
+      setPreview(undefined);
+      confirm(false);
+      setRefresh((n) => n + 1);
+      setNotice(t.saved);
+    } catch (e) {
+      if (e instanceof Error && e.message === "409") {
+        setScope(undefined);
+        setPreview(undefined);
+        warn(t.stale);
+      } else {
+        warn(t.saveFailed);
+      }
     } finally {
       setBusy(false);
     }
@@ -95,6 +145,7 @@ export function HandoffPreview({
       </button>
       {busy && <p role="status">{scope ? t.loading : t.load}</p>}
       {error && <p role="alert">{error}</p>}
+      {notice && <p role="status">{notice}</p>}
       {error && !busy && <button onClick={load}>{t.retry}</button>}
       {scope && (
         <>
@@ -120,6 +171,8 @@ export function HandoffPreview({
                   }
                   onChange={(e) => {
                     setPreview(undefined);
+                    setNotice("");
+                    confirm(false);
                     select(
                       e.target.checked
                         ? [...selected, row.id]
@@ -156,9 +209,26 @@ export function HandoffPreview({
             {t.excluded} · {preview.excluded} / {t.unavailable} ·{" "}
             {preview.unavailable}
           </p>
-          <p>{t.boundary}</p>
+          <p>{t.storage}</p>
+          <label>
+            <input
+              type="checkbox"
+              checked={confirmed}
+              disabled={busy}
+              onChange={(e) => confirm(e.target.checked)}
+            />
+            {t.confirm}
+          </label>
+          <button disabled={busy || !confirmed} onClick={approve}>
+            {t.approve}
+          </button>
         </section>
       )}
+      <HandoffSnapshots
+        path={path + "/snapshots"}
+        refresh={refresh}
+        format={format}
+      />
     </section>
   );
 }

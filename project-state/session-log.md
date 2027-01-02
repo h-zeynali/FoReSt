@@ -115,3 +115,7 @@ Merged approved #31 and verified [main CI](https://github.com/h-zeynali/FoReSt/a
 ## 2027-01-01 | Codex | P6 preview
 
 Confirmed #25 was already integrated and local main matched 2e83d7b, with successful [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53217120897). Used the [draft #33](https://github.com/h-zeynali/FoReSt/pull/33) handoff and preserved its branch. See the [journal](change-journal.md) for commits. Windows and Chrome passed 93 tests, including the preview's project isolation, stale revisions, source revocation and mobile RTL. Build, Prettier and Ruff passed. The existing Starlette TestClient deprecation warning remains. Review the preview and obtain explicit owner approval before any merge.
+
+## 2027-01-02 | Codex | P6 approval and manual delivery
+
+Merged approved #34 as 91081f8 and verified local and remote main, the approved tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53221713813). Draft #33 has conflicts in shared state and remains separate. See the [journal](change-journal.md) for commits. Windows and Chrome passed 96 tests, including reload, ambiguous save retry and clipboard requests after reassignment. Clipboard coverage uses a test double. Build, Ruff and Prettier passed. The existing Starlette TestClient deprecation warning remains. Review this slice before any merge. AC-33 is proposed only.

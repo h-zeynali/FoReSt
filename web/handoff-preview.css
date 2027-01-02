@@ -4,6 +4,10 @@
   border: 1px solid #becfc4;
   border-radius: 12px;
 }
+.handoff-history {
+  padding-inline-start: 20px;
+  overflow-wrap: anywhere;
+}
 .handoff-preview fieldset {
   min-width: 0;
   margin-block: 12px;

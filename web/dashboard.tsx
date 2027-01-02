@@ -363,6 +363,7 @@ function Workspace({
             key={p.id + task.id + task.revision + task.task_revision}
             project={p.id}
             task={task.id}
+            format={format}
           />
         )}
         {task.worker && (

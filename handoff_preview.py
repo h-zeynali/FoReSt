@@ -144,6 +144,53 @@ def render(state, task, selection, stamp, available, missing):
     }
 
 
+def review_inputs(db, project, task):
+    graph = read(db, project)
+    state = snapshot(db, project, graph=graph)
+    item = state["tasks"].get(task)
+    if not item or not item["current"] or "task_changed" in item["gaps"]:
+        raise HTTPException(409, "assignment_unavailable")
+    available, missing, options = {}, [], []
+    for key, (ref, rev, label) in candidates(graph, task, item["current"]).items():
+        version = resolve(graph, ref, rev)
+        if rev is None or not version or version != resolve(graph, ref):
+            missing.append(key)
+            options.append({"id": key, "label": label, "available": False})
+        else:
+            available[key] = (ref, version)
+            options.append(
+                {
+                    "id": key,
+                    "label": label,
+                    "title": version["text"],
+                    "revision": version["rev"],
+                    "date": version["date"],
+                    "available": True,
+                }
+            )
+    stamp = hashlib.sha256(
+        json.dumps([graph["stamp"], state["revision"], task]).encode()
+    ).hexdigest()
+    return state, item, stamp, available, missing, options
+
+
+def reviewed(inputs, selection):
+    state, item, stamp, available, missing, _ = inputs
+    if selection.stamp != stamp or any(
+        key not in available for key in selection.evidence
+    ):
+        raise HTTPException(409, "review_again")
+    if len(set(selection.evidence)) != len(selection.evidence):
+        raise HTTPException(422, "duplicate_evidence")
+    # Server order keeps the same selected records reproducible.
+    selected = [key for key in available if key in selection.evidence]
+    draft = render(state, item, selected, stamp, available, missing)
+    approval_stamp = hashlib.sha256(
+        json.dumps([stamp, selected, draft], sort_keys=True).encode()
+    ).hexdigest()
+    return dict(draft, review=approval_stamp), selected
+
+
 def router(connect):
     api = APIRouter(prefix="/api/dashboard")
 
@@ -152,35 +199,7 @@ def router(connect):
         with closing(connect()) as db:
             db.execute("PRAGMA query_only=ON")
             db.execute("BEGIN")
-            graph = read(db, project)
-            state = snapshot(db, project, graph=graph)
-            item = state["tasks"].get(task)
-            if not item or not item["current"] or "task_changed" in item["gaps"]:
-                raise HTTPException(409, "assignment_unavailable")
-            available, missing, options = {}, [], []
-            for key, (ref, rev, label) in candidates(
-                graph, task, item["current"]
-            ).items():
-                version = resolve(graph, ref, rev)
-                if rev is None or not version or version != resolve(graph, ref):
-                    missing.append(key)
-                    options.append({"id": key, "label": label, "available": False})
-                else:
-                    available[key] = (ref, version)
-                    options.append(
-                        {
-                            "id": key,
-                            "label": label,
-                            "title": version["text"],
-                            "revision": version["rev"],
-                            "date": version["date"],
-                            "available": True,
-                        }
-                    )
-            stamp = hashlib.sha256(
-                json.dumps([graph["stamp"], state["revision"], task]).encode()
-            ).hexdigest()
-            yield state, item, stamp, available, missing, options
+            yield review_inputs(db, project, task)
 
     @api.get("/{project}/tasks/{task}/handoff")
     def options(project: UUID, task: str):
@@ -196,15 +215,7 @@ def router(connect):
 
     @api.post("/{project}/tasks/{task}/handoff")
     def preview(project: UUID, task: str, selection: Selection):
-        with inputs(project, task) as (state, item, stamp, available, missing, _):
-            if selection.stamp != stamp or any(
-                key not in available for key in selection.evidence
-            ):
-                raise HTTPException(409, "review_again")
-            if len(set(selection.evidence)) != len(selection.evidence):
-                raise HTTPException(422, "duplicate_evidence")
-            # Server order keeps the same selected records reproducible.
-            selected = [key for key in available if key in selection.evidence]
-            return render(state, item, selected, stamp, available, missing)
+        with inputs(project, task) as current:
+            return reviewed(current, selection)[0]
 
     return api
