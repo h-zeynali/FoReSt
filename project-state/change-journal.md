@@ -231,3 +231,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Merged approved [#43](https://github.com/h-zeynali/FoReSt/pull/43) at 513ed4d and verified its tree against 0409b43.
 - Added read-only discovery endpoints, a desk picker and direct entry into filtered review. Tests cover same-name identities, current links, version ordering, capture counts and project isolation.
 - Updated the [discovery walkthrough](../docs/context-selection.md#find-packs-by-confirmed-link), acceptance criteria and roadmap.
+
+## Local document retrieval evaluation
+
+- Verified [#44](https://github.com/h-zeynali/FoReSt/pull/44) on main at 79dda46. The tree matches fc072cd.
+- Add a disposable local document scorecard and regression tests. Reuse the production source and Context Pack APIs and the existing scorecard logic. No runtime retrieval changes.
+- Document the [observed limitations and reproducible trial](../docs/local-document-retrieval-evaluation.md). Keep direct discovery beyond the evaluated post-import workflow as a separate task.

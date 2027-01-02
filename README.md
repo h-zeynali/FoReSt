@@ -26,6 +26,7 @@ Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to
 - [Manual AI Request Desk](docs/manual-ai-desk.md) lets you review a saved version, approve a separate prompt, copy the material and reopen pasted replies.
 - [Review a response](docs/manual-ai-desk.md#review-an-addition) to accept a sourced proposal or open question without modifying existing packs.
 - [Select context](docs/context-selection.md) ranks evidence for a question and lets you add reviewed quotations, checkpoint fields, version changes and [excerpts from earlier exchanges](docs/context-selection.md#quote-an-earlier-exchange) before manual copy.
+- [Evaluate local documents](docs/local-document-retrieval-evaluation.md) measures retrieval over authorized Markdown and Obsidian excerpts and distinguishes quote revocation from saved pack statements.
 - [Evaluate retrieval](docs/retrieval-evaluation.md) measures known evidence coverage and exposes wrong-person hits with a disposable local benchmark.
 
 Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.

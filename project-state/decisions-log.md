@@ -168,3 +168,7 @@ The owner assigned retrieval across authorized activity packs. Allow one explici
 ## Pack discovery by confirmed links
 
 The owner assigned discovery by confirmed person or topic. Derive results from saved versions in the current scope and reuse current capture link resolution. Separate people by stable ID, count each linked capture once per pack, and list historical matches newest first within each activity. Return metadata and let the user open a filtered draft. Choosing a discovery result neither approves a request nor replaces the previous draft.
+
+## Local document retrieval baseline
+
+2027-01-02 | The owner approved the evaluation slice. Reuse production source registration, approved import and the existing pack preview inside disposable fixtures. A simulated ranker could miss source and scope behavior. Measure authorized post-import retrieval first and leave direct search and indexing for a separately approved comparison. Track refused quotations separately from frozen, previously approved statements.

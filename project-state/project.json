@@ -8,39 +8,38 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "513ed4db7fc23171248876f952449b2de1424450",
+    "commit": "79dda46a50fb5fef9f43f51c16aa94c4fa4944f4",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 43,
-    "approvedHead": "0409b43d3965040ef2265ba9c0e701a070b207f6",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53279377728",
-    "lastIntegrated": "Confirmed-link retrieval across selected activity packs"
+    "mergedReview": 44,
+    "approvedHead": "fc072cd3d98c86209c35272c390ac808f1d67cfa",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53281658382",
+    "lastIntegrated": "Pack discovery by confirmed person or topic"
   },
   "assignment": {
-    "id": "Discovery of authorized packs by confirmed links",
-    "branch": "feat/entity-pack-discovery",
+    "id": "Local document retrieval evaluation",
+    "branch": "feat/local-document-retrieval-evaluation",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Find saved pack versions by a current confirmed entity link in one scope and open a filtered draft.",
+    "scope": "Measure current Context Pack retrieval over synthetic authorized Markdown and Obsidian excerpts.",
     "dependencies": [
-      "Context Pack selection",
-      "Confirmed person and topic links",
-      "Cross-activity retrieval"
+      "Source registration and approved imports",
+      "Context Pack retrieval",
+      "Existing retrieval evaluation"
     ],
     "acceptance": [
-      "List only authorized versions supported by a current confirmed link.",
-      "Keep same-name records separate and count each source capture once per pack.",
-      "Open the chosen version in normal review without saving or changing the prior draft."
+      "Repeatable known-evidence scorecard for misses and wrong-person results.",
+      "Scoped and revoked quote checks with preserved provenance and original files."
     ],
     "blockers": [],
     "pending": [
-      "Owner review and explicit merge approval."
+      "Review the evaluation and seek separate merge approval."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review pack discovery and evidence before authorizing a merge.",
-    "candidate": "Broader local document retrieval evaluation",
+    "action": "Review the evaluation results and separately authorize any comparison of direct document retrieval strategies.",
+    "candidate": "Measure candidate direct local document retrieval strategies against labeled fixtures",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -73,6 +72,7 @@
     "decisionsGuide": "docs/handoff-return-decisions.md",
     "entityMatching": "docs/entity-matching.md",
     "retrievalEvaluation": "docs/retrieval-evaluation.md",
-    "productDemo": "docs/product/forest-in-practice.md"
+    "productDemo": "docs/product/forest-in-practice.md",
+    "localDocumentEvaluation": "docs/local-document-retrieval-evaluation.md"
   }
 }

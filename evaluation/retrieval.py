@@ -112,12 +112,13 @@ def capture(api, text):
     return post(api, "/api/captures", {"id": new_id(), "text": text})["id"]
 
 
-def seed_pack(api, scope, activity, evidence):
+def seed_pack(api, scope, activity, evidence, *, sources=None):
     rows = {}
     for label, (kind, text) in evidence.items():
+        source = capture(api, text) if sources is None else sources[label]
         item = {
             "id": new_id(),
-            "source": capture(api, text),
+            "source": source,
             "text": text,
             "kind": kind,
             "activity": activity,
