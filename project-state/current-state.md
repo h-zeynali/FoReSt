@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 97028fe after [PR #47](https://github.com/h-zeynali/FoReSt/pull/47). Its tree matches the reviewed head e05232f.
+Verified main at 01b35bc after [PR #48](https://github.com/h-zeynali/FoReSt/pull/48). Its tree matches the reviewed head 80c48da.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
