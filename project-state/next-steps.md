@@ -1,5 +1,5 @@
 # Next steps
 
-1. Review the [approved package and manual delivery walkthrough](../docs/handoff-delivery.md). Verify the review head and checks before any separately approved merge.
-2. Proposed next AC-33 slice: accept an attributed return against an approved package ID, preserve the original report and preview differences against live P4. Expose stale base, missing evidence and competing changes. Ask the owner for scope before implementation. Applying any change requires its own review and approval.
-3. Reconcile [draft #33](https://github.com/h-zeynali/FoReSt/pull/33) separately if needed. Its shared state paths overlap updates already integrated in #34.
+1. Review the [worker return walkthrough](../docs/handoff-return-review.md) and checks. Verify the review head before a separately approved merge.
+2. Propose explicit per-change decisions with durable receipts and a separate application contract. Preserve report attribution, recheck scope and P4 revisions, and keep acceptance independent. Confirm scope before implementation.
+3. [Draft #33](https://github.com/h-zeynali/FoReSt/pull/33) contains the historical P5 handoff. Preserve any unique journal or session notes if it is reconciled separately. Keep the more recent active task, baseline and next steps.

@@ -173,3 +173,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - 62a8277 adds immutable approval storage, retry protection and a scoped read with assignment and evidence checks.
 - 38d2e97 connects review confirmation, per-task package history and manual clipboard action, with API and RTL browser tests.
 - Guides and state describe the manual trials and the separate planned AC-33 work. The server and browser changes are separated for review because the approval and access rechecks span both.
+
+## P6 | Worker return intake and comparison
+
+- 0ecd964 adds package-bound storage and a query-only comparison using the offline return core.
+- a592640 adds Dashboard intake, return history and API and RTL browser tests. Tests cover identity, replay, stale and competing reports and missing references.
+- Guides and state describe proposed next decisions and how to repeat the verification. Separate server and UI review to cover both data scope and task workflow.

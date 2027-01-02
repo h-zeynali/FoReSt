@@ -8,29 +8,27 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "91081f8541ab977c178ff72859e08e4142a68533",
+    "commit": "766c01f0dbb9fe2dd14e07e697cfa9d025542226",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 34,
-    "approvedHead": "bb4b34a43ff2b83dd131c06ea761f27a8b1957af",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53221713813",
-    "lastIntegrated": "P6 dashboard preview"
+    "mergedReview": 35,
+    "approvedHead": "8bccdc2f341c0fcd56ea3d2fa9586fa76eff8394",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53223362849",
+    "lastIntegrated": "P6 local approval and manual delivery"
   },
   "assignment": {
-    "id": "P6 local approval and manual delivery",
-    "branch": "feat/handoff-delivery",
+    "id": "AC-33 return intake and comparison",
+    "branch": "feat/handoff-return-review",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Save an explicitly approved immutable package, list prior approvals and recheck access before manual copying.",
+    "scope": "Save attributed returns against approved packages and compare Next step and Blocker with live P4.",
     "dependencies": [
-      "P6 dashboard preview",
-      "P3",
-      "P4",
-      "P5"
+      "P6 local approval and manual delivery",
+      "Offline return comparison"
     ],
     "acceptance": [
-      "AC-32 local approval freezes the reviewed text and rejects stale approvals.",
-      "Reopen and copy after assignment and source checks. Verify retries, restart and unchanged task state."
+      "Preserve original reports and deduplicate matching retries scoped to the task.",
+      "Show earlier bases, missing evidence and competing current proposals without task or knowledge updates."
     ],
     "blockers": [],
     "pending": [
@@ -40,7 +38,7 @@
   "next": {
     "owner": "Project owner",
     "action": "Review this PR and verify CI. Obtain explicit owner approval for merge and for the next implementation separately.",
-    "candidate": "P6 durable return intake and read-only reconciliation",
+    "candidate": "AC-33 explicit per-change review decisions",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -68,6 +66,7 @@
     "readiness": "docs/readiness-assessment.md",
     "dashboard": "docs/dashboard.md",
     "preview": "docs/handoff-preview.md",
-    "delivery": "docs/handoff-delivery.md"
+    "delivery": "docs/handoff-delivery.md",
+    "returns": "docs/handoff-return-review.md"
   }
 }

@@ -41,3 +41,5 @@ After building with [the local setup](quick-capture.md), run `.\.venv\Scripts\py
 Open [Handoff preview](handoff-preview.md) in an assigned task's details to inspect the proposed handoff and select linked evidence.
 
 After reviewing the text, approve a [local package](handoff-delivery.md) and open it to copy the saved version.
+
+Open [Worker returns](handoff-return-review.md) to record a report against an approved package and compare proposed next steps or blockers with current state.
