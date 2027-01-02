@@ -80,9 +80,11 @@ const t = {
 export function HandoffReturns({
   path,
   format,
+  onApplied,
 }: {
   path: string;
   format: Intl.DateTimeFormat;
+  onApplied: () => void;
 }) {
   const [open, show] = useState(false);
   const [review, setReview] = useState<Review>();
@@ -324,12 +326,13 @@ export function HandoffReturns({
                     )}
                     <ReturnDecision
                       key={d.stamp}
-                      path={path + "/" + r.id + "/decisions"}
+                      path={path + "/" + r.id}
                       field={d.field}
                       review={d}
                       format={format}
                       refresh={refresh}
                       refreshing={busy}
+                      onApplied={onApplied}
                     />
                   </section>
                 ))}

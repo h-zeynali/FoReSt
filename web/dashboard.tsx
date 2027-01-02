@@ -372,6 +372,7 @@ function Workspace({
             key={p.id + task.id}
             path={`/api/dashboard/${encodeURIComponent(p.id)}/tasks/${encodeURIComponent(task.id)}/handoff/returns`}
             format={format}
+            onApplied={() => reload((revision) => revision + 1)}
           />
         )}
         {task.worker && (

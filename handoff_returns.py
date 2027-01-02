@@ -1,4 +1,4 @@
-"""Store attributed worker returns and compare them without applying changes."""
+"""Review attributed worker returns and apply explicitly confirmed execution proposals."""
 
 import hashlib
 import json
@@ -10,6 +10,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
+from execution_state import append_event
 from handoff_core.models import Evidence, Scope, Target
 from handoff_core.returns import Change, Receipt, ReturnReport, preview_returns
 from handoff_core.returns import Field as ReviewField
@@ -44,6 +45,13 @@ class DecisionInput(BaseModel):
     confirmed: StrictBool
     reason: Proposal
     stamp: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class ApplicationInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    decision: UUID
+    stamp: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    confirmed: StrictBool
 
 
 def decision_history(db, project, task):
@@ -172,6 +180,16 @@ def compare(db, project, task, item, available):
         for event in history
         if event["revision"] == target.revision and event["decision"] == "approve"
     }
+    applications = {
+        event["handoff_application"]["decision"]: event["handoff_application"]
+        for event in [*item["history"], entry]
+        if "handoff_application" in event
+    }
+    open_proposals = {}
+    for row in review.execution:
+        if not row.blockers:
+            open_proposals.setdefault(row.change.field, set()).add(row.change.proposed)
+
     differences = []
     for row in review.execution:
         field = row.change.field.key
@@ -181,6 +199,22 @@ def compare(db, project, task, item, available):
             approval_blockers.append("unresolved_conflict")
         if field in approved_fields and row.previous is None:
             approval_blockers.append("approval_exists")
+        application = None
+        application_blockers = []
+        if row.previous == "approve":
+            receipt = history[-1]
+            application = applications.get(receipt["id"])
+            if application is None:
+                application_blockers = [b for b in row.blockers if b != "finalized"]
+                if "stale_base" not in application_blockers and (
+                    receipt["revision"] != target.revision
+                    or "task_changed" in item["gaps"]
+                ):
+                    application_blockers.append("stale_base")
+                if open_proposals.get(row.change.field, set()) - {row.change.proposed}:
+                    application_blockers.append("unresolved_conflict")
+                if entry["action"] in ("verify", "accept"):
+                    application_blockers.append("outcome_reviewed")
         difference = {
             "report": row.report.submission,
             "field": field,
@@ -193,6 +227,8 @@ def compare(db, project, task, item, available):
             "approval_blockers": approval_blockers,
             "decision_history": history,
             "finalized": row.previous is not None,
+            "application": application,
+            "application_blockers": application_blockers,
         }
         stamp = hashlib.sha256(
             json.dumps(
@@ -356,5 +392,65 @@ def router(connect):
                 ),
             )
             return {"id": str(item.id), "recorded": recorded}
+
+    @api.post(BASE + "/{submission}/application")
+    def apply(project: UUID, task: str, submission: UUID, item: ApplicationInput):
+        if not item.confirmed:
+            raise HTTPException(422, "confirmation_required")
+        with closing(connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            state, current, _, available, _, _ = review_inputs(
+                db, project, task, allow_changed_task=True
+            )
+            review = compare(db, project, task, current, available)
+            row = next(
+                (
+                    r
+                    for r in review["differences"]
+                    if r["report"] == str(submission)
+                    and r["decision_history"]
+                    and r["decision_history"][-1]["id"] == str(item.decision)
+                ),
+                None,
+            )
+            if row is None:
+                raise HTTPException(404, "decision_missing")
+            if row["application"]:
+                return row["application"]
+            if row["decision_history"][-1]["decision"] != "approve":
+                raise HTTPException(409, "approval_required")
+            if row["stamp"] != item.stamp or row["application_blockers"]:
+                raise HTTPException(409, "application_blocked")
+
+            now = datetime.now(UTC).isoformat()
+            application = {
+                "decision": str(item.decision),
+                "report": str(submission),
+                "field": row["field"],
+                "revision": state["revision"] + 1,
+                "recorded": now,
+            }
+            entry = {
+                **current["current"],
+                row["field"]: row["proposed"],
+                "revision": application["revision"],
+                "previous": state["revision"],
+                "date": now,
+                "actor": "local_owner",
+                "handoff_application": application,
+            }
+            if "checks" in entry:
+                entry["checks"] = [
+                    {key: check[key] for key in ("result", "evidence", "revision")}
+                    for check in entry["checks"]
+                ]
+            append_event(
+                db,
+                state["project"],
+                entry,
+                f"handoff:{item.decision}",
+                hashlib.sha256(item.model_dump_json().encode()).hexdigest(),
+            )
+            return application
 
     return api

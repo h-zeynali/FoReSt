@@ -214,7 +214,7 @@ def advance(item, state, now):
         updated = {
             k: v
             for k, v in current.items()
-            if k not in ("reason", "verified_dependencies")
+            if k not in ("reason", "verified_dependencies", "handoff_application")
         }
         if isinstance(item, Report):
             if len(current["criteria"]) != len(item.checks):
@@ -263,6 +263,22 @@ def advance(item, state, now):
     return updated
 
 
+def append_event(db, project, entry, approval, payload):
+    db.execute(
+        """INSERT INTO execution_events(project,revision,task,recorded,state,approval,payload)
+           VALUES(?,?,?,?,?,?,?)""",
+        (
+            project,
+            entry["revision"],
+            entry["task"],
+            entry["date"],
+            json.dumps(entry),
+            approval,
+            payload,
+        ),
+    )
+
+
 def router(connect):
     api = APIRouter(prefix="/api/execution-state")
 
@@ -297,19 +313,7 @@ def router(connect):
                 raise HTTPException(409, "review_again")
             now = datetime.now(UTC).isoformat()
             entry = advance(item, state, now)
-            db.execute(
-                """INSERT INTO execution_events(project,revision,task,recorded,state,approval,payload)
-                        VALUES(?,?,?,?,?,?,?)""",
-                (
-                    state["project"],
-                    entry["revision"],
-                    item.task,
-                    now,
-                    json.dumps(entry),
-                    approval,
-                    payload,
-                ),
-            )
+            append_event(db, state["project"], entry, approval, payload)
             return snapshot(db, project)
 
     return api
