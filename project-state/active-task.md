@@ -1,3 +1,3 @@
-# Local person and topic matching
+# Retrieval evaluation and product walkthrough
 
-The owner approved PR #39 and assigned local matching with explicit confirmation. Codex owns feat/local-entity-matching from 77b92fd. The slice covers the shared Quick Capture Inbox, a local directory, suggestions, approved links and reversible link history. See the [walkthrough](../docs/entity-matching.md#manual-check) for tests of same-name choices, mixed text, stale reviews and restarts. The owner approved PR #40. The merge reconciliation with main at e3d6186 affects project-state files only.
+The owner approved PR #40 and assigned an evaluation of current retrieval plus a plain-language product guide. Codex owns feat/retrieval-evaluation from 4151683. Run the existing preview on known FPGA evidence and synthetic same-name and multilingual cases. Report missing evidence, wrong-person results, provenance and project isolation. [FoReSt in practice](../docs/product/forest-in-practice.md) covers current demos and planned outcomes. Review the [benchmark walkthrough](../docs/retrieval-evaluation.md#run-and-inspect-the-baseline) and tests before separately approving a merge.

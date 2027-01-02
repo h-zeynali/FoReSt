@@ -152,3 +152,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## Local people and topics
 
 2027-01-02 | Owner assigned local person and topic matching with explicit confirmation. Use stable IDs in one directory for the shared Quick Capture Inbox. Check normalized name phrases in the current capture and support manual search. Same-name records can differ by kind or distinguishing detail. Exact name rules keep suggestions explainable. Automatic extraction and fuzzy matching need evaluation against false matches before adoption. Keep confirmed relationships in an append-only link history and allow removal without rewriting the capture. The directory grants no project membership, access or work assignment.
+
+## Retrieval evaluation baseline
+
+2027-01-02 | Owner assigned an evaluation of known evidence and same-name people. Run the production preview against a disposable database so scope, ranking, budget and provenance checks stay in the exercise. A unit-only ranking example would miss API behavior. Keep the selection strategy unchanged while measuring it. Record relevant and wrong-person results separately, since evidence recall can look complete while the same preview includes an unrelated person. Use the existing FPGA account and labeled synthetic people. A later entity-aware change can use the same cases for comparison.

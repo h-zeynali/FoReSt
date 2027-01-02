@@ -8,38 +8,39 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "e3d6186732564f7c40bdf6263f43c8004b804317",
+    "commit": "4151683b9c2c77781ec52fa6159ffb6138ade562",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 33,
-    "approvedHead": "bbf920b0f38474152c6bc41ef9d23729a6aa2877",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53268427324",
-    "lastIntegrated": "P5 handoff reconciliation after AC-33 application"
+    "mergedReview": 40,
+    "approvedHead": "291e3a1bd2f4a64fb0079cab4f7c1a97541c1778",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53270701255",
+    "lastIntegrated": "Local person and topic matching after documentation reconciliation"
   },
   "assignment": {
-    "id": "Local person and topic matching",
-    "branch": "feat/local-entity-matching",
+    "id": "Retrieval evaluation and product walkthrough",
+    "branch": "feat/retrieval-evaluation",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Review existing local person or topic candidates and explicitly create, link or unlink records from the original capture.",
+    "scope": "Evaluate production retrieval on labeled local cases and document current demonstrations and future outcomes.",
     "dependencies": [
-      "Quick Capture Inbox",
-      "Local SQLite storage"
+      "Context Pack preview",
+      "FPGA pilot",
+      "Local person and topic matching"
     ],
     "acceptance": [
-      "Keep same-name records distinct and match mixed Unicode text.",
-      "Persist a link only after approval and guard retries and stale reviews.",
-      "Retain the original capture and append a link history."
+      "Return a reproducible scorecard with evidence coverage, provenance and wrong-person results.",
+      "Verify that preview stays inside the selected project and preserves fixture state.",
+      "Document current capabilities separately from planned improvements."
     ],
     "blockers": [],
     "pending": [
-      "Verify the documentation-only reconciliation with main before merging approved PR #40."
+      "Owner review and explicit merge approval."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Verify the reconciliation, merge approved PR #40 and inspect current GitHub claims before editing shared paths.",
-    "candidate": "Retrieval evaluation with known evidence and ambiguous names",
+    "action": "Review the benchmark and product demo guide before authorizing a merge.",
+    "candidate": "Entity-aware retrieval by reviewed links",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -70,6 +71,8 @@
     "delivery": "docs/handoff-delivery.md",
     "returns": "docs/handoff-return-review.md",
     "decisionsGuide": "docs/handoff-return-decisions.md",
-    "entityMatching": "docs/entity-matching.md"
+    "entityMatching": "docs/entity-matching.md",
+    "retrievalEvaluation": "docs/retrieval-evaluation.md",
+    "productDemo": "docs/product/forest-in-practice.md"
   }
 }

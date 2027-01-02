@@ -207,3 +207,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Merged [#39](https://github.com/h-zeynali/FoReSt/pull/39) at 77b92fd and verified its tree against bfd548e. Local main and origin/main matched.
 - 2fc6dad adds a local directory and capture link history in entities.py, the Inbox panel in web/entities.tsx and API and browser checks in tests/test_entities.py. The review spans UI, transactional persistence and tests for ambiguous names, stale writes and retry. This makes the patch larger than the normal size target.
 - The [manual guide](../docs/entity-matching.md), architecture and acceptance notes describe supported behavior and limits. Retrieval evaluation remains separate.
+
+## Retrieval evaluation and product walkthrough
+
+- Merged approved [#40](https://github.com/h-zeynali/FoReSt/pull/40) at 4151683. The conflict with #33 touched only four shared project-state files. Reconciliation 291e3a1 preserves both handoff histories and leaves the reviewed application files identical to d60ff57.
+- 09f5d31 adds the disposable retrieval runner, nine preview cases and regression coverage. It measures ordering, expected and wrong-person evidence, preserved references and cross-project denial without changing production ranking.
+- The [product guide](../docs/product/forest-in-practice.md) supplies a short introduction, five present-day demos and planned outcomes. The [evaluation guide](../docs/retrieval-evaluation.md) records the current same-name limitation and an Inbox-to-preview manual check.
