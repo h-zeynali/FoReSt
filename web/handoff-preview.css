@@ -1,0 +1,32 @@
+.handoff-preview {
+  margin-block: 16px;
+  padding: 14px;
+  border: 1px solid #becfc4;
+  border-radius: 12px;
+}
+.handoff-history {
+  padding-inline-start: 20px;
+  overflow-wrap: anywhere;
+}
+.handoff-preview fieldset {
+  min-width: 0;
+  margin-block: 12px;
+}
+.handoff-preview label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.handoff-preview label input[type="checkbox"] {
+  width: auto;
+  flex: none;
+  margin-block-start: 4px;
+}
+.handoff-preview pre {
+  padding: 12px;
+  background: white;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}

@@ -165,5 +165,39 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 ## P5 integration and agent transition
 
 - Merged approved [#32](https://github.com/h-zeynali/FoReSt/pull/32) at 2e83d7b and verified local main, origin/main and the approved ae9bf7b tree.
-- The documentation-only handoff updates the shared checkpoint and [next steps](next-steps.md) for the incoming agent. P6 remains a proposed assignment, with a scoped preview first.
-- Historical local worktrees had clean working directories and were ancestors of merged main at the handoff check. They remain available.
+- The P5 handoff proposed a scoped P6 preview. The later P6 reviews implement that proposal. Historical local worktrees were clean and already in the merged history.
+
+## P6 | Dashboard handoff preview
+
+- 0772f7c adds the read-only preview and reusable handoff draft assembly with scoped P3 and P4 input checks.
+- bfc0c9d adds the dashboard entry, text and scope review, and API and browser scenarios.
+- Guides and state describe the chosen contract and follow-on work. Review server and browser commits separately because the change tests both the scope boundary and the end-user path.
+
+## P6 | Local approval and manual delivery
+
+- 62a8277 adds immutable approval storage, retry protection and a scoped read with assignment and evidence checks.
+- 38d2e97 connects review confirmation, per-task package history and manual clipboard action, with API and RTL browser tests.
+- Guides and state describe the manual trials and the separate planned AC-33 work. The server and browser changes are separated for review because the approval and access rechecks span both.
+
+## P6 | Worker return intake and comparison
+
+- 0ecd964 adds package-bound storage and a query-only comparison using the offline return core.
+- a592640 adds Dashboard intake, return history and API and RTL browser tests. Tests cover identity, replay, stale and competing reports and missing references.
+- Guides and state describe proposed next decisions and how to repeat the verification. Separate server and UI review to cover both data scope and task workflow.
+
+## P6 | Per-proposal decisions
+
+- 714e4d8 persists one explicit review decision per action with scoped retry and conflict checks. The receipt is separate from task state.
+- bbe535b adds per-proposal Dashboard controls and history. Tests cover independent fields, replay, stale and competing approvals, concurrent writes and RTL.
+- Guides and state describe the manual trials and pending application work. Server and UI commits are separate to keep the larger integration reviewable.
+
+## Agent handoff after PR #37
+
+- Merged approved [#37](https://github.com/h-zeynali/FoReSt/pull/37) as 77c6238. The merged tree matches 70403e2. Local main and origin/main matched after fast-forward.
+- Refreshed the checkpoint and startup pointers. The source code for P6 decision review is already integrated. Applying decisions remains unassigned. Historical branches and [draft #33](https://github.com/h-zeynali/FoReSt/pull/33) are preserved.
+
+## P6 | Apply one approved return proposal
+
+- Merged [#38](https://github.com/h-zeynali/FoReSt/pull/38) at f5017aa and verified its tree against a883820. Draft #33 remains a historical record with unresolved documentation conflicts.
+- 8131525 adds separate confirmation in Dashboard and a transaction-bound application path in handoff_returns.py. Reuse execution_state.py to append an attributed revision. API and browser tests cover cancellation, replay, current evidence, conflicts and reviewed outcomes.
+- The application walkthrough, roadmap and checkpoint describe the current limits and the next proposed scope. The total review includes API, UI, replay tests and handoff updates, so it exceeds the normal size target.

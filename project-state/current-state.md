@@ -1,6 +1,6 @@
 # Current state
 
-Verified main and origin/main at 2e83d7b after [PR #32](https://github.com/h-zeynali/FoReSt/pull/32) merged. The tree matches ae9bf7b. See [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53217120897). Main includes [P2](https://github.com/h-zeynali/FoReSt/pull/25), [offline handoff and review helpers](https://github.com/h-zeynali/FoReSt/pull/24) and [return previews](../docs/plans/handoff-returns.md). The helpers have no runtime integration. Reconcile newer reviews against the [development checkpoint](project.json).
+Verified main at 77b92fd after [PR #39](https://github.com/h-zeynali/FoReSt/pull/39). See [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53267269149) and the [checkpoint](project.json). Main includes P1 through P5, P7 readiness and P6 preview, manual delivery, durable returns, proposal decisions and supported execution application.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-[P3](../docs/linked-knowledge.md) provides the integrated local graph and dated references. [P4](../docs/execution-state.md) adds integrated assignments, prerequisites, per-criterion evidence and separate owner acceptance. [P7](../docs/readiness-assessment.md) prepares and compares a manual review. [P5](../docs/dashboard.md) adds portfolio counts, focus, deadlines and evidence drill-down. Runtime handoff delivery remains pending. The [agent transition](active-task.md) and [next steps](next-steps.md) identify where to resume.
+[AC-33 per-proposal decisions](../docs/handoff-return-decisions.md) are integrated. They record approval, rejection or postponement with reasons and history. [Separate confirmation](../docs/handoff-return-decisions.md#apply-an-approved-proposal) is available for current approved Next step or Blocker proposals. See the [coordination checkpoint](active-task.md) before assigning new work.

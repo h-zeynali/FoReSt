@@ -128,3 +128,23 @@ Treat P4 task prerequisites as explicit acceptance gates. Existing descriptive P
 2027-01-01 | Owner approved merging #31 and implementing P5. Derive portfolio counts from the existing P4 acceptance predicate and the scoped evidence snapshot. Use a single read transaction for a selected drill-down and the surrounding portfolio so counts agree with the rows. A separate dashboard cache would need its own invalidation rules. Read the local database periodically while the view is visible to show registered source and task changes. Keep the last decision date distinct from the time the dashboard reread its inputs.
 
 Show explicit prior acceptance when current evidence changes. Counts group each task once. Portfolio summaries contain basic work metadata, and the selected project exposes dated evidence. Treat assigned tasks and the one focused session independently. FoReSt does not start a session when changing the dashboard selection or workspace scope.
+
+## P6 dashboard preview
+
+2027-01-01 | Owner assigned the AC-32 preview from #33. Use the dashboard project and task IDs with the current P3 and P4 read snapshot. Include base assignment fields and explicitly selected current direct links or check references. Keep missing or historical evidence out of the text. Require a matching stamp on generation. A preview has no delivery authority or durable approval. Use the separate P7 review contract until an approved snapshot exists.
+
+## P6 local approval and delivery
+
+2027-01-02 | The owner approved merging #34 and implementing local package approval with manual delivery. Freeze the exact reviewed text in SQLite and keep versions per task. Store recipient, underlying revisions and selected reference identities, and bind retries to the same approval ID and payload. On reopen and clipboard copy, require the same project, task revision and assignment with current access to the selected references. Reports may advance the execution revision while the prior text stays frozen. Show this age when reopening. The clipboard action does not attest that an external recipient received anything.
+
+## P6 worker return intake
+
+2027-01-02 | The owner approved merging #35 and assigned durable return intake and read-only comparison. Store the original pasted report and its attributed author against the exact approved package. Keep the handoff's task and execution revisions and derive the base fields from its P4 event. Use explicit Next step and Blocker proposals and approved package citations. Allow delayed reports on a still-scoped task. Display stale, missing and competing results independently of task or knowledge writes. Receiving a report conveys no verification or acceptance.
+
+## P6 individual review receipts
+
+2027-01-02 | The owner approved merging #36 and assigned recording a decision for each return proposal. Append receipts with choice, reason, local client approval ID, time and reviewed revision. Approve and Reject finalize the review of that proposal. Postpone leaves it open. Require a current proposal stamp and reject approval of stale, unsupported or competing proposals. Keep one approval per field at the same task and execution revision. A receipt authorizes no assignment, knowledge, acceptance or application write in this slice.
+
+## P6 application of approved execution proposals
+
+2027-01-02 | Owner assigned the next AC-33 slice. Record application in the existing append-only execution history under the original decision ID. A separate application table would require keeping a receipt and its execution effect synchronized. A confirmed call rechecks the proposal, task revision, citations and unresolved competitors in the same writer transaction. It changes one direction field and preserves the reporting state. Each later application needs approval against the new revision. For verified or accepted outcomes, use the execution review workflow to reopen the task and prepare a fresh handoff. This conservative boundary preserves acceptance and dependency evidence. Wider knowledge changes remain a separate scope.

@@ -8,37 +8,37 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "2e83d7b380ebdc29fac5c13a0d96330d8ad92451",
-    "verifiedOn": "2027-01-01",
-    "mergedReview": 32,
-    "approvedHead": "ae9bf7ba83b51976530f26ef7b0fe79f026c9e50",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53217120897",
-    "lastIntegrated": "P5 portfolio and project dashboard"
+    "commit": "77b92fd6d7227e79cac19477d258d3c751ff0ea5",
+    "verifiedOn": "2027-01-02",
+    "mergedReview": 39,
+    "approvedHead": "bfd548ecef7c182853ca4001beaa3850c0bddc58",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53267269149",
+    "lastIntegrated": "AC-33 approved execution proposal application"
   },
   "assignment": {
-    "id": "P5",
-    "branch": "feat/project-dashboard",
+    "id": "AC-33 approved execution proposal application",
+    "branch": "feat/handoff-return-application",
     "owner": "Project owner",
-    "worker": "Codex (Agent 2)",
+    "worker": "Codex",
     "status": "merged",
-    "scope": "Local multi-project dashboard, focused session, dated acceptance and evidence drill-down.",
+    "scope": "Confirm and apply a current approved Next step or Blocker with a durable application event.",
     "dependencies": [
-      "P1",
-      "P3",
-      "P4",
-      "Sessions"
+      "P4 execution history",
+      "AC-33 individual approval receipts",
+      "Current scoped citations"
     ],
     "acceptance": [
-      "AC-30 for concurrent projects, task revisions and unchanged focus.",
-      "AC-31 for separate report and acceptance counts with dated, source-aware evidence."
+      "Recheck the comparison, approval receipt, scope and evidence before application.",
+      "Append one execution revision per receipt and replay its result on retry.",
+      "Preserve the reporting stage, outcome review, knowledge and other scopes."
     ],
     "blockers": [],
     "pending": []
   },
   "next": {
     "owner": "Project owner",
-    "action": "The incoming agent checks Git and open claims and obtains the owner's scope for the first P6 runtime slice.",
-    "candidate": "P6 scoped handoff preview and explicit approval contract",
+    "action": "Wait for the owner to assign coordinated work. Inspect Git and agree on ownership before editing.",
+    "candidate": "Local entity matching with explicit review",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -64,6 +64,10 @@
     "linkedKnowledge": "docs/linked-knowledge.md",
     "executionState": "docs/execution-state.md",
     "readiness": "docs/readiness-assessment.md",
-    "dashboard": "docs/dashboard.md"
+    "dashboard": "docs/dashboard.md",
+    "preview": "docs/handoff-preview.md",
+    "delivery": "docs/handoff-delivery.md",
+    "returns": "docs/handoff-return-review.md",
+    "decisionsGuide": "docs/handoff-return-decisions.md"
   }
 }

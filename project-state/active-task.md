@@ -1,5 +1,5 @@
-# Agent transition
+# Agent coordination checkpoint
 
-P5 is complete. The owner approved [#32](https://github.com/h-zeynali/FoReSt/pull/32), merged at 2e83d7b. Local main and origin/main matched exactly. The merged tree matched the approved head ae9bf7b. The [dashboard walkthrough](../docs/dashboard.md) records AC-30 and AC-31.
+P5 and the reviewed P6 slices are integrated. [PR #39](https://github.com/h-zeynali/FoReSt/pull/39) adds [separate confirmation to apply a supported execution proposal](../docs/handoff-return-decisions.md#apply-an-approved-proposal). The owner asked to synchronize the checkout and wait for a coordinated assignment.
 
-This checkpoint hands the repository to the next agent. The owner will assign the next implementation separately. Review [the next steps](next-steps.md) and [ownership notice](https://github.com/h-zeynali/FoReSt/issues/28) against current GitHub state before editing.
+Review the [verified baseline](project.json) and [next steps](next-steps.md) when the owner assigns new work.

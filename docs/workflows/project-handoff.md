@@ -1,6 +1,8 @@
 # Project handoff and independent health check
 
-**PROPOSED product workflow** for [PRJ-05 and PRJ-06](../requirements/requirements.md). The local [readiness assessment](../readiness-assessment.md) supports manual independent review from P4. Use the same questions manually for handoff delivery. Development contributors use the separate [Git handoff](agent-handoff-workflow.md). An assignment, a read-only check, an AI request, a state update and a merge are distinct decisions. For a read-only assessment skip the writing steps below and return findings directly.
+The [dashboard handoff](../handoff-delivery.md) supports AC-32 with preview, separate local approval and manual copying after an access recheck.
+
+**PROPOSED product workflow** for [PRJ-05 and PRJ-06](../requirements/requirements.md). The local [readiness assessment](../readiness-assessment.md) supports manual independent review from P4. Development contributors use the separate [Git handoff](agent-handoff-workflow.md). An assignment, a read-only check, an AI request, a state update and a merge are distinct decisions. For a read-only assessment skip the writing steps below and return findings directly.
 
 ## Start a session
 
@@ -24,6 +26,8 @@
 4. For a human, explicitly share only the reviewed material. For AI, prepare a separate editable prompt and use the [manual or integrated request flow](ai-request-workflow.md). Never auto-send. The recipient checks the recorded base and reports discrepancies before changing affected work.
 
 ## Return or interrupt work
+
+[Worker returns](../handoff-return-review.md) saves the original report against its approved package and compares proposed execution fields. [Per-proposal review](../handoff-return-decisions.md) records independent decisions. [Separate application](../handoff-return-decisions.md#apply-an-approved-proposal) rechecks evidence and commits a current approved execution change once.
 
 Return an attributable report even if blocked. Include project, task, worker, base and resulting revisions, completed work, changed files or other artifacts, checks and outcomes including untested cases, decisions and reasons, assumptions, documentation status, pending work, blockers and exact next action with owner. Link evidence and distinguish local drafts from published or accepted results.
 
