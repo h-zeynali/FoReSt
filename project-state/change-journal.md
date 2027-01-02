@@ -213,3 +213,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Merged approved [#40](https://github.com/h-zeynali/FoReSt/pull/40) at 4151683. The conflict with #33 touched only four shared project-state files. Reconciliation 291e3a1 preserves both handoff histories and leaves the reviewed application files identical to d60ff57.
 - 09f5d31 adds the disposable retrieval runner, nine preview cases and regression coverage. It measures ordering, expected and wrong-person evidence, preserved references and cross-project denial without changing production ranking.
 - The [product guide](../docs/product/forest-in-practice.md) supplies a short introduction, five present-day demos and planned outcomes. The [evaluation guide](../docs/retrieval-evaluation.md) records the current same-name limitation and an Inbox-to-preview manual check.
+
+## Confirmed-link retrieval
+
+- Merged [#41](https://github.com/h-zeynali/FoReSt/pull/41) at 38a2815 and verified its tree against d529197.
+- Added the scoped person or topic picker, current link filtering and approval rechecks. Extended the benchmark with linked name and topic cases and added API and browser regression coverage.
+- Updated the [manual walkthrough](../docs/context-selection.md#retrieve-by-confirmed-person-or-topic) and roadmap boundary. Cross-pack retrieval remains a separate candidate.

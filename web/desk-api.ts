@@ -28,6 +28,7 @@ export type ExchangeExcerpt = {
   end: number;
 };
 export type Options = {
+  entity?: string | null;
   exchanges?: ExchangeExcerpt[];
   purpose: string;
   terms: string | null;
@@ -42,6 +43,12 @@ export type Options = {
   checkpoint: number | null;
   fields: string[];
   compare: number | null;
+};
+export type PackEntity = {
+  id: string;
+  kind: "person" | "topic";
+  name: string;
+  detail: string;
 };
 export type Review = {
   material: string;

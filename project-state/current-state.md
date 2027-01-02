@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 4151683 after [PR #40](https://github.com/h-zeynali/FoReSt/pull/40). Its tree matches the reconciled head 291e3a1. The reconciliation with [PR #33](https://github.com/h-zeynali/FoReSt/pull/33) changed only project-state records. See [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53270701255) and the [checkpoint](project.json).
+Verified main at 38a2815 after [PR #41](https://github.com/h-zeynali/FoReSt/pull/41). The tree matches d529197 and [merged CI](https://github.com/h-zeynali/FoReSt/actions/runs/53274889243) passed.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-P6 includes durable return comparison, individual decisions and [separately confirmed application](../docs/handoff-return-decisions.md#apply-an-approved-proposal) of approved execution fields. [Reviewed person and topic links](../docs/entity-matching.md) are integrated in the Inbox. The evaluation branch adds [a repeatable benchmark](../docs/retrieval-evaluation.md) and [product demo stories](../docs/product/forest-in-practice.md).
+P6 includes durable return comparison, individual decisions and [separately confirmed application](../docs/handoff-return-decisions.md#apply-an-approved-proposal) of approved execution fields. [Reviewed person and topic links](../docs/entity-matching.md) are integrated in the Inbox. The benchmark and [product demos](../docs/product/forest-in-practice.md) are integrated. The entity retrieval branch adds [confirmed-link filtering within a pack](../docs/context-selection.md#retrieve-by-confirmed-person-or-topic).

@@ -1,3 +1,3 @@
-# Retrieval evaluation and product walkthrough
+# Retrieve evidence by confirmed links
 
-The owner approved PR #40 and assigned an evaluation of current retrieval plus a plain-language product guide. Codex owns feat/retrieval-evaluation from 4151683. Run the existing preview on known FPGA evidence and synthetic same-name and multilingual cases. Report missing evidence, wrong-person results, provenance and project isolation. [FoReSt in practice](../docs/product/forest-in-practice.md) covers current demos and planned outcomes. Review the [benchmark walkthrough](../docs/retrieval-evaluation.md#run-and-inspect-the-baseline) and tests before separately approving a merge.
+The owner approved #41 and assigned confirmed person and topic retrieval. Codex owns feat/entity-linked-retrieval from 38a2815. Filter within an approved pack, retain an explicit choice between same-name identities, and verify current links on approval. The new PR requires separate merge approval.

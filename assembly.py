@@ -47,6 +47,7 @@ class ExchangeExcerpt(BaseModel):
 
 
 class Options(Selection):
+    entity: UUID | None = Field(default=None, strict=False)
     limit: int | None = Field(default=None, ge=1, le=1000000)
     output: str = Field(default="", max_length=4000)
     checkpoint: RecordId | None = None
@@ -58,7 +59,8 @@ class Options(Selection):
     def snapshot_options(self):
         # Match the original option shape for pre-D snapshots and retries.
         return self.model_dump(
-            mode="json", exclude=set() if self.exchanges else {"exchanges"}
+            mode="json",
+            exclude={key for key in ("entity", "exchanges") if not getattr(self, key)},
         )
 
 
@@ -96,6 +98,22 @@ def read_pack(db, pack_id):
     if any(row["activity"] != pack["activity"] for row in members.values()):
         raise HTTPException(409, "evidence_missing")
     return pack, members
+
+
+def pack_entity_links(db, pack_id):
+    if not has_table(db, "capture_entity_events"):
+        return []
+    return db.execute(
+        """SELECT DISTINCT e.id,e.kind,e.name,e.detail,l.capture,l.seq
+           FROM pack_members p JOIN knowledge_revisions k ON k.rev=p.rev
+           JOIN capture_entity_events l ON l.capture=k.source
+           JOIN entities e ON e.id=l.entity
+           WHERE p.pack=? AND l.action<>'unlink' AND l.seq=(
+               SELECT MAX(h.seq) FROM capture_entity_events h
+               WHERE h.capture=l.capture AND h.entity=l.entity)
+           ORDER BY e.name_key,e.kind,e.detail_key,e.id,l.seq""",
+        (pack_id,),
+    ).fetchall()
 
 
 def session_section(db, pack, options):
@@ -245,11 +263,28 @@ def prior_exchanges(db, activity, selections):
 
 def assemble(db, draft: RequestText, options: Options, scope=None):
     pack, members = read_pack(db, draft.pack)
+    links = []
+    if options.entity:
+        if options.checkpoint or options.fields or options.compare or options.exchanges:
+            raise HTTPException(422, "entity_selection_requires_pack_evidence")
+        links = [
+            row
+            for row in pack_entity_links(db, draft.pack)
+            if row["id"] == str(options.entity)
+        ]
+        if not links:
+            raise HTTPException(409, "entity_link_unavailable")
+        sources = {row["capture"] for row in links}
+        members = {rev: row for rev, row in members.items() if row["source"] in sources}
     quotes = excerpts(db, members, options)
     choices = options.model_copy(
         update={"include": options.include + [q.rev for q in options.quotes]}
     )
     ranked = rank(members, draft.prompt, choices)
+    if options.entity:
+        for decision in ranked:
+            if decision["reason"] not in ("pinned", "included", "excluded"):
+                decision["reason"] = "entity_link"
     limit = options.limit or LIMITS[options.coverage]
     activity = scope.display(pack["activity"]) if scope else pack["activity"]
     heading = (
@@ -300,6 +335,11 @@ def assemble(db, draft: RequestText, options: Options, scope=None):
         "size": len(material),
         "limit": limit,
     }
+    if links:
+        manifest["entity"] = {
+            key: links[0][key] for key in ("id", "kind", "name", "detail")
+        }
+        manifest["entity_links"] = {row["capture"]: row["seq"] for row in links}
     review = {"manifest": manifest, "material": material}
     binding = dict(
         review, provider=draft.provider, model=draft.model, prompt=draft.prompt

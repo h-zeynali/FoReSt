@@ -9,7 +9,14 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
-from assembly import Options, Preview, RequestText, assemble, has_table
+from assembly import (
+    Options,
+    Preview,
+    RequestText,
+    assemble,
+    has_table,
+    pack_entity_links,
+)
 from scope import Project, Scope
 
 
@@ -51,6 +58,21 @@ class Decision(BaseModel):
 
 def router(connect):
     api = APIRouter(prefix="/api/ai-desk")
+
+    @api.get("/packs/{pack_id}/entities")
+    def entities(pack_id: int, project: Project = None):
+        with closing(connect()) as db:
+            db.execute("BEGIN")
+            if pack_id not in Scope(db, project).packs():
+                raise HTTPException(404, "pack_missing")
+            return list(
+                {
+                    row["id"]: {
+                        key: row[key] for key in ("id", "kind", "name", "detail")
+                    }
+                    for row in pack_entity_links(db, pack_id)
+                }.values()
+            )
 
     @api.post("/preview")
     def preview(item: Preview, project: Project = None):

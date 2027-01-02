@@ -24,6 +24,8 @@ uv run --locked pytest tests/test_retrieval_evaluation.py -q
 | `qualified-name` | `Alex Morgan Hardware` puts Hardware first. Facilities is still selected because the two name terms overlap. |
 | `reviewed-name` | With Hardware pinned and Facilities explicitly excluded, only Hardware appears in the preview. |
 | `mixed-script` | The Arabic letter forms of a Persian name and `10G` find the Persian statement without rewriting its source text. |
+| `linked-name` | Select the confirmed Hardware identity. The Hardware statement appears and Facilities is absent. |
+| `linked-topic` | Select the confirmed 10G topic. The linked bilingual statement appears even when the query terms are absent. |
 
 The directory check lists Facilities and Hardware as candidates and zero confirmed links for the ambiguous capture. A direct preview of an identically named activity's pack in another project returns 404. Previewing preserves captured text, reviewed links, knowledge revisions and request history.
 
@@ -34,7 +36,7 @@ The directory check lists Facilities and Hardware as candidates and zero confirm
 - **Unexpected** lists all selected items outside the known relevant set. **Wrong person** identifies the subset deliberately labeled as a different person. Both are important even when all expected items were found.
 - **Trace errors** and **out-of-pack** should be empty. Tests verify source IDs, evidence kinds and exact statement text in the preview, plus the foreign-pack denial and unchanged data.
 
-The same-name extra hit is a measured gap in the current text ranker. The directory preserves reviewed links, while pack selection presently ranks text. The benchmark reports the gap independently of whether the script runs successfully. Use the same cases to compare a future change to evaluated retrieval rules. Add labeled cases before claiming wider coverage. This small corpus establishes a repeatable comparison for specific cases.
+The same-name extra hit remains visible in ordinary text selection. Selecting a confirmed identity narrows the preview to its linked evidence. Use the same cases to compare future retrieval rules. Add labeled cases before claiming wider coverage.
 
 ## Repeat the same-name case in the app
 
