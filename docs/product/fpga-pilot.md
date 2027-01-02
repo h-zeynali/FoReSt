@@ -21,3 +21,5 @@ Add a synthetic later decision choosing a transport. Rebuild under explicit appr
 ## Proposed question-specific review
 
 Use the [worked comparison](../plans/context-selection-assembly.md#worked-review) to test whether a focused question changes which records appear first. Verify that H2 retains its measurement limits and H4 and H5 retain their proposal status. Run the existing full recovery example separately to check coverage.
+
+The [retrieval evaluation](../retrieval-evaluation.md) runs these evidence labels through the production preview. It checks full recovery and the focused H2, H4 and H5 questions alongside the missing-evidence and same-name cases.

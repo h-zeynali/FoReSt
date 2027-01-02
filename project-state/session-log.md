@@ -145,3 +145,9 @@ Merged approved #38 at f5017aa. Local main and origin/main matched and the merge
 ## 2027-01-02 | Codex | Local person and topic matching
 
 Merged approved #39 at 77b92fd and verified its tree against bfd548e and its [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53267269149). Commit 2fc6dad adds the scoped Inbox review and tests. The production build, Prettier, Ruff, local Markdown link checks and 110 tests passed on Windows with Chrome. The existing Starlette transport and Pydantic alias warnings appeared. Review the [manual scenarios](../docs/entity-matching.md#manual-check) before merge. The next candidate is retrieval evaluation with known evidence and ambiguous names.
+
+## 2027-01-02 | Codex | Retrieval evaluation and product walkthrough
+
+Merged approved #40 at 4151683 after documenting the conflict resolution with #33. The reviewed application files match d60ff57, the merged tree matches 291e3a1 and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53270701255) passed.
+
+09f5d31 adds the nine-case CLI and tests. The same-name cases expose an unrelated person in the current lexical preview, including after a qualified query. Explicit review removes that hit. The production build, Ruff, Prettier, JSON walkthrough and 113 tests passed on Windows with Chrome. Existing Starlette transport and Pydantic alias warnings appeared. Review the [demo and planned outcomes](../docs/product/forest-in-practice.md) and [benchmark](../docs/retrieval-evaluation.md). The next candidate is retrieval using confirmed entity links.

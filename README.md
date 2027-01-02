@@ -4,6 +4,8 @@ FoReSt is a local-first personal knowledge, context retrieval and activity manag
 
 Return to an activity, see what changed, inspect the evidence and decide what to do next. For example, a project context pack can bring together the last decision, an unresolved issue and the next action without moving the original notes.
 
+See [FoReSt in practice](docs/product/forest-in-practice.md) for demo stories and the problems the roadmap is intended to address.
+
 ## Product and development guide
 
 Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to the local inbox. [Interpret a capture](docs/quick-capture.md#interpret-a-capture) to review local suggestions without switching activities.
@@ -24,6 +26,7 @@ Start with [setup and Quick Capture](docs/quick-capture.md) to save originals to
 - [Manual AI Request Desk](docs/manual-ai-desk.md) lets you review a saved version, approve a separate prompt, copy the material and reopen pasted replies.
 - [Review a response](docs/manual-ai-desk.md#review-an-addition) to accept a sourced proposal or open question without modifying existing packs.
 - [Select context](docs/context-selection.md) ranks evidence for a question and lets you add reviewed quotations, checkpoint fields, version changes and [excerpts from earlier exchanges](docs/context-selection.md#quote-an-earlier-exchange) before manual copy.
+- [Evaluate retrieval](docs/retrieval-evaluation.md) measures known evidence coverage and exposes wrong-person hits with a disposable local benchmark.
 
 Read **CONFIRMED** as owner-established requirements, **PROPOSED** as recommendations, **OPEN** as unresolved choices, **DEFERRED** as deliberately postponed and **SUPERSEDED** as replaced guidance. A historical observation is not a current guarantee.
 
