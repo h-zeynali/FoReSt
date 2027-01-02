@@ -1,3 +1,4 @@
+import { HandoffReturns } from "./handoff-returns";
 import { HandoffPreview } from "./handoff-preview";
 import { useEffect, useRef, useState } from "react";
 import { enter, projectId, scopeHeaders } from "./scope";
@@ -363,6 +364,13 @@ function Workspace({
             key={p.id + task.id + task.revision + task.task_revision}
             project={p.id}
             task={task.id}
+            format={format}
+          />
+        )}
+        {task.worker && (
+          <HandoffReturns
+            key={p.id + task.id}
+            path={`/api/dashboard/${encodeURIComponent(p.id)}/tasks/${encodeURIComponent(task.id)}/handoff/returns`}
             format={format}
           />
         )}
