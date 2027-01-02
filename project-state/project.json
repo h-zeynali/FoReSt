@@ -8,19 +8,19 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "f5017aa239a42852d1125ea9695d281514938a1f",
+    "commit": "77b92fd6d7227e79cac19477d258d3c751ff0ea5",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 38,
-    "approvedHead": "a8838204920b2dff754ab22c5b33b76e4c40a354",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53265010560",
-    "lastIntegrated": "Repository handoff after AC-33 per-proposal decisions"
+    "mergedReview": 39,
+    "approvedHead": "bfd548ecef7c182853ca4001beaa3850c0bddc58",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53267269149",
+    "lastIntegrated": "AC-33 approved execution proposal application"
   },
   "assignment": {
     "id": "AC-33 approved execution proposal application",
     "branch": "feat/handoff-return-application",
     "owner": "Project owner",
     "worker": "Codex",
-    "status": "prepared_for_review",
+    "status": "merged",
     "scope": "Confirm and apply a current approved Next step or Blocker with a durable application event.",
     "dependencies": [
       "P4 execution history",
@@ -33,13 +33,11 @@
       "Preserve the reporting stage, outcome review, knowledge and other scopes."
     ],
     "blockers": [],
-    "pending": [
-      "Owner review and explicit merge approval."
-    ]
+    "pending": []
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the new AC-33 PR and its checks before any approved merge.",
+    "action": "Wait for the owner to assign coordinated work. Inspect Git and agree on ownership before editing.",
     "candidate": "Local entity matching with explicit review",
     "implementationAuthorized": false,
     "openQuestions": [
