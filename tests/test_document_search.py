@@ -139,6 +139,8 @@ def test_nested_scope_and_output_limits(tmp_path, monkeypatch):
 
 def test_search_preview_and_everything_template_through_browser(tmp_path):
     root = notes(tmp_path)
+    note = root / "bench.md"
+    note.write_bytes(note.read_bytes() + b"10G follow-up\r\n")
     api = client(tmp_path / "inbox.sqlite3")
     decide(api, register(api, root).json()).raise_for_status()
     with server(tmp_path) as url, sync_playwright() as pw:
@@ -167,7 +169,10 @@ def test_search_preview_and_everything_template_through_browser(tmp_path):
         page.get_by_role("button", name="Approve search").click()
         expect(page.get_by_text("Line 2", exact=False)).to_be_visible()
         assert api.get("/api/captures").json() == []
-        page.get_by_role("button", name="Review matching line").click()
+        matches = page.get_by_role("button", name="Review matching line")
+        expect(matches).to_have_count(2)
+        assert matches.first.bounding_box()["y"] < matches.last.bounding_box()["y"]
+        matches.first.click()
         expect(page.get_by_label("First line")).to_have_value("2")
         expect(page.get_by_label("Last line")).to_have_value("2")
         page.get_by_role("button", name="Approve excerpt").click()

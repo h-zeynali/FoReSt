@@ -89,7 +89,7 @@ export function DocumentSearch({
         <button className="save">{t.submit}</button>
       </form>
       {results && (
-        <div>
+        <section>
           <p role="status">
             {t.checked} {results.checked} · {t.skipped} {results.skipped}
           </p>
@@ -107,7 +107,7 @@ export function DocumentSearch({
               <button onClick={() => open(hit)}>{t.preview}</button>
             </section>
           ))}
-        </div>
+        </section>
       )}
       {template && (
         <details>
