@@ -144,3 +144,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## P6 individual review receipts
 
 2027-01-02 | The owner approved merging #36 and assigned recording a decision for each return proposal. Append receipts with choice, reason, local client approval ID, time and reviewed revision. Approve and Reject finalize the review of that proposal. Postpone leaves it open. Require a current proposal stamp and reject approval of stale, unsupported or competing proposals. Keep one approval per field at the same task and execution revision. A receipt authorizes no assignment, knowledge, acceptance or application write in this slice.
+
+## P6 application of approved execution proposals
+
+2027-01-02 | Owner assigned the next AC-33 slice. Record application in the existing append-only execution history under the original decision ID. A separate application table would require keeping a receipt and its execution effect synchronized. A confirmed call rechecks the proposal, task revision, citations and unresolved competitors in the same writer transaction. It changes one direction field and preserves the reporting state. Each later application needs approval against the new revision. For verified or accepted outcomes, use the execution review workflow to reopen the task and prepare a fresh handoff. This conservative boundary preserves acceptance and dependency evidence. Wider knowledge changes remain a separate scope.

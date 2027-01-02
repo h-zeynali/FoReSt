@@ -190,3 +190,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 
 - Merged approved [#37](https://github.com/h-zeynali/FoReSt/pull/37) as 77c6238. The merged tree matches 70403e2. Local main and origin/main matched after fast-forward.
 - Refreshed the checkpoint and startup pointers. The source code for P6 decision review is already integrated. Applying decisions remains unassigned. Historical branches and [draft #33](https://github.com/h-zeynali/FoReSt/pull/33) are preserved.
+
+## P6 | Apply one approved return proposal
+
+- Merged [#38](https://github.com/h-zeynali/FoReSt/pull/38) at f5017aa and verified its tree against a883820. Draft #33 remains a historical record with unresolved documentation conflicts.
+- 8131525 adds separate confirmation in Dashboard and a transaction-bound application path in handoff_returns.py. Reuse execution_state.py to append an attributed revision. API and browser tests cover cancellation, replay, current evidence, conflicts and reviewed outcomes.
+- The application walkthrough, roadmap and checkpoint describe the current limits and the next proposed scope. The total review includes API, UI, replay tests and handoff updates, so it exceeds the normal size target.

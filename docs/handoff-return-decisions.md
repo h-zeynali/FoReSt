@@ -2,7 +2,7 @@
 
 Use [Worker returns](handoff-return-review.md) in Dashboard. Expand a recorded report and choose **Review proposal** beside a proposed next step or blocker. Select **Approve**, **Reject** or **Postpone**, enter a reason and select **Record decision**. The receipt belongs to the report and field. Other proposals in the same report keep their own review state.
 
-Approval records an intent for later application. The current task and knowledge records remain unchanged. Reject and Approve are final for that proposal. A postponed proposal can be reviewed again. The decision history keeps each earlier postponement, reason, timestamp and reviewed revision.
+Approval records an intent for [separate application](#apply-an-approved-proposal). Reject and Approve are final for that proposal. A postponed proposal can be reviewed again. The decision history keeps each earlier postponement, reason, timestamp and reviewed revision.
 
 ## Manual check
 
@@ -17,4 +17,18 @@ Start with the isolated [manual delivery workspace](handoff-delivery.md#set-up-a
 
 POST `/api/dashboard/{project}/tasks/{task}/handoff/returns/{submission}/decisions` records a single confirmed choice. Send a client UUID in id, field, decision, reason, confirmed=true and the latest proposal stamp from the comparison. The transaction verifies scope, current state, evidence and competing decisions before appending. Duplicate submissions with the same UUID and payload return the original receipt. Changed UUID reuse, a stale comparison or a finalized proposal returns 409. Unknown report or field combinations return 404.
 
-Each comparison returns a stamp and chronological decision history for each proposal. An open competitor, stale base, intervening edit, already-current value or missing evidence blocks approval. Only one proposal can be approved for a field at the same task and execution revision, including identical proposals. Use fresh evidence and a fresh review after a change. Rejection or postponement still requires the current comparison. This stage writes only the decision log. Applying any approved change requires a separate workflow with its own checks.
+Each comparison returns a stamp and chronological decision history for each proposal. An open competitor, stale base, intervening edit, already-current value or missing evidence blocks approval. Only one proposal can be approved for a field at the same task and execution revision, including identical proposals. Rejection or postponement still requires the current comparison. Recording a decision writes only the decision log.
+
+## Apply an approved proposal
+
+1. Follow the [isolated setup](handoff-delivery.md#set-up-an-isolated-trial) and the Home example in [Manual check](#manual-check). Approve "Book electrician". Verify that **Current** still reads "Call inspector".
+2. Select **Apply approved change**, then **Cancel application**. Verify that **Current** stays "Call inspector". Reopen the confirmation and select **Confirm application**. Expect **Applied**, the new execution revision and **Current** set to "Book electrician". Dashboard refreshes the task direction. The blocker, assignment, criteria and outcome review retain their values.
+3. Restart the trial server with the same data directory. Reopen the return and check the same applied revision and the original approval history. The apply button is gone. Check **Execution state** for the new direction.
+4. For a blocker trial, prepare a fresh package using the [Lab example](handoff-delivery.md#software-team-and-a-second-version). Record and approve "Waiting for a spare cable" under Proposed blocker with a current test citation. Apply it. Check that the dashboard lists this task as **Blocked** and the next step is preserved.
+5. To exercise a stale confirmation, approve a cited proposal on a fresh package and open its apply confirmation. In another tab revise the cited evidence or update the execution direction. Confirm in the first tab. Expect an application conflict and no new application revision. **Refresh comparison** shows why application is blocked. A newly filed, differently worded proposal for the same field also blocks application until reviewed.
+
+### Application contract
+
+POST `/api/dashboard/{project}/tasks/{task}/handoff/returns/{submission}/application` takes the approval receipt UUID in `decision`, the current comparison `stamp` and `confirmed: true`. The current task, assignment, cited revisions, reviewed value and competing proposals are checked in one SQLite write transaction. The new execution event stores the receipt ID, report ID, field, application time and resulting revision. The same receipt replays the original result without another write, including after an ordinary execution update. Comparison exposes the applied event and blocking reasons.
+
+Each confirmation changes one execution field. Applying it advances the execution revision, so any other approvals for the older revision require a fresh handoff and review. For verified or accepted tasks, use the execution workflow to reopen the outcome before preparing a new handoff. The application preserves the current reporting stage and checks on eligible tasks. Acceptance, knowledge edits and external delivery retain their existing workflows.
