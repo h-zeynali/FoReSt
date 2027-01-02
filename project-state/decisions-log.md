@@ -128,3 +128,7 @@ Treat P4 task prerequisites as explicit acceptance gates. Existing descriptive P
 2027-01-01 | Owner approved merging #31 and implementing P5. Derive portfolio counts from the existing P4 acceptance predicate and the scoped evidence snapshot. Use a single read transaction for a selected drill-down and the surrounding portfolio so counts agree with the rows. A separate dashboard cache would need its own invalidation rules. Read the local database periodically while the view is visible to show registered source and task changes. Keep the last decision date distinct from the time the dashboard reread its inputs.
 
 Show explicit prior acceptance when current evidence changes. Counts group each task once. Portfolio summaries contain basic work metadata, and the selected project exposes dated evidence. Treat assigned tasks and the one focused session independently. FoReSt does not start a session when changing the dashboard selection or workspace scope.
+
+## P6 dashboard preview
+
+2027-01-01 | Owner assigned the AC-32 preview from #33. Use the dashboard project and task IDs with the current P3 and P4 read snapshot. Include base assignment fields and explicitly selected current direct links or check references. Keep missing or historical evidence out of the text. Require a matching stamp on generation. A preview has no delivery authority or durable approval. Use the separate P7 review contract until an approved snapshot exists.

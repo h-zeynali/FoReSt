@@ -1,5 +1,7 @@
 # Project handoff and independent health check
 
+The [dashboard preview](../handoff-preview.md) implements the read-only preparation portion of AC-32.
+
 **PROPOSED product workflow** for [PRJ-05 and PRJ-06](../requirements/requirements.md). The local [readiness assessment](../readiness-assessment.md) supports manual independent review from P4. Use the same questions manually for handoff delivery. Development contributors use the separate [Git handoff](agent-handoff-workflow.md). An assignment, a read-only check, an AI request, a state update and a merge are distinct decisions. For a read-only assessment skip the writing steps below and return findings directly.
 
 ## Start a session

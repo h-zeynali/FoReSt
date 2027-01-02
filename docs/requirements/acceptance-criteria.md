@@ -53,3 +53,5 @@ Use [UC-09 through UC-11](../product/product-vision.md) with synthetic projects.
 | AC-33 | Two workers return different results against the same base. Reject one change, accept another and replay the submission. | Reports remain attributable. Stale edits require reconciliation. Only approved changes affect knowledge and execution history, once. |
 | AC-34 | Prepare a read-only review at a known revision with a missing decision, outdated handoff and failed check. | Report gives severity, precise references, expected and actual state, corrective action and explicit unknowns. No mutation, automatic scan, AI call, branch, commit or PR. |
 | AC-35 | Compare the returned report with conflicting agreements and an unsupported claim of completion. | Identify verified work, omissions, contradictions, needed corrections and next-step readiness per criterion. No automatic acceptance or correction. |
+
+The [P6 dashboard preview](../handoff-preview.md) exercises the preview portion of AC-32, including explicit evidence selection, project isolation, stale revisions and source revocation. Approved delivery and AC-33 runtime return handling remain planned.

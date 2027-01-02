@@ -8,29 +8,29 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "7a103dd5468686c4307eac21c04f2444827487d3",
+    "commit": "2e83d7b380ebdc29fac5c13a0d96330d8ad92451",
     "verifiedOn": "2027-01-01",
-    "mergedReview": 31,
-    "approvedHead": "19754beef7d29aceaf9a995b0e14d46a82e0b5f1",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53213602559",
-    "lastIntegrated": "P7 readiness assessment"
+    "mergedReview": 32,
+    "approvedHead": "ae9bf7ba83b51976530f26ef7b0fe79f026c9e50",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53217120897",
+    "lastIntegrated": "P5 dashboard"
   },
   "assignment": {
-    "id": "P5",
-    "branch": "feat/project-dashboard",
+    "id": "P6 preview",
+    "branch": "feat/handoff-preview",
     "owner": "Project owner",
-    "worker": "Codex (Agent 2)",
+    "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Local multi-project dashboard, focused session, dated acceptance and evidence drill-down.",
+    "scope": "Read-only handoff text for one project and assigned task from Dashboard.",
     "dependencies": [
-      "P1",
       "P3",
       "P4",
-      "Sessions"
+      "P5",
+      "Offline handoff core"
     ],
     "acceptance": [
-      "AC-30 for concurrent projects, task revisions and unchanged focus.",
-      "AC-31 for separate report and acceptance counts with dated, source-aware evidence."
+      "AC-32 preview with explicit evidence and exact task scope.",
+      "Reject stale revisions and inaccessible evidence. Preserve execution and session state."
     ],
     "blockers": [],
     "pending": [
@@ -39,8 +39,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the portfolio and evidence drill-down. Verify head and checks and obtain owner approval before any merge.",
-    "candidate": "P6 runtime handoff contract and P7 integration planning",
+    "action": "Review the dashboard preview and verify its tests. Obtain explicit owner approval before any merge.",
+    "candidate": "P6 approved snapshot and manual delivery",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -66,6 +66,7 @@
     "linkedKnowledge": "docs/linked-knowledge.md",
     "executionState": "docs/execution-state.md",
     "readiness": "docs/readiness-assessment.md",
-    "dashboard": "docs/dashboard.md"
+    "dashboard": "docs/dashboard.md",
+    "preview": "docs/handoff-preview.md"
   }
 }
