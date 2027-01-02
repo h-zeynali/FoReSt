@@ -8,29 +8,29 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "2e83d7b380ebdc29fac5c13a0d96330d8ad92451",
-    "verifiedOn": "2027-01-01",
-    "mergedReview": 32,
-    "approvedHead": "ae9bf7ba83b51976530f26ef7b0fe79f026c9e50",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53217120897",
-    "lastIntegrated": "P5 dashboard"
+    "commit": "91081f8541ab977c178ff72859e08e4142a68533",
+    "verifiedOn": "2027-01-02",
+    "mergedReview": 34,
+    "approvedHead": "bb4b34a43ff2b83dd131c06ea761f27a8b1957af",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53221713813",
+    "lastIntegrated": "P6 dashboard preview"
   },
   "assignment": {
-    "id": "P6 preview",
-    "branch": "feat/handoff-preview",
+    "id": "P6 local approval and manual delivery",
+    "branch": "feat/handoff-delivery",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Read-only handoff text for one project and assigned task from Dashboard.",
+    "scope": "Save an explicitly approved immutable package, list prior approvals and recheck access before manual copying.",
     "dependencies": [
+      "P6 dashboard preview",
       "P3",
       "P4",
-      "P5",
-      "Offline handoff core"
+      "P5"
     ],
     "acceptance": [
-      "AC-32 preview with explicit evidence and exact task scope.",
-      "Reject stale revisions and inaccessible evidence. Preserve execution and session state."
+      "AC-32 local approval freezes the reviewed text and rejects stale approvals.",
+      "Reopen and copy after assignment and source checks. Verify retries, restart and unchanged task state."
     ],
     "blockers": [],
     "pending": [
@@ -39,8 +39,8 @@
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the dashboard preview and verify its tests. Obtain explicit owner approval before any merge.",
-    "candidate": "P6 approved snapshot and manual delivery",
+    "action": "Review this PR and verify CI. Obtain explicit owner approval for merge and for the next implementation separately.",
+    "candidate": "P6 durable return intake and read-only reconciliation",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -67,6 +67,7 @@
     "executionState": "docs/execution-state.md",
     "readiness": "docs/readiness-assessment.md",
     "dashboard": "docs/dashboard.md",
-    "preview": "docs/handoff-preview.md"
+    "preview": "docs/handoff-preview.md",
+    "delivery": "docs/handoff-delivery.md"
   }
 }

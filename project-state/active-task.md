@@ -1,3 +1,3 @@
-# P6 | Dashboard handoff preview
+# P6 | Approve a local package and deliver manually
 
-Codex owns feat/handoff-preview from 2e83d7b. The owner assigned the read-only preview slice using [draft #33](https://github.com/h-zeynali/FoReSt/pull/33). Review AC-32 preview, scope, task revision, selected evidence and source revocation using [manual checks](../docs/handoff-preview.md#manual-check). Preserve the earlier handoff draft separately. No authorization to merge this branch or start delivery or returns.
+Codex owns feat/handoff-delivery from 91081f8. The owner approved #34 and assigned this AC-32 slice. Verify exact text approval, persistence, retry, scoped retrieval and source access before manual copy using [the walkthrough](../docs/handoff-delivery.md). [Draft #33](https://github.com/h-zeynali/FoReSt/pull/33) overlaps the shared state and currently has conflicts. This branch preserves current main and uses #33 as a reference. Merge approval and next implementation scope are separate.

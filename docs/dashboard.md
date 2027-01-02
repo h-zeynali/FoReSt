@@ -39,3 +39,5 @@ Open [the local app](http://127.0.0.1:8000). If PowerShell cannot find pnpm, use
 After building with [the local setup](quick-capture.md), run `.\.venv\Scripts\python.exe -m pytest -q tests/test_dashboard.py tests/test_dashboard_browser.py`. Set `$env:FOREST_BROWSER = "msedge"` before the run to use installed Edge.
 
 Open [Handoff preview](handoff-preview.md) in an assigned task's details to inspect the proposed handoff and select linked evidence.
+
+After reviewing the text, approve a [local package](handoff-delivery.md) and open it to copy the saved version.

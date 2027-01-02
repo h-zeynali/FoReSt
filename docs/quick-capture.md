@@ -59,8 +59,8 @@ This first pass covers native Quick Capture entries. File imports and AI excerpt
 
 ```powershell
 pnpm build
-uv run --locked ruff check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py dashboard.py handoff_preview.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
-uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py dashboard.py handoff_preview.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py dashboard.py handoff_preview.py handoff_delivery.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
+uv run --locked ruff format --check forest.py knowledge.py linked_knowledge.py execution_state.py readiness.py dashboard.py handoff_preview.py handoff_delivery.py sources.py sessions.py ai_desk.py selection.py assembly.py interpretations.py tasks.py projects.py scope.py interruptions.py tests
 pnpm exec prettier --check web index.html tsconfig.json package.json
 $env:FOREST_BROWSER = "chrome"
 uv run --locked pytest -q

@@ -1,6 +1,6 @@
 # Preview a handoff from Dashboard
 
-This P6 slice previews the ten handoff sections for one assigned task. It covers the preview portion of AC-32. You can inspect the complete local text before developing a delivery workflow. Saving an approved snapshot, sharing it, receiving a durable return and applying changes are separate slices.
+This P6 slice previews the ten handoff sections for one assigned task. It covers the preview portion of AC-32. Inspect the complete local text before [approving and delivering a package](handoff-delivery.md).
 
 ## Manual check
 
@@ -16,4 +16,4 @@ Follow [local setup](quick-capture.md). Build the branch with `pnpm build` and s
 
 GET and POST `/api/dashboard/{project}/tasks/{task}/handoff` resolve that project independently of the current UI scope. A current, accessible P4 assignment for the exact task is required. GET returns the assignment summary, a review stamp and local choices. Choices come from active direct P3 links to the task and P4 criterion check references. References are pinned. Superseded, archived and inaccessible evidence cannot enter the text. An unavailable row has a generic label and no citation or text.
 
-POST accepts the GET stamp and up to 50 explicit evidence choice IDs. Both routes use a single read transaction with SQLite writes disabled after connection setup. POST rechecks scoped records and source availability. A stale stamp or ineligible selection returns 409. It returns the generated text and omission counts. Project task and assignment details are included by default. Empty protocol sections show gaps. The browser clears its preview when selections change or the panel closes. Treat displayed text as a point-in-time preview. Refresh before relying on it after changes. No app transmission, clipboard action, durable snapshot, assignment mutation or acceptance change.
+POST accepts the GET stamp and up to 50 explicit evidence choice IDs. Both routes use a single read transaction with SQLite writes disabled after connection setup. POST rechecks scoped records and source availability. A stale stamp or ineligible selection returns 409. It returns the generated text, review stamp and omission counts. Project task and assignment details are included by default. Empty protocol sections show gaps. The browser clears its preview when selections change or the panel closes. Treat displayed text as a point-in-time preview. Refresh before relying on it after changes. Generating the preview only reads state. Local approval and the clipboard action have separate controls.
