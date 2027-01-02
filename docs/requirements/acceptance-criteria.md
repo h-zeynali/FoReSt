@@ -40,7 +40,7 @@ These checks extend AC-07–09, AC-11, AC-15–16 and AC-19–20 for the [propos
 | AC-25 | Cancel, edit the prompt, simulate denied evidence before approval, lose a successful save response and retry. Restart with newer knowledge, then reopen a pre-selection request. | Cancellation leaves no record. Changed or denied material needs review. Retry saves once. Each history entry reproduces its original material. Only explicit copy writes the clipboard. No app transmission or knowledge edits. |
 | AC-26 | Select part of one earlier response and simulate changing accounts using a different provider label. | Only the chosen excerpt appears with provenance and an unverified label. The original request retains its responses. |
 
-The [local document benchmark](../local-document-retrieval-evaluation.md) exercises post-import coverage, mistaken matches, scope and quote provenance for the retrieval and source-boundary aspects of AC-07, AC-16 and AC-20. Direct document discovery remains outside this evaluation.
+The [local document benchmark](../local-document-retrieval-evaluation.md) exercises post-import coverage, mistaken matches, scope and quote provenance for the retrieval and source-boundary aspects of AC-07, AC-16 and AC-20. [Direct local search](../local-document-search.md) covers scoped lexical discovery, changed and revoked sources, and line-level provenance before separately approved import. The existing benchmark measures post-import retrieval.
 
 ## Proposed project continuity checks
 

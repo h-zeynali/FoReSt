@@ -67,3 +67,11 @@
   min-width: 0;
   font: 13px monospace;
 }
+
+.document-search .search-snippet {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#matching-note-preview {
+  scroll-margin-block-start: 5rem;
+}

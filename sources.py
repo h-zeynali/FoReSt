@@ -13,6 +13,8 @@ from uuid import uuid4
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
+from document_search import Search, search
+
 LIMIT = 512 * 1024
 
 
@@ -373,6 +375,27 @@ def router(connect):
                     event = "failed"
             persist(db, source, event)
             return source
+
+    @api.post("/{sid}/search")
+    def find(sid: str, item: Search):
+        with closing(store()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            source = get(db, sid)
+
+            def read(path, digest):
+                return review(
+                    source,
+                    Read(
+                        generation=item.generation,
+                        approved=True,
+                        path=path,
+                        digest=digest,
+                    ),
+                )
+
+            result = search(source, item, read)
+            persist(db, source, "search", f"Checked {result['checked']} files")
+            return result
 
     @api.post("/{sid}/preview")
     def preview(sid: str, item: Read):
