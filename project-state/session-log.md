@@ -119,3 +119,7 @@ Confirmed #25 was already integrated and local main matched 2e83d7b, with succes
 ## 2027-01-02 | Codex | P6 approval and manual delivery
 
 Merged approved #34 as 91081f8 and verified local and remote main, the approved tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53221713813). Draft #33 has conflicts in shared state and remains separate. See the [journal](change-journal.md) for commits. Windows and Chrome passed 96 tests, including reload, ambiguous save retry and clipboard requests after reassignment. Clipboard coverage uses a test double. Build, Ruff and Prettier passed. The existing Starlette TestClient deprecation warning remains. Review this slice before any merge. AC-33 is proposed only.
+
+## 2027-01-02 | Codex | P6 worker returns
+
+Merged approved #35 as 766c01f and verified local and remote main, the approved tree and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53223362849). A Git merge simulation of draft #33 found content conflicts in active-task, current-state, next-steps, project.json, change-journal and session-log. The draft branch was preserved. See [journal](change-journal.md) for commits. The Windows and Chrome suite passed all 100 tests. Build, Prettier and Ruff passed. Starlette's transport warning and a Pydantic alias warning in the existing concurrent project test appeared in the local run. Review this slice before merge. No decisions or task updates are performed by intake.

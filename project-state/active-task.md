@@ -1,3 +1,3 @@
-# P6 | Approve a local package and deliver manually
+# P6 | Worker return intake and comparison
 
-Codex owns feat/handoff-delivery from 91081f8. The owner approved #34 and assigned this AC-32 slice. Verify exact text approval, persistence, retry, scoped retrieval and source access before manual copy using [the walkthrough](../docs/handoff-delivery.md). [Draft #33](https://github.com/h-zeynali/FoReSt/pull/33) overlaps the shared state and currently has conflicts. This branch preserves current main and uses #33 as a reference. Merge approval and next implementation scope are separate.
+Codex owns feat/handoff-return-review from 766c01f. The owner approved #35 and assigned AC-33 intake and read-only comparison. Review identity, durable original text, retry, stale and competing results, source revocation and no P4 effects using [the walkthrough](../docs/handoff-return-review.md). [Draft #33](https://github.com/h-zeynali/FoReSt/pull/33) still conflicts in six project-state paths. It remains separate. No merge or follow-on implementation is authorized.

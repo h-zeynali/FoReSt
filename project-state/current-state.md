@@ -1,6 +1,6 @@
 # Current state
 
-Verified main at 91081f8 after [PR #34](https://github.com/h-zeynali/FoReSt/pull/34). The approved tree matches bb4b34a and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53221713813) passed. Main includes P1 through P5, [P7 readiness](../docs/readiness-assessment.md), offline return helpers and the P6 dashboard preview.
+Verified main at 766c01f after [PR #35](https://github.com/h-zeynali/FoReSt/pull/35). The approved tree matches 8bccdc2 and [CI](https://github.com/h-zeynali/FoReSt/actions/runs/53223362849) passed. Main includes P1 through P5, [P7 readiness](../docs/readiness-assessment.md), offline return helpers and P6 local approval and delivery.
 
 | Roadmap | Working today | Still open |
 | --- | --- | --- |
@@ -13,4 +13,4 @@ Trusted single-user operation. Sensitive material including proposals remains lo
 
 P1 and [P2](../docs/projects.md#activity-scope) provide project identities, explicit task links and separate activity histories. Inbox, sources and task lists remain shared.
 
-[P6 local approval and delivery](../docs/handoff-delivery.md) is in review on feat/handoff-delivery. Durable return intake, reconciliation and applying reviewed changes remain pending.
+[AC-33 return intake and comparison](../docs/handoff-return-review.md) is in review on feat/handoff-return-review. Per-change decisions and applying effects remain separate.

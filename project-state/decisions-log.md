@@ -136,3 +136,7 @@ Show explicit prior acceptance when current evidence changes. Counts group each 
 ## P6 local approval and delivery
 
 2027-01-02 | The owner approved merging #34 and implementing local package approval with manual delivery. Freeze the exact reviewed text in SQLite and keep versions per task. Store recipient, underlying revisions and selected reference identities, and bind retries to the same approval ID and payload. On reopen and clipboard copy, require the same project, task revision and assignment with current access to the selected references. Reports may advance the execution revision while the prior text stays frozen. Show this age when reopening. The clipboard action does not attest that an external recipient received anything.
+
+## P6 worker return intake
+
+2027-01-02 | The owner approved merging #35 and assigned durable return intake and read-only comparison. Store the original pasted report and its attributed author against the exact approved package. Keep the handoff's task and execution revisions and derive the base fields from its P4 event. Use explicit Next step and Blocker proposals and approved package citations. Allow delayed reports on a still-scoped task. Display stale, missing and competing results independently of task or knowledge writes. Receiving a report conveys no verification or acceptance.

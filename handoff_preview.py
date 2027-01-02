@@ -144,11 +144,15 @@ def render(state, task, selection, stamp, available, missing):
     }
 
 
-def review_inputs(db, project, task):
+def review_inputs(db, project, task, *, allow_changed_task=False):
     graph = read(db, project)
     state = snapshot(db, project, graph=graph)
     item = state["tasks"].get(task)
-    if not item or not item["current"] or "task_changed" in item["gaps"]:
+    if (
+        not item
+        or not item["current"]
+        or (not allow_changed_task and "task_changed" in item["gaps"])
+    ):
         raise HTTPException(409, "assignment_unavailable")
     available, missing, options = {}, [], []
     for key, (ref, rev, label) in candidates(graph, task, item["current"]).items():
