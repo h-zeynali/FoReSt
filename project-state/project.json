@@ -8,38 +8,39 @@
   },
   "baseline": {
     "branch": "main",
-    "commit": "79dda46a50fb5fef9f43f51c16aa94c4fa4944f4",
+    "commit": "88863b5463a57d148326f65e54575ca71a132ef8",
     "verifiedOn": "2027-01-02",
-    "mergedReview": 44,
-    "approvedHead": "fc072cd3d98c86209c35272c390ac808f1d67cfa",
-    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53281658382",
-    "lastIntegrated": "Pack discovery by confirmed person or topic"
+    "mergedReview": 45,
+    "approvedHead": "5d12d0aed507339d65da6d4837a92eaac13d7bcb",
+    "checks": "https://github.com/h-zeynali/FoReSt/actions/runs/53287409846",
+    "lastIntegrated": "Local document retrieval evaluation"
   },
   "assignment": {
-    "id": "Local document retrieval evaluation",
-    "branch": "feat/local-document-retrieval-evaluation",
+    "id": "Direct local Markdown search",
+    "branch": "feat/local-document-search",
     "owner": "Project owner",
     "worker": "Codex",
     "status": "prepared_for_review",
-    "scope": "Measure current Context Pack retrieval over synthetic authorized Markdown and Obsidian excerpts.",
+    "scope": "Bounded lexical search of approved Markdown checkpoints, line preview and a manual Everything query template.",
     "dependencies": [
-      "Source registration and approved imports",
-      "Context Pack retrieval",
-      "Existing retrieval evaluation"
+      "Source registration and approved scans",
+      "Source preview and excerpt approval",
+      "Local document retrieval evaluation"
     ],
     "acceptance": [
-      "Repeatable known-evidence scorecard for misses and wrong-person results.",
-      "Scoped and revoked quote checks with preserved provenance and original files."
+      "Require the active approved source generation and current file fingerprint.",
+      "Show scoped line results without importing and recheck when opening and saving.",
+      "Provide a manual Everything filename query and test path narrowing."
     ],
     "blockers": [],
     "pending": [
-      "Review the evaluation and seek separate merge approval."
+      "Review the search flow and await separate merge approval."
     ]
   },
   "next": {
     "owner": "Project owner",
-    "action": "Review the evaluation results and separately authorize any comparison of direct document retrieval strategies.",
-    "candidate": "Measure candidate direct local document retrieval strategies against labeled fixtures",
+    "action": "Review direct search and the Everything template workflow before approving a merge.",
+    "candidate": "Measure direct retrieval outcomes and decide separately whether to add formats or semantic ranking",
     "implementationAuthorized": false,
     "openQuestions": [
       "OQ-12",
@@ -73,6 +74,7 @@
     "entityMatching": "docs/entity-matching.md",
     "retrievalEvaluation": "docs/retrieval-evaluation.md",
     "productDemo": "docs/product/forest-in-practice.md",
-    "localDocumentEvaluation": "docs/local-document-retrieval-evaluation.md"
+    "localDocumentEvaluation": "docs/local-document-retrieval-evaluation.md",
+    "localDocumentSearch": "docs/local-document-search.md"
   }
 }

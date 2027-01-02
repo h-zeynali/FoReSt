@@ -167,3 +167,7 @@ Merged approved #43 and verified main and its CI at 513ed4d. Added scoped metada
 ## 2027-01-02 | Codex | Local document retrieval evaluation
 
 Verified merged #44 and main at 79dda46. The approved scope covers evaluation only. The disposable benchmark reproduced one wrong-person match for a bare name, no wrong-person result after explicit review, successful mixed-script retrieval and the expected synonym miss. Cross-project previews returned 404 and the revoked quote returned 409. The frozen statement remained visible. Sixteen focused tests, Ruff and the text and JSON commands passed. The existing Starlette TestClient deprecation warning remains. Review the [user walkthrough](../docs/local-document-retrieval-evaluation.md#reproduce-the-result-in-the-web-app) and seek separate merge approval.
+
+## 2027-01-02 | Codex | Direct local search
+
+Verified merged #45 at 88863b5 and [main CI](https://github.com/h-zeynali/FoReSt/actions/runs/53287409846). The owner assigned direct lexical search and a manual Everything template. Windows and Edge passed 12 focused tests, including no import before confirmation, scoped file selection, revoked access, nested paths and output limits. Production build, Ruff and Prettier passed. The existing Starlette TestClient deprecation warning remains. Review the [user workflow](../docs/local-document-search.md#try-the-workflow) and await separate merge approval.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { DocumentSearch, type DocumentResults } from "./document-search";
 import "./sources.css";
 
 const actions = {
@@ -108,6 +109,7 @@ const events = {
   registered: t.registered,
   import: t.import,
   preview: t.preview,
+  search: "Approved text search",
 };
 type FileInfo = {
   origins: string[];
@@ -166,6 +168,7 @@ export function Sources({
     path: string;
     digest: string;
     lines: string[];
+    fromSearch?: boolean;
   } | null>(null);
   const [first, start] = useState(1),
     [last, end] = useState(1);
@@ -174,12 +177,12 @@ export function Sources({
     preview && first >= 1 && last >= first && last <= preview.lines.length
       ? preview.lines.slice(first - 1, last).join("")
       : "";
-  async function run(action: () => Promise<void>) {
+  async function run<T>(action: () => Promise<T>) {
     setBusy(true);
     setError("");
     setNote("");
     try {
-      await action();
+      return await action();
     } catch (e) {
       setError(e === 409 ? t.stale : e === 422 ? t.invalid : t.error);
     } finally {
@@ -192,6 +195,37 @@ export function Sources({
   useEffect(() => {
     void run(load);
   }, []);
+  useEffect(() => {
+    if (preview?.fromSearch) {
+      document
+        .getElementById("matching-note-preview")
+        ?.scrollIntoView({ block: "start" });
+    }
+  }, [preview]);
+
+  function openNote(s: Registry, path: string, digest: string, line?: number) {
+    clear();
+    void run(async () => {
+      const lines: string[] = await request("/" + s.id + "/preview", {
+        path,
+        digest,
+        approved: true,
+        generation: s.generation,
+      });
+      await load();
+      setPreview({
+        generation: s.generation,
+        id: s.id,
+        path,
+        digest,
+        lines,
+        fromSearch: line !== undefined,
+      });
+      start(line ?? 1);
+      end(line ?? 1);
+    });
+  }
+
   function clear() {
     setChange(undefined);
     setPreview(null);
@@ -439,6 +473,30 @@ export function Sources({
                 ))}
               </details>
             )}
+            {readable && s.scanned && (
+              <DocumentSearch
+                key={s.id + ":" + s.generation}
+                root={s.root}
+                recursive={s.recursive}
+                find={(query, path) => {
+                  clear();
+                  return run(async () => {
+                    const result: DocumentResults = await request(
+                      "/" + s.id + "/search",
+                      {
+                        generation: s.generation,
+                        approved: true,
+                        query,
+                        path,
+                      },
+                    );
+                    await load();
+                    return result;
+                  });
+                }}
+                open={(hit) => openNote(s, hit.path, hit.digest, hit.line)}
+              />
+            )}
             {s.scanned && !entries.length && <p>{t.empty}</p>}
             {entries.map(([path, f]) => {
               const opened = preview?.id === s.id && preview.path === path;
@@ -478,36 +536,19 @@ export function Sources({
                     !["unavailable", "missing"].includes(f.status) && (
                       <button
                         onClick={() => {
-                          clear();
-                          if (!opened)
-                            void run(async () => {
-                              const lines: string[] = await request(
-                                "/" + s.id + "/preview",
-                                {
-                                  path,
-                                  digest: f.digest,
-                                  approved: true,
-                                  generation: s.generation,
-                                },
-                              );
-                              await load();
-                              setPreview({
-                                generation: s.generation,
-                                id: s.id,
-                                path,
-                                digest: f.digest!,
-                                lines,
-                              });
-                              start(1);
-                              end(1);
-                            });
+                          if (opened) clear();
+                          else openNote(s, path, f.digest!);
                         }}
                       >
                         {opened ? t.close : t.preview}
                       </button>
                     )}
                   {opened && (
-                    <section>
+                    <section
+                      id={
+                        preview.fromSearch ? "matching-note-preview" : undefined
+                      }
+                    >
                       <ol>
                         {preview.lines.map((l, i) => (
                           <li key={i} dir="auto">

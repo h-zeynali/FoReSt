@@ -24,7 +24,7 @@ These are roadmap items. Current retrieval can [find saved packs by confirmed li
 
 | Planned improvement | Problem it addresses |
 | --- | --- |
-| Broader local document retrieval. Evaluate optional Everything integration, additional formats and local semantic or hybrid search separately. | The useful wording is buried in a local document, or your query uses a different phrase. The evaluation should expose false matches before adding an index. |
+| Broader local document retrieval. [Direct Markdown search](../local-document-search.md) covers approved sources. Additional formats and local semantic or hybrid search remain separate evaluations. | Use an exact phrase to find a passage before importing it. Use the evaluation to expose missing synonyms before considering an index. |
 | Read-only Azure DevOps Server connection. | Work item status and evidence live in the company tracker and have to be checked or copied by hand. |
 | Recovery after time away and a view of what needs attention. | Several projects changed while you were away. You need to see what moved, what is overdue, and why a next action deserves attention. |
 | Optional integrated AI sending with per-request approval. | Repeated manual copy and paste takes time when you already know which model and evidence to use. |

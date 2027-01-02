@@ -1,5 +1,5 @@
-# Local document retrieval evaluation
+# Direct local document search
 
-The owner assigned only the evaluation slice to Agent 2. Branch feat/local-document-retrieval-evaluation starts at 79dda46, the merge of PR #44. The initial fetch found no overlapping PR. Own the benchmark, its tests and the associated documentation and checkpoint.
+The owner assigned lexical search of authorized Markdown and Obsidian files and a manual Everything query template. Branch feat/local-document-search starts at verified main 88863b5, the merge of PR #45. No competing PR was visible at fetch. Scope covers the source search API, Sources UI, tests and documentation.
 
-Measure current Context Pack retrieval over synthetic and explicitly imported Markdown and Obsidian excerpts. Verify scope, revocation behavior, missed evidence, wrong-person results and provenance. Runtime retrieval changes and any merge require separate approval.
+Reuse source checkpoints and explicit reading and importing. Verify exact references, stale or revoked access, bounded reads, Unicode and unchanged originals. The Everything template does not run queries or ingest results. Additional formats, semantic search and hybrid ranking require separate scope. Any merge requires explicit owner approval.

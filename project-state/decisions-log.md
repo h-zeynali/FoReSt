@@ -172,3 +172,7 @@ The owner assigned discovery by confirmed person or topic. Derive results from s
 ## Local document retrieval baseline
 
 2027-01-02 | The owner approved the evaluation slice. Reuse production source registration, approved import and the existing pack preview inside disposable fixtures. A simulated ranker could miss source and scope behavior. Measure authorized post-import retrieval first and leave direct search and indexing for a separately approved comparison. Track refused quotations separately from frozen, previously approved statements.
+
+## Direct local Markdown search
+
+2027-01-02 | The owner approved direct lexical Markdown and Obsidian search and limited Everything to a copyable template. Reuse the approved source checkpoint and normal fingerprint checks. Reading a selected checkpoint on demand avoids introducing another index with separate invalidation rules. Search results are temporary. Log the operation and file count without query or content. Review and import still need their own actions. Everything results can narrow a search only through the existing relative path boundary.

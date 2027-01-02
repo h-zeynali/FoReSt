@@ -40,6 +40,8 @@ POST /api/sources/{id}/lifecycle requires the current registry generation, appro
 
 Every lifecycle change or scan decision advances generation. Preview and import now also require generation alongside digest. Reload the registry after a 409 and review again. Failed scans retain historical checkpoints but suspend reads. Previous registrations load as active. Legacy references remain valid. Within one scope, only new matching paths become move candidates. Suggestions survive unchanged scans. Review duplicate content carefully before linking. No cross-registration matching or automatic relinking.
 
+See [direct document search](local-document-search.md) to find matching lines before import. It uses the approved checkpoint and records the search separately.
+
 ## Boundaries
 
 - One local user on a trusted machine. The browser sends the absolute server path. Use small trusted local folders only. Do not select sensitive, shared, remotely mounted or concurrently reorganized trees. No account protection or encryption. Registration is persistent. Archive retains local history. Permanent deletion is outside this scope.

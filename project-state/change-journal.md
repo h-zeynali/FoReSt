@@ -237,3 +237,9 @@ Merged [#14](https://github.com/h-zeynali/FoReSt/pull/14) at a33a17f. [Claim #15
 - Verified [#44](https://github.com/h-zeynali/FoReSt/pull/44) on main at 79dda46. The tree matches fc072cd.
 - Add a disposable local document scorecard and regression tests. Reuse the production source and Context Pack APIs and the existing scorecard logic. No runtime retrieval changes.
 - Document the [observed limitations and reproducible trial](../docs/local-document-retrieval-evaluation.md). Keep direct discovery beyond the evaluated post-import workflow as a separate task.
+
+## Direct local document search
+
+- Verified [#45](https://github.com/h-zeynali/FoReSt/pull/45) on main at 88863b5. The tree matches 5d12d0a.
+- Added the bounded source search route and line matches using the existing source registry and fingerprint review. Tests cover refusal, scope, result bounds, file changes and separate import.
+- Added the Sources search panel, line preselection and manual Everything template. Added the [manual workflow](../docs/local-document-search.md), updated roadmap, source and acceptance notes and reconciled the shared state. The API, UI and regression coverage together exceed the normal line target.
